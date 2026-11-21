@@ -253,26 +253,27 @@ app.patch('/api/posts/:row', async (req, res) => {
   }
 });
 
-// ─── POST /api/threads/generate ───────────────────────────────────────────────
-// Proxies {topic, pillar} to the Make "Thread Generator" webhook (Claude + brief),
-// keeping the webhook URL server-side. Returns the parsed thread chain JSON.
-const THREAD_WEBHOOK_URL = process.env.MAKE_THREAD_WEBHOOK_URL;
+// ─── Generators (moved in from Make.com 21 Nov 2026) ──────────────────────────
+// Same prompts, model and settings as the retired Make scenarios; the prompt
+// text lives in prompts.js. Both read the live brief (Brief!A1+A2).
+const PROMPTS = require('./prompts');
+const GEN_MODEL = process.env.GEN_MODEL || 'claude-sonnet-4-6';
 
+// ─── POST /api/threads/generate ───────────────────────────────────────────────
+// Body {topic, pillar, count}. Claude + brief writes a Threads chain (was the
+// Make "Thread Generator" webhook). Returns the parsed thread chain JSON.
 app.post('/api/threads/generate', async (req, res) => {
   const topic = String(req.body?.topic || '').trim();
   const pillar = String(req.body?.pillar || '').trim();
   if (!topic) return res.status(400).json({ error: 'Topic is required' });
-  if (!THREAD_WEBHOOK_URL) {
-    return res.status(500).json({ error: 'MAKE_THREAD_WEBHOOK_URL is not set on the server' });
-  }
+  if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: 'ANTHROPIC_API_KEY is not set on the server' });
 
   // Total posts in the chain (hook + replies + CTA). 1 = single standalone post;
   // anything else clamps to the 3–15 chain range.
   const requested = parseInt(req.body?.count, 10) || 7;
   const total = requested === 1 ? 1 : Math.min(15, Math.max(3, requested));
-  // Fold an authoritative length instruction into the topic the webhook reads.
-  // This overrides the default range baked into the Make/Claude prompt without
-  // requiring a scenario edit (which would unbind the webhook).
+  // Fold an authoritative length instruction into the topic: it overrides the
+  // prompt's default 5–8 body posts.
   let topicForGen;
   if (total === 1) {
     topicForGen =
@@ -290,17 +291,15 @@ app.post('/api/threads/generate', async (req, res) => {
   }
 
   try {
-    const upstream = await fetch(THREAD_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ topic: topicForGen, pillar, count: total }),
+    const Anthropic = require('@anthropic-ai/sdk');
+    const brief = await loadSDBrief();
+    const response = await new Anthropic().messages.create({
+      model: GEN_MODEL,
+      max_tokens: 3000,
+      temperature: 0.85,
+      messages: [{ role: 'user', content: PROMPTS.threadPrompt({ brief, pillar, topic: topicForGen }) }],
     });
-
-    const raw = await upstream.text();
-    if (!upstream.ok) {
-      console.error('Thread webhook error:', upstream.status, raw.slice(0, 300));
-      return res.status(502).json({ error: `Generator returned ${upstream.status}`, detail: raw.slice(0, 300) });
-    }
+    const raw = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
 
     const thread = parseThread(raw);
     if (!thread) {
@@ -313,7 +312,71 @@ app.post('/api/threads/generate', async (req, res) => {
   }
 });
 
-// Defensively extract the thread JSON from the webhook body (handles raw JSON or ```fences).
+// ─── POST /api/posts/generate ─────────────────────────────────────────────────
+// Body { note, image?: url, pic?: bool }. Writes one SD/MD post + its designed
+// graphic and appends it to the Posts tab as "Pending Review" (was Make scenario
+// 9160932, fed by Telegram). The note may carry the old routing markers
+// (#proof #strat #product #edu #commentary #bts, #pic); the dashboard adds them
+// from its pillar picker and "put the picture in the graphic" switch.
+function londonParts(d = new Date()) {
+  const o = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'long', hourCycle: 'h23',
+  }).formatToParts(d).map((x) => [x.type, x.value]));
+  return { stamp: `${o.year}${o.month}${o.day}-${o.hour}${o.minute}${o.second}`, date: `${o.year}-${o.month}-${o.day}`, day: o.weekday };
+}
+
+app.post('/api/posts/generate', async (req, res) => {
+  if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: 'ANTHROPIC_API_KEY is not set on the server' });
+  let note = String(req.body?.note || '').trim();
+  const image = /^https?:\/\//.test(String(req.body?.image || '')) ? String(req.body.image) : '';
+  if (req.body?.pic && image && !/#pic\b/i.test(note)) note += ' #pic';
+  if (!note && !image) return res.status(400).json({ error: 'Add a note or a picture first' });
+  try {
+    const Anthropic = require('@anthropic-ai/sdk');
+    const brief = await loadSDBrief();
+    const text = PROMPTS.postPrompt({ brief, caption: note, photoUrl: image });
+    const content = image ? [...(await loadImageBlocks([image])), { type: 'text', text }] : [{ type: 'text', text }];
+    if (image && content.length < 2) throw Object.assign(new Error('Could not read the uploaded picture'), { status: 400 });
+    const response = await new Anthropic().messages.create({
+      model: GEN_MODEL,
+      max_tokens: 16000,
+      temperature: 0.4,
+      output_config: { format: { type: 'json_schema', schema: PROMPTS.POST_SCHEMA } },
+      messages: [{ role: 'user', content }],
+    });
+    if (response.stop_reason === 'refusal') throw Object.assign(new Error('Model declined this request'), { status: 502 });
+    if (response.stop_reason === 'max_tokens') throw Object.assign(new Error('Generation ran too long — try again'), { status: 502 });
+    const raw = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+    let g;
+    try { g = JSON.parse(raw); } catch { throw Object.assign(new Error('Bad JSON from model'), { status: 502 }); }
+
+    const t = londonParts();
+    const row = new Array(22).fill('');
+    Object.assign(row, {
+      [COL.timestamp]: t.stamp, [COL.date]: t.date, [COL.day]: t.day,
+      [COL.pillar]: g.pillar, [COL.image_url]: image, [COL.headline]: g.ig_headline,
+      [COL.caption]: g.ig_caption, [COL.hashtags]: g.ig_hashtags, [COL.x_post]: g.x_post,
+      [COL.threads_post]: g.threads_post, [COL.status]: 'Pending Review', [COL.subheading]: g.subheading,
+      [COL.cta_text]: g.cta_text, [COL.graphic_text]: g.graphic_text, [COL.graphic_html]: g.graphic_html,
+      [COL.brand]: /market/i.test(g.brand || '') ? 'MarketDynamics' : 'StrategyDynamics',
+    });
+    const r = await getSheetsClient().spreadsheets.values.append({
+      spreadsheetId: SPREADSHEET_ID,
+      range: `${SHEET_NAME}!A1`,
+      valueInputOption: 'USER_ENTERED',
+      insertDataOption: 'INSERT_ROWS',
+      requestBody: { values: [row] },
+    });
+    const m = /![A-Z]+(\d+)/.exec(r.data.updates?.updatedRange || '');
+    res.json({ ok: true, rowIndex: m ? +m[1] : null, pillar: row[COL.pillar], headline: row[COL.headline], brand: row[COL.brand] });
+  } catch (err) {
+    console.error('POST /api/posts/generate error:', err.message);
+    res.status(err.status || 502).json({ error: err.message });
+  }
+});
+
+// Defensively extract the thread JSON from the model reply (handles raw JSON or ```fences).
 function parseThread(raw) {
   if (!raw) return null;
   let text = String(raw).trim();
@@ -1125,49 +1188,6 @@ function mountStore(prefix, store) {
 }
 mountStore('/api/sealed', STORES.sealed);
 mountStore('/api/photo', STORES.photo);
-
-// ─── GET /api/threadlog ───────────────────────────────────────────────────────
-// Recent auto-posted threads for the dashboard's "Auto Threads" panel.
-// Reads the `ThreadLog` tab (A ts YYYYMMDD-HHmmss, B pillar, C topic, D hook,
-// E total_posts, F root_post_id) and returns the last 24 hours, newest first.
-// Non-fatal: any read error (e.g. tab absent) returns [] so the panel just shows
-// its empty state rather than an error.
-function parseThreadTs(s) {
-  const m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})$/.exec(String(s || '').trim());
-  if (!m) return null;
-  return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
-}
-
-app.get('/api/threadlog', async (req, res) => {
-  try {
-    const sheets = getSheetsClient();
-    const response = await sheets.spreadsheets.values.get({
-      spreadsheetId: SPREADSHEET_ID,
-      range: 'ThreadLog!A2:G',
-    });
-    const rows = response.data.values || [];
-    const cutoff = Date.now() - 86400 * 1000;
-    const items = rows
-      .map((r) => ({
-        ts: r[0] || '',
-        pillar: r[1] || '',
-        topic: r[2] || '',
-        hook: r[3] || '',
-        total_posts: r[4] || '',
-        root_post_id: r[5] || '',
-        thread_text: r[6] || '',
-      }))
-      .filter((it) => {
-        const d = parseThreadTs(it.ts);
-        return d && d.getTime() >= cutoff;
-      })
-      .reverse();
-    res.json(items);
-  } catch (err) {
-    console.error('GET /api/threadlog error:', err.message);
-    res.json([]);
-  }
-});
 
 // ─── Insights (Buffer engagement metrics) ─────────────────────────────────────
 // Two independent, deliberately-dumb pieces (neither can affect posting):

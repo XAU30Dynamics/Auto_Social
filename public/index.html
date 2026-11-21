@@ -265,7 +265,6 @@ select.in { appearance: none; -webkit-appearance: none; background-image: linear
     <button class="active" onclick="setPane('sd','posts',this)">Posts<span class="n" id="postsN"></span></button>
     <button onclick="setPane('sd','photo',this)">Photo post</button>
     <button onclick="setPane('sd','threads',this)">Thread Generator</button>
-    <button onclick="setPane('sd','auto',this)">Auto Threads</button>
     <button onclick="setPane('sd','insights',this)">Insights</button>
   </nav>
   <nav class="subnav" id="subnav-Sealed" style="display:none">
@@ -280,6 +279,22 @@ select.in { appearance: none; -webkit-appearance: none; background-image: linear
 <section class="view active" id="view-StrategyDynamics">
 
   <div class="pane active" id="pane-sd-posts">
+    <div class="card hl collapsible" id="np-card" style="margin-bottom:14px">
+      <button class="card-head" onclick="document.getElementById('np-card').classList.toggle('open')"><span class="card-title">New post</span><span class="card-sub">Captions + graphic</span><span class="chev">▾</span></button>
+      <div class="card-body">
+        <div class="drop" id="np-drop" onclick="document.getElementById('np-file').click()"><strong>Add a picture</strong><span>Optional · a chart, backtest or screenshot · tap, drop or paste</span></div>
+        <input type="file" id="np-file" accept="image/*" hidden onchange="npAdd(this.files); this.value=''">
+        <div class="thumbs" id="np-thumbs"></div>
+        <div class="plat-head" id="np-picrow" style="margin:4px 0 0;display:none"><span class="tiny" style="color:var(--text)">Put the picture in the graphic</span><span class="sp"></span><button class="sw" id="np-pic" onclick="npTogglePic()" aria-label="Put the picture in the graphic on/off"></button></div>
+        <div class="tiny" id="np-picnote" style="margin-top:4px;display:none">Off: Claude reads the picture for context and designs a type-only graphic.</div>
+        <div class="lbl">What's this post about?</div>
+        <textarea class="in" id="np-note" rows="3" placeholder="e.g. Gold strategy passed walk-forward on 5 years of data"></textarea>
+        <div class="lbl">Pillar</div>
+        <div class="angles" style="grid-template-columns:repeat(4,1fr)" id="np-pillars"></div>
+        <button class="btn primary block gen-btn" id="np-gen" onclick="npGenerate()">Generate post</button>
+        <div class="tiny" style="margin-top:6px">Takes about a minute. The post lands below as Pending Review.</div>
+      </div>
+    </div>
     <div class="pills" style="margin-bottom:12px">
       <button class="pill active" onclick="setFilter('Pending Review',this)">Pending</button>
       <button class="pill" onclick="setFilter('Approved',this)">Approved</button>
@@ -323,13 +338,6 @@ select.in { appearance: none; -webkit-appearance: none; background-image: linear
         <button class="btn primary block" id="tgGenerate" style="margin-top:12px" onclick="generateThread()">Generate thread</button>
         <div id="tg-output" style="margin-top:12px"></div>
       </div>
-    </div>
-  </div>
-
-  <div class="pane" id="pane-sd-auto">
-    <div class="card">
-      <div class="card-head"><span class="card-title">Auto Threads</span><span class="card-sub">Last 24h · auto-posted</span></div>
-      <div class="card-body" id="autoThreadsList"></div>
     </div>
   </div>
 
@@ -417,14 +425,13 @@ function setBrand(b){
 function setPane(group, name, btn){
   btn.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active')); btn.classList.add('active');
   document.querySelectorAll('#view-'+(group==='sd'?'StrategyDynamics':'Sealed')+' .pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+group+'-'+name));
-  if(name==='auto'&&!loaded.auto) loadThreadLog();
   if(name==='insights'&&!loaded.insights) loadInsights();
   if(name==='history') C.s.loadHistory();
   if(name==='photo') C.p.loadHistory();
   window.scrollTo({top:0});
 }
 function refreshCurrent(){
-  if(brand==='StrategyDynamics'){ loadPosts(); loaded.auto=loaded.insights=false; const a=document.querySelector('#pane-sd-auto.active'); if(a)loadThreadLog(); const i=document.querySelector('#pane-sd-insights.active'); if(i)loadInsights(); if(document.querySelector('#pane-sd-photo.active')) C.p.loadHistory(); }
+  if(brand==='StrategyDynamics'){ loadPosts(); loaded.insights=false; const i=document.querySelector('#pane-sd-insights.active'); if(i)loadInsights(); if(document.querySelector('#pane-sd-photo.active')) C.p.loadHistory(); }
   else C.s.loadHistory();
 }
 async function loadChannels(){
@@ -593,8 +600,50 @@ async function sendBuffer(r,chs,btn){
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// StrategyDynamics — Thread Generator / Auto Threads / Insights
+// StrategyDynamics — New post / Thread Generator / Insights
 // ─────────────────────────────────────────────────────────────────────────────
+// New post: picture (optional) + note + pillar → POST /api/posts/generate → Posts tab row.
+const NP_PILLARS=[['','Auto'],['#proof','Proof'],['#strat','Strategy'],['#product','Product'],['#edu','Edu'],['#commentary','Commentary'],['#bts','BTS']];
+const np={img:null,pic:false,pillar:''};
+function npRenderPillars(){ document.getElementById('np-pillars').innerHTML=NP_PILLARS.map(([v,l])=>'<button class="angle'+(v===np.pillar?' active':'')+'" onclick="np.pillar=\''+v+'\';npRenderPillars()">'+l+'</button>').join(''); }
+function npRenderImg(){
+  const im=np.img; document.getElementById('np-thumbs').innerHTML=im?'<div class="thumb'+(im.uploading?' uploading':'')+'"><img src="'+esc(im.local||im.url)+'" alt=""><span class="n">1'+(im.uploading?' ↑':'')+'</span><button class="x" onclick="np.img=null;npRenderImg()" aria-label="Remove">×</button></div>':'';
+  document.getElementById('np-drop').querySelector('strong').textContent=im?'Replace picture':'Add a picture';
+  document.getElementById('np-picrow').style.display=im?'':'none'; document.getElementById('np-picnote').style.display=im?'':'none';
+}
+function npTogglePic(){ np.pic=!np.pic; document.getElementById('np-pic').classList.toggle('on',np.pic); document.getElementById('np-picnote').textContent=np.pic?'On: the whole picture is framed inside the graphic, nothing cropped.':'Off: Claude reads the picture for context and designs a type-only graphic.'; }
+async function npAdd(files){
+  const f=[...files].find(x=>x.type.startsWith('image/')); if(!f)return;
+  const slot={url:'',local:URL.createObjectURL(f),uploading:true}; np.img=slot; npRenderImg();
+  try{
+    const data=await fileToJpeg(f);
+    const r=await fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images:[{data}]})});
+    const j=await r.json(); if(!r.ok)throw new Error(j.error||'Upload failed');
+    slot.url=j.images[0].url; slot.uploading=false;
+  }catch(e){ if(np.img===slot)np.img=null; showToast('Upload failed: '+e.message); }
+  npRenderImg();
+}
+async function npGenerate(){
+  if(np.img&&np.img.uploading){ showToast('Still uploading…'); return; }
+  let note=document.getElementById('np-note').value.trim();
+  const image=np.img?np.img.url:'';
+  if(!note&&!image){ showToast('Add a note or a picture first'); return; }
+  if(np.pillar&&!note.includes(np.pillar)) note=(note+' '+np.pillar).trim();
+  const btn=document.getElementById('np-gen'); btn.disabled=true; btn.classList.add('loading'); btn.textContent='Designing your post…';
+  try{
+    const r=await fetch('/api/posts/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note,image,pic:np.pic})});
+    const d=await r.json(); if(!r.ok)throw new Error(d.error||'Generation failed');
+    showToast('Post ready ✓ '+pillarShort(d.pillar));
+    document.getElementById('np-note').value=''; np.img=null; npRenderImg(); document.getElementById('np-card').classList.remove('open');
+    const pill=document.querySelector('#pane-sd-posts .pills .pill'); if(pill) setFilter('Pending Review',pill);
+    await loadPosts();
+    if(d.rowIndex){ toggleCard(d.rowIndex); const c=document.getElementById('card-'+d.rowIndex); if(c)c.scrollIntoView({behavior:'smooth',block:'start'}); }
+  }catch(e){ showToast(e.message); }
+  finally{ btn.disabled=false; btn.classList.remove('loading'); btn.textContent='Generate post'; }
+}
+npRenderPillars();
+(()=>{ const d=document.getElementById('np-drop'); ['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over');})); ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over');})); d.addEventListener('drop',e=>npAdd(e.dataTransfer.files)); })();
+
 let lastThread=null, tgSeq=0;
 async function generateThread(){
   const topic=document.getElementById('tg-topic').value.trim(), pillar=document.getElementById('tg-pillar').value, count=parseInt(document.getElementById('tg-count').value,10)||3;
@@ -606,7 +655,7 @@ async function generateThread(){
     const res=await fetch('/api/threads/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,pillar,count})});
     const data=await res.json(); if(!res.ok)throw new Error(data.error||'Generation failed');
     lastThread=data; renderThread(data);
-  }catch(e){ out.innerHTML='<div class="empty"><div class="ic">⚠</div><div class="tx">'+esc(e.message)+'</div><div class="sb">Check the Make scenario is on, then try again</div></div>'; }
+  }catch(e){ out.innerHTML='<div class="empty"><div class="ic">⚠</div><div class="tx">'+esc(e.message)+'</div><div class="sb">Try again in a moment</div></div>'; }
   finally{ btn.classList.remove('loading'); btn.disabled=false; btn.textContent='Generate thread'; }
 }
 function threadPost(label,text,cls){ const id='tgp-'+(tgSeq++); const n=String(text).length; return '<div class="tp '+cls+'"><div class="tp-head"><span class="tp-lbl">'+esc(label)+'</span><button class="btn sm" onclick="copyEl(\''+id+'\',this)">Copy</button></div><div class="tp-txt" id="'+id+'">'+esc(text)+'</div><div class="tp-n'+(n>500?' over':'')+'">'+n+' chars</div></div>'; }
@@ -633,16 +682,6 @@ async function sendThreadToBuffer(mode,btn){
 }
 function copyTag(btn){ if(!lastThread)return; doC('#'+String(lastThread.topic_tag||'').replace(/^#/,'')); flashBtn(btn); showToast('Topic tag copied'); }
 function copyWholeThread(btn){ if(!lastThread)return; const l=[]; if(lastThread.hook)l.push(lastThread.hook); (lastThread.posts||[]).forEach(p=>l.push(p)); if(lastThread.cta)l.push(lastThread.cta); doC(l.join('\n\n———\n\n')); flashBtn(btn); showToast('Whole thread copied'); }
-
-async function loadThreadLog(){
-  const el=document.getElementById('autoThreadsList'); el.innerHTML='<div class="loading"><div class="spinner"></div></div>';
-  try{
-    const res=await fetch('/api/threadlog'); const items=await res.json(); loaded.auto=true;
-    if(!Array.isArray(items)||!items.length){ el.innerHTML='<div class="empty"><div class="tx">No auto-threads in the last 24 hours</div></div>'; return; }
-    el.innerHTML=items.map(it=>'<div class="at"><div class="at-h"><span class="tag">'+esc(pillarShort(it.pillar))+'</span><span class="at-time">'+esc(fmtThreadTs(it.ts))+'</span></div><div class="at-topic">'+esc(it.topic||'Thread')+'</div><div class="at-body">'+esc(it.thread_text||it.hook||'')+'</div><div class="at-meta">'+esc(String(it.total_posts||'?'))+' posts'+(it.root_post_id?' · posted ✓':' · not posted')+'</div></div>').join('');
-  }catch{ el.innerHTML='<div class="empty"><div class="tx">Couldn\'t load auto-threads</div></div>'; }
-}
-function fmtThreadTs(s){ const m=/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/.exec(String(s||'')); return m?(m[3]+'/'+m[2]+' '+m[4]+':'+m[5]):(s||''); }
 
 async function loadInsights(){
   const el=document.getElementById('insightsPanel'); el.innerHTML='<div class="loading"><div class="spinner"></div></div>';
@@ -859,7 +898,7 @@ function fileToJpeg(file){
   });
 }
 // Paste a screenshot anywhere → goes to whichever composer is on screen.
-document.addEventListener('paste',e=>{ const fs=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/')); if(!fs.length)return; const c=Object.values(C).find(x=>x.visible()); if(c)c.addFiles(fs); });
+document.addEventListener('paste',e=>{ const fs=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/')); if(!fs.length)return; const c=Object.values(C).find(x=>x.visible()); if(c)c.addFiles(fs); else if(document.getElementById('np-card').offsetParent!==null) npAdd(fs); });
 
 Composer({ ns:'s', mount:'composer-s', hist:'hist-s', countEl:'sealedN', api:'/api/sealed', title:'New post', noun:'Sealed posts',
   brands:['Sealed'], angleLabel:'Angle', notePlaceholder:'e.g. Tuesday push day, hit every set, sealed at 96% — gilded',

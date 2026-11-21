@@ -1,6 +1,6 @@
 # Auto Social — CLAUDE.md
 
-Mobile-first social publishing dashboard for two brands: **StrategyDynamics** (+ MarketDynamics) and **Sealed** (the fitness app). A brand switcher at the top of the UI flips the whole workspace (and its colour theme). The StrategyDynamics side is a thin read/write UI over a Google Sheet — the heavy automation (post generation, Telegram notifications, scheduling) lives in **Make.com** scenarios that read/write the same sheet out-of-band. The Sealed side is self-contained: screenshots in → Claude writes per-platform captions from `SEALED_BRIEF.md` → Buffer. **X/Twitter was dropped on 2 Oct 2026** (zero engagement) — no X field, button or channel anywhere; sheet columns I/R still exist positionally but are never shown or sent.
+Mobile-first social publishing dashboard for two brands: **StrategyDynamics** (+ MarketDynamics) and **Sealed** (the fitness app). A brand switcher at the top of the UI flips the whole workspace (and its colour theme). The StrategyDynamics side is a read/write UI over a Google Sheet; post generation (captions + designed graphic) and the thread generator run in this app (moved in from Make.com on 21 Nov 2026 — **no Make scenarios or Telegram bot are used any more**). The Sealed side is self-contained: screenshots in → Claude writes per-platform captions from `SEALED_BRIEF.md` → Buffer. **X/Twitter was dropped on 2 Oct 2026** (zero engagement) — no X field, button or channel anywhere; sheet columns I/R still exist positionally but are never shown or sent.
 
 **Social picture work starts here.** This repo's session is the hub for anything to do with the evergreen post pictures for StrategyDynamics, MarketDynamics and Sealed: new or changed pictures, captions, one-off posts, the posting schedule. Follow `visuals/WORKFLOW.md` (start at "Adding or changing visuals later"); it says when to message a product session for new screens and what only Sean can approve.
 
@@ -13,7 +13,7 @@ Mobile-first social publishing dashboard for two brands: **StrategyDynamics** (+
 - **External APIs called from the server**:
   - Google Sheets API (`spreadsheets.values.get` / `batchUpdate`)
   - Buffer GraphQL (`https://api.buffer.com`) for publishing + insights
-  - Anthropic Messages API via `@anthropic-ai/sdk` (Sealed caption generation only — SD generation stays in Make)
+  - Anthropic Messages API via `@anthropic-ai/sdk` (all generation: SD/MD posts + graphics, threads, photo/Sealed captions, rotation captions)
 - **External APIs called from the browser only**: none (Canva links were removed 2 Oct 2026).
 - **Deploy target**: Railway (auto-deploys on push to `main`).
 
@@ -23,6 +23,7 @@ Mobile-first social publishing dashboard for two brands: **StrategyDynamics** (+
 .
 ├── server.js          # Express app + all API routes
 ├── rotation.js        # Picture rotation: pool, order, caption lint, hourly job (wired in server.js)
+├── prompts.js         # Prompts for the post generator + thread generator (carried over from Make)
 ├── visuals/           # Finished picture sets per brand (+ tools/); sources/ and PNGs are git-ignored
 ├── package.json
 ├── public/
@@ -56,10 +57,10 @@ All routes live in `server.js`:
 | POST   | `/api/login`        | Body `{ password }`. Checks against `DASHBOARD_PASSWORD`; on success sets a 1-year HttpOnly `sd_auth` cookie. All other `/api/*` routes (except `GET /api/graphic/:row.png`, which Buffer fetches cookie-less) return 401 without that cookie. If `DASHBOARD_PASSWORD` is unset, auth is disabled entirely. |
 | GET    | `/api/posts`        | Read rows `A2:T` from the `Posts` sheet, return newest-first as JSON         |
 | PATCH  | `/api/posts/:row`   | Per-field cell update via `batchUpdate` — body is `{ fieldName: value, ... }` where `fieldName` must be a key in the `COL` map |
-| POST   | `/api/threads/generate` | Body `{ topic, pillar }`. Proxies to the Make Thread Generator webhook (`MAKE_THREAD_WEBHOOK_URL`), which runs Claude with the brand brief and returns a Threads chain. Server parses/normalizes the JSON to `{ pillar, topic_tag, hook, posts[], cta, total_posts }`. 400 if `topic` empty; 500 if env var unset; 502 on upstream/parse failure. |
+| POST   | `/api/posts/generate` | Body `{ note, image?: url, pic?: bool }`. The dashboard's **New post** card (replaced Telegram → Make scenario `9160932`). Claude (`GEN_MODEL`, default `claude-sonnet-4-6`, temp 0.4, 11-field json_schema, prompt in `prompts.js`) reads the live brief + optional picture and writes captions + `graphic_html`; the row is appended to `Posts` as `Pending Review` (`USER_ENTERED`, London time). The note may carry the old markers `#proof #strat #product #edu #commentary #bts` (the pillar picker adds them) and `#pic` (= `pic:true`: frame the picture inside the graphic). The picture is a permanent `/images/cache` URL, so graphics no longer lose their image. |
+| POST   | `/api/threads/generate` | Body `{ topic, pillar, count }`. Claude (`GEN_MODEL`, temp 0.85, prompt in `prompts.js`; was Make scenario `9416235`) + live brief returns a Threads chain; server parses/normalizes to `{ pillar, topic_tag, hook, posts[], cta, total_posts }`. 400 if `topic` empty; 500 if `ANTHROPIC_API_KEY` unset; 502 on parse failure. |
 | POST   | `/api/graphic/render` | Body `{ html }` — a full self-contained HTML document designed at 1080×1350. Renders it in headless Chromium (Puppeteer) and returns a pixel-exact **1080×1350 PNG** (`image/png`). 400 if `html` empty; 502 on render failure. Puppeteer is `require()`d lazily so a Chromium hiccup can't take down the rest of the app. Reuses one browser across requests. |
 | GET    | `/api/graphic/:row.png` | Renders the **saved** `graphic_html` for a post row to a 1080×1350 PNG at a stable URL (reads column U from the sheet). Exists so Buffer can fetch the graphic by link. 404 if the row has no graphic. |
-| GET    | `/api/threadlog`    | Recent auto-posted threads (`ThreadLog` tab, last ~2 days newest-first) for the dashboard's Auto Threads panel. Errors degrade to `[]`. |
 | GET    | `/api/insights`     | Live 30-day engagement rollup from Buffer's GraphQL API (per-channel totals, aggregate metrics, top/weakest posts by views) for the dashboard's Insights panel. Needs `BUFFER_TOKEN`; org id is hardcoded (`BUFFER_ORG_ID`). Read-only. |
 | GET    | `/api/channels`     | The `BRANDS` map with channel ids reduced to booleans — the UI builds its send buttons from this (unconnected channel ⇒ button disabled). |
 | POST   | `/api/buffer/send/:row` | Sends a reviewed SD/MD post to Buffer. Body `{ channels?: ['instagram','threads','tiktok'], mode?: 'now'|'queue' }`. Every platform is routed by the row's brand via `BRANDS` in `server.js`. Graphic attached by URL (`/api/graphic/:row.png`; **`.jpg` for TikTok** — TikTok photo posts reject PNG). Instagram posts carry `metadata.instagram.link` = the brand's Shop Grid URL. TikTok title = headline. Needs `BUFFER_TOKEN`. Returns per-channel `{ok,id}`/`{ok:false,error}`. |
@@ -131,26 +132,15 @@ Added 13 Nov 2026. `rotation.js` (logic + hourly job; `server.js` only wires it 
 
 ## Brand brief — source of truth
 
-The AI brand brief that drives ALL generated content lives in the `Brief` tab of the Posts spreadsheet, **split across `A1` + `A2`** (a single cell caps at 50k chars; the brief outgrew it). Every Make scenario (content generation, thread generator, threads auto-poster) reads those cells fresh on each run — the cells are what the AI obeys. The split point is the `# 6. Content Pillars` heading (moved there from `# 9. Trading methodology` on 12 Nov 2026, when the StrategyDynamics 2.0 section took A1 near the 50k cap; A1 is ~42k now); `A1 + A2` concatenated (no separator) must equal `BRIEF.md` byte-for-byte.
+The AI brand brief that drives ALL generated content lives in the `Brief` tab of the Posts spreadsheet, **split across `A1` + `A2`** (a single cell caps at 50k chars; the brief outgrew it). The post generator, thread generator and photo composer read those cells (10-min cache) — the cells are what the AI obeys. The split point is the `# 6. Content Pillars` heading (moved there from `# 9. Trading methodology` on 12 Nov 2026, when the StrategyDynamics 2.0 section took A1 near the 50k cap; A1 is ~42k now); `A1 + A2` concatenated (no separator) must equal `BRIEF.md` byte-for-byte.
 
-**`Brief!A3` holds the Threads auto-poster's prompt body**, mirrored in this repo as `AUTOPOSTER_PROMPT.md` (moved out of the Make blueprint 31 Jul 2026). Scenario `9482193` module 8 reads it and injects it as `{{8.value}}`. Only the *dynamic* parts stay inline in the blueprint — the date, the TARGET LENGTH formula, and the `{{1.value}}` recent-posts list — because Make expressions are only evaluated when written in the blueprint, **not** when they arrive as sheet text. Never put `{{...}}` syntax in `A3`; it will publish literally. This split exists because the full blueprint was too large to round-trip through the Make API, so prompt edits kept requiring risky wholesale replacement.
+**Threads auto-poster: decommissioned 21 Nov 2026.** Make scenario `9482193` had been switched off since mid-Aug; the dashboard's Auto Threads tab, `GET /api/threadlog` and the `AUTOPOSTER_PROMPT.md` mirror were removed. `Brief!A3` (its old prompt) and the `ThreadLog` tab are left in the sheet, unused.
 
-**The auto-poster has an anti-placeholder guard (12 Aug 2026).** The Claude module runs with `thinking: disabled` and a strict `json_schema`, so the model has nowhere to reason — between 17 Jul and 7 Aug it repeatedly wrote its chain-of-thought, or the literal schema field names, into the published fields (`dummy`, `...`, `text`/`topic_tag` all went live). Two defences now exist and BOTH must be kept: (1) an `internal_checks` string in the schema — a scratchpad the pipeline discards, giving the reasoning somewhere legitimate to go; (2) module 6's filter `valid generation (anti-placeholder guard)`, which validates `pillar` against the six-pillar whitelist and rejects placeholder strings, sub-40-char text and reasoning leakage before the Buffer call. A prompt rule alone never stopped this — the ban list already said "never emit 'dummy'". Note the guard fails *silently*: a blocked generation writes no ThreadLog row, so a run of missing rows means the guard is firing, not that the scenario is idle.
+**`BRIEF.md` is the exact, git-versioned mirror of those cells.** Workflow for changing it: edit the file, commit, then push the ENTIRE file content into the cell (full overwrite, `valueInputOption:"RAW"`) and read it back to confirm it round-trips identically. The proven push method is a `googleapis` script run under `railway run --service Auto_Social` (the service account has edit access; the repo has no local `.env`). Never edit the cells without updating the mirror file (and vice versa) or they drift. `StrategyDynamics- Marketing_Brief.docx` is the original seed document and is STALE — do not treat it as current.
 
-**Module 4 (Buffer HTTP) runs `stopOnHttpError: false` deliberately.** A transient Buffer 401 on 8 Aug 2026 raised `InvalidConfigurationError`, which Make treats as unrecoverable — it deactivated the whole scenario and posting stopped dead for four days. With the flag off, an HTTP failure logs a ThreadLog row with an empty `root_post_id` (the existing "Buffer rejected it" convention) and the schedule survives. Don't turn it back on.
+## Make.com (retired 21 Nov 2026)
 
-**`BRIEF.md` and `AUTOPOSTER_PROMPT.md` are exact, git-versioned mirrors of those cells.** Workflow for changing either: edit the file, commit, then push the ENTIRE file content into the cell (full overwrite, `valueInputOption:"RAW"`) and read it back to confirm it round-trips identically. The proven push method is a `googleapis` script run under `railway run --service Auto_Social` (the service account has edit access; the repo has no local `.env`). Never edit a cell without updating its mirror file (and vice versa) or they drift. `StrategyDynamics- Marketing_Brief.docx` is the original seed document and is STALE — do not treat it as current.
-
-## Make.com + Telegram integration
-
-This repo does **not** contain any Make.com or Telegram code — those integrations live in Make scenarios outside this repo and interact with the system exclusively through the same Google Sheet. Typical flow:
-
-1. A Make scenario generates post drafts and appends rows to the `Posts` sheet (status `Pending Review`).
-2. The Make scenario fires a Telegram message linking to this dashboard.
-3. Operator reviews/edits/approves in the dashboard → PATCH writes back to the sheet.
-4. A second Make scenario watches for `status = Approved` and handles publishing.
-
-**Implication**: if the API contract you care about is "what Make expects to read/write," the answer is the column map in `server.js:29-50`. Changing column order or renaming columns will break Make scenarios silently. Coordinate changes with the Make side.
+Nothing runs in Make any more. Scenarios `9160932` (Content Generation, Telegram-triggered) and `9416235` (Thread Generator webhook) were deactivated once their prompts moved into `prompts.js`; `9482193` (Threads auto-poster) was already off. They stay in Make, inactive, for reference only. The Telegram bot is no longer used. The `Posts` column map (`COL`) is now read and written only by this app.
 
 ## Environment variables
 
@@ -167,11 +157,11 @@ Defined in `env.example`. All are required for full functionality:
 | `CANVA_ACCESS_TOKEN`            | Same — unused                            |
 | `CANVA_TEMPLATE_BLACK`          | Unused server-side; templates are hardcoded in `public/index.html:401-402` |
 | `CANVA_TEMPLATE_WHITE`          | Same                                     |
-| `MAKE_THREAD_WEBHOOK_URL`        | `POST /api/threads/generate` (Thread Generator). Custom-webhook URL of the `XAU30 Social — 2. Thread Generator` Make scenario. Unset ⇒ that route 500s; rest of app unaffected. |
 | `BUFFER_TOKEN`                  | `POST /api/buffer/send/:row`. Buffer public API token (Bearer) for posting to IG/X/Threads via Buffer's GraphQL API (`https://api.buffer.com`). Unset ⇒ that route 500s. |
 | `PUBLIC_BASE_URL`              | Optional. Base URL Buffer uses to fetch the graphic image; defaults to the request's own `protocol://host` (correct on Railway). |
 | `DASHBOARD_PASSWORD`           | Single shared password for the dashboard (see `POST /api/login`). Unset ⇒ auth disabled (local dev convenience). |
-| `ANTHROPIC_API_KEY`            | `POST /api/sealed/generate` + `POST /api/photo/generate` only. Unset ⇒ that route 500s with a clear message; everything else unaffected. |
+| `ANTHROPIC_API_KEY`            | All generation: `/api/posts/generate`, `/api/threads/generate`, `/api/sealed/generate`, `/api/photo/generate`, rotation captions. Unset ⇒ those routes 500 with a clear message; everything else unaffected. |
+| `GEN_MODEL`                    | Optional. Model for the post + thread generators; defaults to `claude-sonnet-4-6` (what the Make scenarios used). |
 | `ROTATION_BRANDS`              | Picture rotation switch: comma-separated brands to post for (`StrategyDynamics,MarketDynamics,Sealed`). Unset ⇒ rotation fully off. |
 | `ALERT_WEBHOOK_URL`            | Optional. Discord webhook for the private error channel; the picture rotation posts failures there. Unset ⇒ no alerts. Never commit the URL. |
 | `IMG_CACHE_DIR`                | Optional, defaults to `/data/img-cache` (Railway volume). Holds mirrored graphic images AND Sealed screenshot uploads. |
@@ -183,7 +173,7 @@ The service account must have edit access to the spreadsheet — share the sheet
 
 **Sealed** posts are **screenshots + captions**, nothing designed. UI flow: drop 1–10 screenshots → one-line note → pick an angle (`hook` / `honest` / `founder` / `pact` / `feature`) → Generate → three editable platform blocks (Instagram, TikTok title+caption, Threads text+topic) with char counters and on/off switches → Save draft / Send to Buffer (queue or now). History tab lists the `Sealed` tab rows; tapping one reloads it into the composer for re-edit/resend. `SEALED_BRIEF.md` is the entire brand knowledge — edit it to change voice, price wording, hashtag rules, banned words. It's read from disk per request (mtime-cached), so a redeploy is enough; no sheet involved. Keep "no free tier / £3.99 / 7-day trial" wording exact.
 
-**StrategyDynamics "Photo post" pane (added 27 Oct 2026)** is the same composer for SD/MD: a brand toggle (StrategyDynamics / MarketDynamics) replaces the fixed brand, the six content pillars replace the angles (MarketDynamics swaps in its own app-focused pillars — Product / Key Feature / Daily Read / Build Story, values `App: …`, via `brandAngles` in the composer config; `/api/photo/generate` expands them into a section-2.3 instruction), captions come from the SD brief via `POST /api/photo/generate`, drafts live in the `Photos` tab, and history sits under the composer in the same pane. It exists because the Make-driven SD pipeline always builds a designed graphic — this is the only way to post a raw screenshot/photo with a caption on the SD side.
+**StrategyDynamics "Photo post" pane (added 27 Oct 2026)** is the same composer for SD/MD: a brand toggle (StrategyDynamics / MarketDynamics) replaces the fixed brand, the six content pillars replace the angles (MarketDynamics swaps in its own app-focused pillars — Product / Key Feature / Daily Read / Build Story, values `App: …`, via `brandAngles` in the composer config; `/api/photo/generate` expands them into a section-2.3 instruction), captions come from the SD brief via `POST /api/photo/generate`, drafts live in the `Photos` tab, and history sits under the composer in the same pane. It exists because the New post generator always builds a designed graphic — this is the way to post a raw screenshot/photo with a caption on the SD side.
 
 **Frontend architecture**: both composers are instances of the `Composer(cfg)` factory in `public/index.html` (`C.s` = Sealed, `C.p` = SD photo). It renders its own markup into `#composer-<ns>` with every DOM id namespaced `<ns>-<field>` (e.g. `s-ig_caption`, `p-ig_caption`), and inline handlers call `C['<ns>'].method()`. The paste-to-upload listener targets whichever composer is on screen. Change the composer once and both brands get it.
 
