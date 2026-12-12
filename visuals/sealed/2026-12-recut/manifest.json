@@ -1,0 +1,317 @@
+{
+ "brand": "Sealed",
+ "size": [
+  1080,
+  1350
+ ],
+ "posts": [
+  {
+   "id": "01",
+   "file": "01-text-no-retro-edits.jpg",
+   "png": "01-text-no-retro-edits.png",
+   "feature": "Sealed days lock",
+   "pillar": "honest",
+   "headline": "No retro-edits. Sealed is sealed.",
+   "sub": "Once the wax sets, the night is final. Your wall stays honest.",
+   "cta": "Earn the close",
+   "shows": "A statement card with no screenshot: no retro-edits, sealed is sealed, over a huge faint S.",
+   "angle": "Once a night is sealed it locks forever, so the wall is an honest record you cannot tidy up later.",
+   "facts": [
+    "Sealed days lock forever: no retro-edits",
+    "One press a night seals the day"
+   ]
+  },
+  {
+   "id": "02",
+   "file": "02-text-eighty-holds.jpg",
+   "png": "02-text-eighty-holds.png",
+   "feature": "80% holds the day",
+   "pillar": "honest",
+   "headline": "Short of perfect? 80% still holds.",
+   "sub": "Hold 80% and the day, and the run, still stand. No loser language.",
+   "cta": "Hold the day",
+   "shows": "A statement card with no screenshot: short of perfect, 80% still holds, over a huge faint 80%.",
+   "angle": "Sealed is strict about honesty, not about perfection. A day at 80% or more holds the streak.",
+   "facts": [
+    "80% holds the day and the run",
+    "Scheduled rest days seal by design",
+    "One missed day a week can be mended"
+   ]
+  },
+  {
+   "id": "03",
+   "file": "03-text-private.jpg",
+   "png": "03-text-private.png",
+   "feature": "Private by design",
+   "pillar": "honest",
+   "headline": "No ads. No tracking. No email address.",
+   "sub": "Everything you seal lives on your phone. That's the whole policy.",
+   "cta": "Earn the close",
+   "shows": "A statement card with no screenshot: no ads, no tracking, no email address, over a huge faint zero.",
+   "angle": "Everything in Sealed lives on the phone. There is nothing to sign up to and nothing sold.",
+   "facts": [
+    "Everything lives on the phone: no ads, no tracking, no email address",
+    "\u00a33.99 a month, 7-day free trial, one plan, everything included"
+   ]
+  },
+  {
+   "id": "04",
+   "file": "04-text-rest-days.jpg",
+   "png": "04-text-rest-days.png",
+   "feature": "Rest days",
+   "pillar": "honest",
+   "headline": "Rest days seal by design.",
+   "sub": "Rest is part of the plan. A scheduled rest day keeps the run going.",
+   "cta": "Earn the close",
+   "shows": "A statement card with no screenshot: rest days seal by design, over a huge faint Zzz.",
+   "angle": "Rest is part of the plan, so a scheduled rest day seals without you doing anything. The streak is about keeping your plan, not grinding.",
+   "facts": [
+    "Scheduled rest days seal by design",
+    "One missed day a week can be mended",
+    "80% holds the day"
+   ]
+  },
+  {
+   "id": "05",
+   "file": "05-bleed-gilded.jpg",
+   "png": "05-bleed-gilded.png",
+   "feature": "Gilded wax",
+   "pillar": "hook",
+   "headline": "Beat the plan. It turns gold.",
+   "sub": null,
+   "cta": "Earn the gold",
+   "shows": "Full-bleed home screen: the seal pressed and gilded, SEALED 21:12, 100%, beat the plan, a five-night sealed streak.",
+   "angle": "Hitting the plan seals the day. Beating it gilds the wax gold.",
+   "facts": [
+    "Sealed at 21:12, 100%, beat the plan",
+    "A gold ring means the day beat the plan",
+    "Sealed streak 5"
+   ]
+  },
+  {
+   "id": "06",
+   "file": "06-bleed-ocean.jpg",
+   "png": "06-bleed-ocean.png",
+   "feature": "Sealed FX",
+   "pillar": "feature",
+   "headline": "Ocean wax. Same rules.",
+   "sub": null,
+   "cta": "Pick yours",
+   "shows": "Full-bleed home screen with the seal in ocean blue wax, gilded: SEALED 21:12, 100%, beat the plan.",
+   "angle": "The seal is yours to style. The colour changes; what it takes to earn it does not.",
+   "facts": [
+    "Ocean is one of 8 wax colours",
+    "3 forms: wax, lava, liquid",
+    "Sealed at 21:12, 100%, beat the plan"
+   ]
+  },
+  {
+   "id": "07",
+   "file": "07-bleed-press.jpg",
+   "png": "07-bleed-press.png",
+   "feature": "The press",
+   "pillar": "founder",
+   "headline": "Press and hold. The day goes final.",
+   "sub": null,
+   "cta": "Press yours",
+   "shows": "Full-bleed home screen mid press: the crimson wax spreading under the thumb at 96%, hold to seal.",
+   "angle": "Sealing the day is a physical moment: you hold the wax and it gives, then it sets.",
+   "facts": [
+    "The day reads 96%, hold to seal",
+    "The wax is a Metal shader that responds to touch and tilt",
+    "One press a night"
+   ]
+  },
+  {
+   "id": "08",
+   "file": "08-bleed-wall.jpg",
+   "png": "08-bleed-wall.png",
+   "feature": "The wall",
+   "pillar": "honest",
+   "headline": "Every night. On the wall.",
+   "sub": null,
+   "cta": "Build your wall",
+   "shows": "Full-bleed wall: November's seals in a grid, a gold-ringed day, one missed day, and October below.",
+   "angle": "The wall keeps every sealed night, gaps included, so progress is something you can see.",
+   "facts": [
+    "Sealed streak 4, best 11",
+    "2 days mended",
+    "Gold-ringed days beat the plan",
+    "One missed day a week can be mended"
+   ]
+  },
+  {
+   "id": "09",
+   "file": "09-versus-risk-sealed.jpg",
+   "png": "09-versus-risk-sealed.png",
+   "feature": "80% holds the day",
+   "pillar": "honest",
+   "headline": "At risk. Or sealed.",
+   "sub": "59% and the streak is at risk. Push past 80% and it holds.",
+   "cta": "Hold the day",
+   "shows": "Side by side home screens: one day at 59% with the streak at risk, push for 80%, and one sealed and gilded at 100%.",
+   "angle": "The app is honest about where the day stands, so you know exactly what is left to do before you press.",
+   "facts": [
+    "One day reads 59%, sealed streak at risk, push for 80%",
+    "The other is sealed, 100%, beat the plan",
+    "80% holds the day"
+   ]
+  },
+  {
+   "id": "10",
+   "file": "10-versus-press.jpg",
+   "png": "10-versus-press.png",
+   "feature": "The press",
+   "pillar": "hook",
+   "headline": "Before. After.",
+   "sub": "One press a night. That's the whole ritual.",
+   "cta": "Press yours",
+   "shows": "Side by side: the seal before the press at 96%, hold to seal, and after it, SEALED and gilded.",
+   "angle": "One press turns an open day into a sealed one.",
+   "facts": [
+    "Before: the day reads 96%, hold to seal",
+    "After: sealed, 96%, beat the plan",
+    "One press a night"
+   ]
+  },
+  {
+   "id": "11",
+   "file": "11-versus-base.jpg",
+   "png": "11-versus-base.png",
+   "feature": "BASE history",
+   "pillar": "feature",
+   "headline": "A week. A month.",
+   "sub": "BASE fills itself from Apple Health. No logging, just the record.",
+   "cta": "See your week",
+   "shows": "Side by side BASE history: the week view with 2 of 7 days all hit and sleep hit 7 of 7, and the month view with 8 of 30 and sleep hit 17 of 30.",
+   "angle": "BASE fills itself from Apple Health, so a week or a month of habits builds up without logging.",
+   "facts": [
+    "Week: 2 of 7 days all hit, sleep hit 7 of 7, average 8.2 of 6.5 hrs",
+    "Month: 8 of 30 days all hit, sleep hit 17 of 30",
+    "BASE fills itself from Apple Health"
+   ]
+  },
+  {
+   "id": "12",
+   "file": "12-bignum-sleep.jpg",
+   "png": "12-bignum-sleep.png",
+   "feature": "BASE: sleep",
+   "pillar": "feature",
+   "headline": "Last night. And why.",
+   "sub": null,
+   "cta": "Read your night",
+   "shows": "A big 88 over the Sleep screen's What made the score list: time asleep, regular bedtime, unbroken sleep, deep and dream sleep, heart at rest.",
+   "angle": "A score on its own is no use. Sealed shows what made it.",
+   "facts": [
+    "Sleep score 88, Strong",
+    "8h 16m asleep against a 6h 30m target",
+    "Bed at 22:07, 27m later than usual"
+   ]
+  },
+  {
+   "id": "13",
+   "file": "13-bignum-pact.jpg",
+   "png": "13-bignum-pact.png",
+   "feature": "The pact: the duel",
+   "pillar": "pact",
+   "headline": "Two people. One streak.",
+   "sub": null,
+   "cta": "Make a pact",
+   "shows": "A big 83\u201375 over the Pact's head to head: sealed nights 11 to 10, held 9 each, workouts 10 to 9.",
+   "angle": "The Pact is accountability without shame: the shared streak only moves when you both hold the day.",
+   "facts": [
+    "Score since day one: 83 to 75",
+    "Head to head: sealed nights 11 to 10, held 9 to 9, workouts 10 to 9",
+    "The pact streak moves only when both hold the day (80% or more)",
+    "The duel is optional and always worded kindly"
+   ]
+  },
+  {
+   "id": "14",
+   "file": "14-bignum-volume.jpg",
+   "png": "14-bignum-volume.png",
+   "feature": "This week",
+   "pillar": "feature",
+   "headline": "One week. Every kilo.",
+   "sub": null,
+   "cta": "See your week",
+   "shows": "A big 20.0k over the This week tiles: 4 of 5 sealed, 5 workouts, TRAIN 93%, 20.0k kg volume.",
+   "angle": "The week screen adds it all up, so you can see the work, not just the streak.",
+   "facts": [
+    "20.0k kg volume this week",
+    "4 of 5 days sealed",
+    "5 workouts",
+    "TRAIN 93%"
+   ]
+  },
+  {
+   "id": "15",
+   "file": "15-readiness-next.jpg",
+   "png": "15-readiness-next.png",
+   "feature": "BASE: readiness",
+   "pillar": "feature",
+   "headline": "Steady. So what now?",
+   "sub": null,
+   "cta": "Read your morning",
+   "shows": "Two crops joined: Readiness 68, Steady, train as planned, and What to do with it: train, today's session stands; tonight, bed by 21:42 keeps tomorrow steady.",
+   "angle": "Readiness comes with a next step, not just a number.",
+   "facts": [
+    "Readiness 68, Steady",
+    "Train: today's session stands",
+    "Tonight: bed by 21:42 keeps tomorrow steady"
+   ]
+  },
+  {
+   "id": "16",
+   "file": "16-day-locked.jpg",
+   "png": "16-day-locked.png",
+   "feature": "Sealed days lock",
+   "pillar": "honest",
+   "headline": "98% on Thursday. Locked for good.",
+   "sub": null,
+   "cta": "Earn the close",
+   "shows": "A sealed Thursday opened from the wall: 98%, TRAIN 100%, FUEL 99%, BASE 96%, 55 min, 435 kcal, sealed 21:32.",
+   "angle": "Every sealed day keeps its numbers, and none of them can be changed afterwards.",
+   "facts": [
+    "Thursday sealed at 98%",
+    "TRAIN 100%, FUEL 99%, BASE 96%",
+    "55 min, 435 kcal, sealed 21:32",
+    "No retro-edits"
+   ]
+  },
+  {
+   "id": "17",
+   "file": "17-train-sets.jpg",
+   "png": "17-train-sets.png",
+   "feature": "TRAIN: one tap a set",
+   "pillar": "feature",
+   "headline": "Set done? One tap.",
+   "sub": null,
+   "cta": "Tick a set",
+   "shows": "Two crops joined: deadlift sets of 140 kg \u00d7 5 ticked off, and the workout done card: every set kept, locked 11:16.",
+   "angle": "Logging a workout is a tap a set, and the session locks when you finish.",
+   "facts": [
+    "Deadlift 140 kg \u00d7 5, ticked",
+    "10 of 10 sets, 100% earned",
+    "Locked at 11:16"
+   ]
+  },
+  {
+   "id": "18",
+   "file": "18-tape.jpg",
+   "png": "18-tape.png",
+   "feature": "Progress: measurements",
+   "pillar": "feature",
+   "headline": "Log the tape. Weight, waist, the lot.",
+   "sub": null,
+   "cta": "See your progress",
+   "shows": "The Progress measurements list: height, weight, body fat, BMI, chest, waist and hips, each with a Log button.",
+   "angle": "Measurements sit with the rest of your progress, logged when you choose.",
+   "facts": [
+    "Measurements in Progress: height, weight, body fat, BMI, chest, waist, hips",
+    "Each logged with one tap",
+    "Everything lives on the phone"
+   ]
+  }
+ ]
+}
