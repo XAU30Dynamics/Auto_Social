@@ -1,0 +1,453 @@
+{
+ "brand": "MarketDynamics",
+ "size": [
+  1080,
+  1350
+ ],
+ "posts": [
+  {
+   "id": "01",
+   "file": "01-text-your-call.jpg",
+   "png": "01-text-your-call.png",
+   "feature": "Areas of interest",
+   "pillar": "Educational Principles",
+   "headline": "We mark the areas. You make the call.",
+   "sub": "Zones, levels, patterns and the reasons behind them. Your own method decides the trade.",
+   "cta": "Get the Read",
+   "shows": "A statement card with no screenshot: we mark the areas, you make the call, over a huge faint XAU.",
+   "angle": "MarketDynamics gives context and areas of interest on gold. The trader applies their own entry method; the app never gives a buy or sell call.",
+   "facts": [
+    "Gold Monthly is \u00a316.99/month, cancel anytime. On iPhone and iPad",
+    "The app marks areas of interest and explains why. It does not give buy or sell calls",
+    "Your own entry method decides the trade"
+   ]
+  },
+  {
+   "id": "02",
+   "file": "02-text-not-charts-alone.jpg",
+   "png": "02-text-not-charts-alone.png",
+   "feature": "Drivers",
+   "pillar": "Educational Principles",
+   "headline": "Gold doesn't move on charts alone.",
+   "sub": "Real yields, the dollar, positioning, risk mood. The Drivers tab weighs each one for gold.",
+   "cta": "Check the drivers",
+   "shows": "A statement card with no screenshot: gold doesn't move on charts alone, over a huge faint percent sign.",
+   "angle": "Gold answers to real yields, the dollar, positioning and risk mood as much as to its chart. The Drivers tab weighs them.",
+   "facts": [
+    "Gold Monthly is \u00a316.99/month, cancel anytime. On iPhone and iPad",
+    "Drivers covers the regime, the macro backdrop (real yields, the dollar, inflation expectations, oil) and positioning (COT)",
+    "Each driver is marked supportive or a headwind for gold"
+   ]
+  },
+  {
+   "id": "03",
+   "file": "03-text-20-patterns.jpg",
+   "png": "03-text-20-patterns.png",
+   "feature": "Pattern detection",
+   "pillar": "Product Showcase",
+   "headline": "20 patterns. Drawn for you.",
+   "sub": "Triangles, wedges, flags, double tops, head and shoulders, harmonics. Marked forming, possible or confirmed.",
+   "cta": "Spot patterns",
+   "shows": "A statement card with no screenshot: 20 patterns drawn for you, over a huge faint 20.",
+   "angle": "The app finds and draws chart patterns on gold for you, and marks each one forming, possible or confirmed.",
+   "facts": [
+    "Gold Monthly is \u00a316.99/month, cancel anytime. On iPhone and iPad",
+    "The app detects 20 chart patterns: triangles, wedges, rectangles, flags and pennants, double and triple tops and bottoms, head and shoulders, four harmonics, trendline breaks",
+    "Each is marked forming, possible or confirmed, on H4 and H1"
+   ]
+  },
+  {
+   "id": "04",
+   "file": "04-text-no-zone.jpg",
+   "png": "04-text-no-zone.png",
+   "feature": "Trade ideas",
+   "pillar": "Educational Principles",
+   "headline": "No zone in reach? No trade idea.",
+   "sub": "When nothing near price has enough confluence, the app says so. It never forces one.",
+   "cta": "See the zones",
+   "shows": "A statement card with no screenshot: no zone in reach, no trade idea, over a huge faint zero.",
+   "angle": "When no zone has enough confluence, the app says so instead of forcing an idea. Sitting out is part of a plan.",
+   "facts": [
+    "Gold Monthly is \u00a316.99/month, cancel anytime. On iPhone and iPad",
+    "When no zone near price has enough confluence, the trade idea reads None in reach",
+    "When price is already too close to a zone, it is shown as a level for the day, not a trade"
+   ]
+  },
+  {
+   "id": "05",
+   "file": "05-bleed-two-patterns.jpg",
+   "png": "05-bleed-two-patterns.png",
+   "feature": "Pattern detection",
+   "pillar": "Product Showcase",
+   "headline": "Two patterns. One chart.",
+   "sub": null,
+   "cta": "Spot patterns",
+   "shows": "Full-bleed H4 gold chart: a rising wedge confirmed and a double bottom possible, both drawn on the candles with the buy zone and levels.",
+   "angle": "Patterns overlap in real markets. The app draws each one and marks how far along it is.",
+   "facts": [
+    "A past example on gold, drawn by the app's own chart, not the current market",
+    "Rising wedge on H4: confirmed",
+    "Double bottom on H4: possible",
+    "Drawn on a 2 week H4 view, with the buy zone marked"
+   ]
+  },
+  {
+   "id": "06",
+   "file": "06-bleed-gold-direction.jpg",
+   "png": "06-bleed-gold-direction.png",
+   "feature": "Gold direction",
+   "pillar": "Product Showcase",
+   "headline": "5 supportive. 1 headwind.",
+   "sub": null,
+   "cta": "Read the regime",
+   "shows": "Full-bleed Gold direction card: real yields, bond prices, oil, inflation expectations and gold vs silver marked supportive, the yield curve a headwind, with the real yields chart open.",
+   "angle": "Six markets that tend to move gold, each read as supportive or a headwind, so you know which way the backdrop leans.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Gold direction: 5 supportive, 1 headwind",
+    "Supportive: real yields, bond prices, oil, inflation expectations, gold vs silver. Headwind: the yield curve"
+   ]
+  },
+  {
+   "id": "07",
+   "file": "07-bleed-risk-mood.jpg",
+   "png": "07-bleed-risk-mood.png",
+   "feature": "Risk mood",
+   "pillar": "Product Showcase",
+   "headline": "Risk-off, six to one.",
+   "sub": null,
+   "cta": "Read the regime",
+   "shows": "Full-bleed Risk mood card: stocks, credit spreads, the volatility curve, the carry trade, the dollar and markets in lockstep marked risk-off, small caps risk-on, with the dollar chart open.",
+   "angle": "Risk mood reads seven markets to tell you if investors are reaching for safety, which shapes how gold behaves.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Risk mood: 6 risk-off, 1 risk-on",
+    "The dollar firming: a haven bid, usually a drag on the gold price"
+   ]
+  },
+  {
+   "id": "08",
+   "file": "08-bleed-flag.jpg",
+   "png": "08-bleed-flag.png",
+   "feature": "Pattern detection",
+   "pillar": "Product Showcase",
+   "headline": "A flag, confirmed.",
+   "sub": null,
+   "cta": "Spot patterns",
+   "shows": "Full-bleed H4 gold chart: a flag drawn and confirmed as price broke above it, with the buy and sell zones and the target line.",
+   "angle": "The app draws the pattern and marks the moment it confirms, so you can study what a confirmed flag looks like.",
+   "facts": [
+    "A past example on gold, drawn by the app's own chart, not the current market",
+    "Flag on H4: confirmed"
+   ]
+  },
+  {
+   "id": "09",
+   "file": "09-versus-two-patterns.jpg",
+   "png": "09-versus-two-patterns.png",
+   "feature": "Pattern detection",
+   "pillar": "Product Showcase",
+   "headline": "Same chart. Two patterns.",
+   "sub": "A Crab still forming and a triangle already confirmed, on the same H1 chart.",
+   "cta": "Spot patterns",
+   "shows": "Side by side, the same H1 gold chart twice: a Crab harmonic drawn as forming, and a symmetrical triangle drawn as confirmed.",
+   "angle": "One chart can hold more than one pattern. Tap a pattern and the app draws it, with its stage.",
+   "facts": [
+    "A past example on gold, drawn by the app's own chart, not the current market",
+    "Crab on H1: forming",
+    "Symmetrical triangle on H1: confirmed"
+   ]
+  },
+  {
+   "id": "10",
+   "file": "10-versus-yields-dollar.jpg",
+   "png": "10-versus-yields-dollar.png",
+   "feature": "Macro drivers",
+   "pillar": "Educational Principles",
+   "headline": "One helps gold. One weighs on it.",
+   "sub": "Falling real yields help gold. A firmer dollar weighs on it. Same day, both shown.",
+   "cta": "Check the drivers",
+   "shows": "Side by side 90 day charts: real yields falling, marked supportive for gold, and the dollar rising, marked a headwind.",
+   "angle": "Drivers often pull gold in opposite directions on the same day. The app shows both and which one weighs more.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Real yields 10y: falling, supportive. Falling real yields cut the cost of holding gold",
+    "Dollar broad index: rising, a headwind. A firmer dollar makes gold dearer for the rest of the world"
+   ]
+  },
+  {
+   "id": "11",
+   "file": "11-versus-triangle-flag.jpg",
+   "png": "11-versus-triangle-flag.png",
+   "feature": "Pattern detection",
+   "pillar": "Product Showcase",
+   "headline": "Triangle. Flag.",
+   "sub": "Two classic shapes, drawn on gold and marked confirmed.",
+   "cta": "Spot patterns",
+   "shows": "Side by side gold charts: an ascending triangle confirmed on H1 and a flag confirmed on H4, each drawn on the candles.",
+   "angle": "Two classic patterns, each drawn and marked confirmed by the app on past gold charts.",
+   "facts": [
+    "A past example on gold, drawn by the app's own chart, not the current market",
+    "Ascending triangle on H1: confirmed",
+    "Flag on H4: confirmed"
+   ]
+  },
+  {
+   "id": "12",
+   "file": "12-bignum-bias.jpg",
+   "png": "12-bignum-bias.png",
+   "feature": "The Daily Read",
+   "pillar": "Product Showcase",
+   "headline": "Bullish, but only just.",
+   "sub": null,
+   "cta": "Get the Read",
+   "shows": "A big 30/100 over the Today screen's three tiles behind the bias: regime bullish, macro bearish, positioning bullish, 2 of 3 agree.",
+   "angle": "The bias comes with a strength out of 100, so a weak lean never looks like a strong one.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Bias: bullish, strength 30 out of 100, moderate lean",
+    "Behind the bias: regime bullish, macro bearish, positioning bullish, 2 of 3 agree"
+   ]
+  },
+  {
+   "id": "13",
+   "file": "13-bignum-regime.jpg",
+   "png": "13-bignum-regime.png",
+   "feature": "Market regime",
+   "pillar": "Educational Principles",
+   "headline": "A new regime has to earn it.",
+   "sub": null,
+   "cta": "Read the regime",
+   "shows": "A big 45% over the Which regime sheet: deflationary risk-off at 45% leading liquidation at 35%, day 1 of 2 to confirm.",
+   "angle": "The regime name only changes once a challenger leads two readings in a row, so a one-day swing cannot flip it.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Deflationary risk-off 45%, leading; liquidation 35%, the confirmed regime",
+    "Day 1 of 2 to confirm"
+   ]
+  },
+  {
+   "id": "14",
+   "file": "14-bignum-cot.jpg",
+   "png": "14-bignum-cot.png",
+   "feature": "COT positioning",
+   "pillar": "Educational Principles",
+   "headline": "Who's long gold, and how much.",
+   "sub": null,
+   "cta": "See positioning",
+   "shows": "A big +156.5k over the last six months of large speculators' net long in gold, as weekly bars.",
+   "angle": "The weekly COT report shows how crowded big speculators are in gold. The app reads it for you.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Large speculators net long +156.5k contracts, 16th percentile of the year",
+    "Read as supportive for gold: a few fewer longs than usual, not washed out"
+   ]
+  },
+  {
+   "id": "15",
+   "file": "15-bignum-range.jpg",
+   "png": "15-bignum-range.png",
+   "feature": "Structure",
+   "pillar": "Educational Principles",
+   "headline": "The day's range, already used.",
+   "sub": null,
+   "cta": "See the levels",
+   "shows": "A big 147% over the Levels near price list: the daily pivot, the last close, the H4 EMA 50 and swing low, and the prior day low.",
+   "angle": "When a day has already moved more than its average range, the app says so, which changes how far you expect more.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Last close used 147% of the day's average range",
+    "Levels near price, each marked support or resistance with its distance in points"
+   ]
+  },
+  {
+   "id": "16",
+   "file": "16-wait.jpg",
+   "png": "16-wait.png",
+   "feature": "Trade ideas",
+   "pillar": "Educational Principles",
+   "headline": "Some days the answer is wait.",
+   "sub": null,
+   "cta": "See the zones",
+   "shows": "Two crops joined: the Sell idea card reading None in reach, and the Buy idea card marked Too close today, telling you to use the zone as a level, not a trade.",
+   "angle": "The app only shows a trade idea when a zone has enough confluence and price has not already arrived. Otherwise it tells you to wait.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Sell idea: none in reach, no zone with enough confluence on that side",
+    "Buy idea: too close today, price was too close to the zone at 05:30 for the tested rule, so it is a level for the day, not a trade"
+   ]
+  },
+  {
+   "id": "17",
+   "file": "17-structure.jpg",
+   "png": "17-structure.png",
+   "feature": "Structure",
+   "pillar": "Product Showcase",
+   "headline": "Every level near price, in one list.",
+   "sub": null,
+   "cta": "See the levels",
+   "shows": "The Structure sheet's Levels near price: daily pivot, EMA 50, swing lows, prior day low and pair supports, each with its distance from price, two marked confluence.",
+   "angle": "Structure lists every level near price and flags where two line up, so you see confluence at a glance.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Levels near price: daily pivot, H4 EMA 50, H4 swing low, prior day low, pair resistance and supports",
+    "Where two levels line up the app marks confluence"
+   ]
+  },
+  {
+   "id": "18",
+   "file": "18-red-news.jpg",
+   "png": "18-red-news.png",
+   "feature": "Red news",
+   "pillar": "Product Showcase",
+   "headline": "Red news, on the calendar first.",
+   "sub": null,
+   "cta": "Check the calendar",
+   "shows": "The News tab's Next red news card and the week's calendar: Core CPI and CPI at 13:30, each with forecast and previous.",
+   "angle": "The app puts the high-impact releases for gold on one calendar, so a number never catches you mid-trade.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "This week: Core CPI m/m, Core CPI y/y, CPI m/m and CPI y/y, all at 13:30 UK on Thursday",
+    "Each shows the forecast and the previous figure"
+   ]
+  },
+  {
+   "id": "19",
+   "file": "19-macro-weighted.jpg",
+   "png": "19-macro-weighted.png",
+   "feature": "Macro for gold",
+   "pillar": "Educational Principles",
+   "headline": "Every driver, weighted.",
+   "sub": null,
+   "cta": "Check the drivers",
+   "shows": "The Macro for gold card: headwind for gold, with real yields (50% of macro) supportive, the dollar (30%) a headwind, inflation expectations (10%) a headwind and oil (10%) supportive.",
+   "angle": "Not every driver counts the same. The app weights them, so the biggest one gets the biggest say.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Macro for gold: headwind",
+    "Real yields 50% of macro, falling, supportive. Dollar 30%, rising fast, headwind",
+    "Inflation expectations 10%, headwind. Oil 10%, supportive"
+   ]
+  },
+  {
+   "id": "20",
+   "file": "20-fed.jpg",
+   "png": "20-fed.png",
+   "feature": "Rates and the Fed",
+   "pillar": "Educational Principles",
+   "headline": "The Fed, in one line.",
+   "sub": null,
+   "cta": "Check the drivers",
+   "shows": "The Rates and the Fed card with the Fed funds rate at 4.14% open, its one year step chart rising, marked a headwind for gold.",
+   "angle": "Each macro line comes with a chart and one sentence on what it means for gold.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Fed funds rate 4.14%, up 51 bp in six months, marked a headwind",
+    "Higher policy rates tend to weigh on gold"
+   ]
+  },
+  {
+   "id": "21",
+   "file": "21-uptrend.jpg",
+   "png": "21-uptrend.png",
+   "feature": "Technical picture",
+   "pillar": "Product Showcase",
+   "headline": "The trend, in plain English.",
+   "sub": null,
+   "cta": "See the chart",
+   "shows": "Two crops joined: the Technical picture card reading Uptrend with its written explanation, above the H1 chart with the rising wedge and zones drawn.",
+   "angle": "The app writes out what the trend is doing and why, then shows it on the chart.",
+   "facts": [
+    "A past example on gold, drawn by the app's own chart, not the current market",
+    "Technical picture: Uptrend",
+    "Daily lows were already stepping higher and the daily highs gave way too"
+   ]
+  },
+  {
+   "id": "22",
+   "file": "22-bat.jpg",
+   "png": "22-bat.png",
+   "feature": "Harmonic patterns",
+   "pillar": "Product Showcase",
+   "headline": "A Bat, caught forming.",
+   "sub": null,
+   "cta": "Spot patterns",
+   "shows": "An H4 gold chart with a Bat harmonic drawn as forming, its D point marked, beside a confirmed symmetrical triangle.",
+   "angle": "Harmonics are hard to spot by eye. The app draws them while they are still forming.",
+   "facts": [
+    "A past example on gold, drawn by the app's own chart, not the current market",
+    "Bat on H4: forming, with its D point marked",
+    "Symmetrical triangle: confirmed"
+   ]
+  },
+  {
+   "id": "23",
+   "file": "23-stress-first.jpg",
+   "png": "23-stress-first.png",
+   "feature": "Risk mood",
+   "pillar": "Educational Principles",
+   "headline": "Where stress shows first.",
+   "sub": null,
+   "cta": "Read the regime",
+   "shows": "Two crops joined: the volatility curve chart, near-term fear above longer-term, and the credit spreads chart, spreads widening.",
+   "angle": "Credit and volatility often move before stocks. The app tracks both as part of risk mood.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Volatility curve edging up: near-term fear above longer-term, stress is front-loaded",
+    "Credit spreads widening: lenders getting nervous. Credit often moves before stocks"
+   ]
+  },
+  {
+   "id": "24",
+   "file": "24-gold-silver.jpg",
+   "png": "24-gold-silver.png",
+   "feature": "Gold direction",
+   "pillar": "Educational Principles",
+   "headline": "Gold beating silver. What it says.",
+   "sub": null,
+   "cta": "Read the regime",
+   "shows": "The Gold vs silver row of Gold direction, rising and marked supportive, with its 60 day chart: defensive buying in metals.",
+   "angle": "When gold beats silver, the buying in metals is defensive. It is one of six reads behind gold direction.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Gold direction: 5 supportive, 1 headwind",
+    "Gold vs silver: rising, supportive",
+    "Gold beating silver: defensive buying in metals"
+   ]
+  },
+  {
+   "id": "25",
+   "file": "25-news-read.jpg",
+   "png": "25-news-read.png",
+   "feature": "News",
+   "pillar": "Product Showcase",
+   "headline": "The news, read for gold.",
+   "sub": null,
+   "cta": "Read the news",
+   "shows": "A News tab story on central-bank gold buying, marked bullish, with the latest points and a What it means for gold section.",
+   "angle": "Every story comes with what it means for gold, so you get the why, not just the headline.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Each story is marked bullish, bearish or mixed for gold",
+    "Each has the latest points and a What it means for gold section"
+   ]
+  },
+  {
+   "id": "26",
+   "file": "26-regimes.jpg",
+   "png": "26-regimes.png",
+   "feature": "Market regime",
+   "pillar": "Educational Principles",
+   "headline": "Four regimes. What each looks like.",
+   "sub": null,
+   "cta": "Read the regime",
+   "shows": "The Which regime sheet: risk-on and deflationary risk-off, each with what markets typically do and what it has meant for gold.",
+   "angle": "Gold behaves differently in each regime. The app shows what each one usually looks like across markets.",
+   "facts": [
+    "A real screen from the app, an example captured on one day, not the current market",
+    "Four regimes: risk-on, deflationary risk-off, inflationary risk-off, liquidation",
+    "Deflationary risk-off: historically gold's best backdrop, falling real yields and haven demand"
+   ]
+  }
+ ]
+}
