@@ -1,0 +1,95 @@
+{
+ "brandFrom": "../../sealed/posts.json",
+ "sources": "../../sealed/sources",
+ "out": "out/sealed",
+ "posts": [
+  {
+   "id": "01",
+   "slug": "fullbleed-seal",
+   "wash": "wax",
+   "kicker": "The close",
+   "headline": "Sealed at 21:12.|*Nothing to edit.",
+   "headSize": 84,
+   "textY": 800,
+   "sub": "100%, beat the plan. Then the day is final.",
+   "panels": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "r": 0,
+     "parts": [
+      {
+       "src": "app/fx-wax-ember-sealed.png",
+       "crop": [
+        0.0,
+        0.3,
+        1.0,
+        0.66
+       ],
+       "h": 900
+      }
+     ]
+    }
+   ],
+   "topScrim": 200,
+   "bottomScrim": 640
+  },
+  {
+   "id": "02",
+   "slug": "versus-molten-sealed",
+   "wash": "amber",
+   "kicker": "The press",
+   "headline": "Hold it.|*Then it sets.",
+   "headSize": 96,
+   "panels": [
+    {
+     "x": 64,
+     "y": 470,
+     "w": 952,
+     "dir": "row",
+     "gap": 24,
+     "h": 560,
+     "parts": [
+      {
+       "src": "app/fx-wax-ember-molten.png",
+       "crop": [
+        0.08,
+        0.3,
+        0.92,
+        0.72
+       ],
+       "label": "Molten",
+       "labelColor": "#FDB37A"
+      },
+      {
+       "src": "app/fx-wax-ember-sealed.png",
+       "crop": [
+        0.08,
+        0.3,
+        0.92,
+        0.72
+       ],
+       "label": "Sealed",
+       "labelColor": "#C6F24A"
+      }
+     ]
+    }
+   ],
+   "bottomScrim": 150
+  },
+  {
+   "id": "03",
+   "slug": "statement-yesterday",
+   "wash": "wax",
+   "kicker": "Honest by design",
+   "headline": "You can't|edit yesterday.|*That's the point.",
+   "headSize": 96,
+   "textY": 420,
+   "align": "center",
+   "sub": "No retro-edits. Sealed days lock forever.",
+   "subW": 760,
+   "bottomScrim": 0
+  }
+ ]
+}

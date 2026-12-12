@@ -46,6 +46,24 @@ Check any set with `--safe`. It paints TikTok's covered areas red on a second sh
 
 One colour per meaning, taken from the app. StrategyDynamics: green money and brand, blue tested, amber forward, violet ideas and Edge Finder.
 
+
+### Layouts beyond the classic card (added 12 Dec 2026)
+
+The launch sets all used the one card above and read as samey on a profile grid. Sean approved six more layouts on 12 Dec 2026, all in `make_posts.py` (see its docstring for the keys). Mix them within every new set; do not make a set from one layout.
+
+| Layout | Use it for | Keys |
+|---|---|---|
+| Spliced | two parts of one screen joined, e.g. a backtest curve over its numbers table | `panels` (dir col) |
+| Side by side | before vs after, passed vs failed, possible vs confirmed | `panels` (dir row, or col with `gap`) and `label` chips |
+| Big number | one figure carries the post (0/19, 36) | `numbers` with `label` |
+| Full-bleed close-up | one crop fills the frame, headline low over a dark fade | single-part `panels` at 0,0 w 1080, `bottomScrim`, `textY` |
+| Text only | an opinion or a hard truth | big `headSize`, optional `ghost`, `align: center` |
+| Carousel cover | first slide of a numbered series | `counter`, `swipe` |
+
+Worked examples of each, for all three brands: `visuals/tools/layout-examples/*.json` (render with `make_posts.py`, output goes to the git-ignored `out/` beside them, never into a brand folder, so it can't join the rotation).
+
+Content directions agreed the same day: the StrategyDynamics "lab notebook" (systems in review, ideas that died, the one that survived; only systems Sean is happy to share, rules kept out of shot), bigger and closer crops, and a question at the end of captions.
+
 ## The method, step by step
 
 1. **List the features.** One post per feature or moment. Aim for 24. Mix: the hero screens, the mid action moments, the honest ones, the price, one text only post.

@@ -1,0 +1,122 @@
+{
+ "brandFrom": "../../marketdynamics/posts.json",
+ "sources": "../../marketdynamics/sources",
+ "out": "out/md",
+ "posts": [
+  {
+   "id": "01",
+   "slug": "fullbleed-double-bottom",
+   "wash": "blue",
+   "kicker": "Patterns \u00b7 H4",
+   "headline": "Double bottom.|*Spotted and measured.",
+   "headSize": 84,
+   "textY": 850,
+   "sub": "Target 4,561. Stop 4,302. Drawn by the app on a past gold chart.",
+   "panels": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "r": 0,
+     "parts": [
+      {
+       "src": "ios/p2-3.png",
+       "crop": [
+        0.0,
+        0.2,
+        1.0,
+        0.58
+       ],
+       "h": 980
+      }
+     ]
+    }
+   ],
+   "topScrim": 200,
+   "bottomScrim": 780,
+   "cta": "Spot patterns"
+  },
+  {
+   "id": "02",
+   "slug": "bignum-36",
+   "wash": "amber",
+   "kicker": "The Daily Read",
+   "headline": "One number|*before London.",
+   "headSize": 72,
+   "numbers": [
+    {
+     "text": "36",
+     "x": 56,
+     "y": 360,
+     "size": 300,
+     "label": "Bias strength out of 100 \u00b7 bearish"
+    }
+   ],
+   "panels": [
+    {
+     "x": 64,
+     "y": 730,
+     "w": 952,
+     "parts": [
+      {
+       "src": "ios/today.png",
+       "crop": [
+        0.03,
+        0.335,
+        0.97,
+        0.5
+       ],
+       "h": 360
+      }
+     ]
+    }
+   ],
+   "cta": "Get the Read",
+   "bottomScrim": 150
+  },
+  {
+   "id": "03",
+   "slug": "versus-wedge",
+   "wash": "blue",
+   "kicker": "Patterns \u00b7 status",
+   "headline": "Same pattern.|*Two different calls.",
+   "sub": "A possible rising wedge, and a confirmed one.",
+   "panels": [
+    {
+     "x": 64,
+     "y": 470,
+     "w": 952,
+     "dir": "row",
+     "gap": 24,
+     "h": 640,
+     "parts": [
+      {
+       "src": "ios/p2-29.png",
+       "crop": [
+        0.0359,
+        0.1806,
+        0.9641,
+        0.7792
+       ],
+       "label": "Possible",
+       "labelColor": "#C3C8D2"
+      },
+      {
+       "src": "ios/p2-27.png",
+       "crop": [
+        0.0359,
+        0.1806,
+        0.9641,
+        0.7792
+       ],
+       "label": "Confirmed",
+       "labelColor": "#EBC75E"
+      }
+     ]
+    }
+   ],
+   "cta": "Spot patterns",
+   "bottomScrim": 150
+  }
+ ]
+}

@@ -13,6 +13,17 @@ SAFE ZONE (the reason for this tool). 4:5 is the tallest picture Instagram shows
 on a 9:16 screen and lays its own buttons down the right side and its caption over the bottom. So on this canvas:
   no words or call to action below y = 1215, and none right of x = 930 below y = 560.
 Screenshots may run under both. `--safe` draws those two areas in red so a layout can be checked by eye.
+
+LAYOUTS (Dec 2026). Every post still has the brand mark, blooms and fine print; what goes between is up to the post:
+  classic     kicker + headline at the top, one or more `visuals`, CTA. The default; nothing to set.
+  panels      `panels`: several crops joined into one framed panel (curve over its numbers) or side by side
+              (before vs after). Each part can carry a coloured label chip.
+  big number  `numbers` with an optional `label` under each: one huge figure carries the post.
+  full bleed  a visual with x 0, y 0, w 1080, h 1350, r 0, flat, plus a tall bottomScrim; headline low via textY.
+  statement   no visuals, big headSize, optional `ghost` (a huge faint numeral or word behind the text).
+  cover       `counter` ("1/7", top right) and `swipe` ("Swipe" + arrow, in place of the CTA) for carousel slides.
+`align: "center"` centres kicker, headline and sub. `cta: ""` drops the CTA button. A spec may say
+`brandFrom: "<other spec.json>"` to borrow that spec's brand block.
 """
 import html
 import json
@@ -102,6 +113,60 @@ def visual(v, src_dir):
             f'left:{-x0 * iw * scale:.1f}px;top:{-y0 * ih * scale:.1f}px"></div>')
 
 
+def fill(path, crop, pw, ph):
+    """An <img> that covers a pw x ph box with the crop, centred (like object-fit: cover)."""
+    iw, ih = Image.open(path).size
+    x0, y0, x1, y1 = crop
+    cw, ch = (x1 - x0) * iw, (y1 - y0) * ih
+    s = max(pw / cw, ph / ch)
+    left, top = -x0 * iw * s - (cw * s - pw) / 2, -y0 * ih * s - (ch * s - ph) / 2
+    return f'<img src="{url(path)}" style="position:absolute;max-width:none;width:{iw * s:.1f}px;left:{left:.1f}px;top:{top:.1f}px">'
+
+
+def panel(pn, src_dir, ink):
+    """Crops joined into one panel. dir col = stacked (one frame, hairline dividers), row = side by side.
+    gap > 0 gives each part its own frame. Each part: src, crop, optional h (col) and label / labelColor."""
+    parts, x, y, w = pn["parts"], pn["x"], pn["y"], pn["w"]
+    row, gap, r = pn.get("dir", "col") == "row", pn.get("gap", 0), pn.get("r", 30)
+    n = len(parts)
+    boxes, cx, cy = [], 0, 0
+    for i, pt in enumerate(parts):
+        path = os.path.join(src_dir, pt["src"])
+        crop = pt.get("crop", [0, 0, 1, 1])
+        if row:
+            pw = (w - gap * (n - 1)) / n
+            ph = pn["h"]
+        else:
+            pw = w
+            iw, ih = Image.open(path).size
+            ph = pt.get("h") or (crop[3] - crop[1]) * ih * pw / ((crop[2] - crop[0]) * iw)
+        boxes.append((cx, cy, pw, ph, path, crop, pt))
+        if row:
+            cx += pw + (gap or 0)
+        else:
+            cy += ph + (gap or 0)
+    tw = w
+    th = pn["h"] if row else cy - (gap or 0)
+    out = []
+    frame = "box-shadow:0 0 0 1.5px rgba(255,255,255,.13),0 40px 110px rgba(0,0,0,.7)"
+    for i, (bx, by, pw, ph, path, crop, pt) in enumerate(boxes):
+        rad = f"border-radius:{r}px;{frame};" if gap else ""
+        div = ""
+        if not gap and i:
+            div = (f'<div style="position:absolute;left:0;top:0;{"width:2px;height:100%" if row else "height:2px;width:100%"};'
+                   f'background:rgba(255,255,255,.16);z-index:2"></div>')
+        lab = ""
+        if pt.get("label"):
+            col = pt.get("labelColor", ink)
+            lab = (f'<div style="position:absolute;left:18px;top:18px;z-index:3;padding:9px 16px 8px;border-radius:999px;font-size:19px;'
+                   f'font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:{col};background:rgba(8,9,12,.86);'
+                   f'border:1.5px solid {col}">{html.escape(pt["label"])}</div>')
+        out.append(f'<div style="position:absolute;overflow:hidden;left:{bx:.1f}px;top:{by:.1f}px;width:{pw:.1f}px;height:{ph:.1f}px;{rad}">'
+                   f'{fill(path, crop, pw, ph)}{div}{lab}</div>')
+    outer = "" if gap else f"overflow:hidden;border-radius:{r}px;{frame};"
+    return f'<div style="position:absolute;left:{x}px;top:{y}px;width:{tw:.1f}px;height:{th:.1f}px;{outer}">{"".join(out)}</div>'
+
+
 def callout(c):
     """A label with a line to a point: at = the point on the canvas, x/y = the label's top left."""
     ax, ay = c["at"]
@@ -128,7 +193,10 @@ def page(brand, p, src_dir, n, safe):
         f'<div class="bloom" style="width:1000px;height:700px;left:40px;bottom:-380px;opacity:.28;background:radial-gradient(circle,{b1},transparent 70%)"></div>',
         stars(n) if brand.get("stars", True) else "",
     ]
+    for g in p.get("ghost", []):
+        body.append(f'<div class="num" style="left:{g["x"]}px;top:{g["y"]}px;font-size:{g.get("size", 620)}px;color:{g.get("color", "rgba(255,255,255,.045)")}">{html.escape(g["text"])}</div>')
     body += [visual(v, src_dir) for v in p.get("visuals", []) if not v.get("front")]
+    body += [panel(pn, src_dir, ink) for pn in p.get("panels", [])]
     if p.get("topScrim"):
         body.append(f'<div class="scrim" style="top:0;height:{p["topScrim"]}px;background:linear-gradient(180deg,{brand["field"]} 0%,{brand["field"]}F2 55%,transparent)"></div>')
     bs = p.get("bottomScrim", 360)
@@ -137,19 +205,29 @@ def page(brand, p, src_dir, n, safe):
     body += [visual(v, src_dir) for v in p.get("visuals", []) if v.get("front")]
     wm = brand["wordmark"]
     body.append(f'<div class="brand"><img src="{url(os.path.join(src_dir, brand["mark"]))}"><span>{wm[0]}<b>{wm[1]}</b></span></div>')
+    mid = p.get("align") == "center"
+    ctr = "left:0;width:1080px;text-align:center;"
     if p.get("kicker"):
-        body.append(f'<div class="k" style="top:{ty}px;color:{ink}">{html.escape(p["kicker"])}</div>')
-    body.append(f'<h1 style="top:{hy}px;font-size:{hs}px;width:{p.get("headW", 960)}px">{head}</h1>')
+        body.append(f'<div class="k" style="top:{ty}px;color:{ink};{ctr if mid else ""}">{html.escape(p["kicker"])}</div>')
+    body.append(f'<h1 style="top:{hy}px;font-size:{hs}px;{ctr if mid else "width:" + str(p.get("headW", 960)) + "px"}">{head}</h1>')
     if p.get("sub"):
-        body.append(f'<div class="s" style="top:{sy:.0f}px;width:{p.get("subW", 860)}px">{html.escape(p["sub"])}</div>')
+        sw = p.get("subW", 860)
+        body.append(f'<div class="s" style="top:{sy:.0f}px;width:{sw}px;{"left:" + str((W - sw) // 2) + "px;text-align:center" if mid else ""}">{html.escape(p["sub"])}</div>')
     for nm in p.get("numbers", []):
         body.append(f'<div class="num" style="left:{nm["x"]}px;top:{nm["y"]}px;font-size:{nm.get("size", 150)}px;color:{nm.get("color", ink)}">{html.escape(nm["text"])}</div>')
+        if nm.get("label"):
+            body.append(f'<div class="k" style="left:{nm["x"] + nm.get("labelX", 8)}px;top:{nm["y"] + nm.get("size", 150) * nm.get("labelGap", 1.1):.0f}px;color:{nm.get("labelColor", "#C3C8D2")}">{html.escape(nm["label"])}</div>')
     for pl in p.get("pills", []):
         spans = "".join(f'<span class="g">{html.escape(t[1:])}</span>' if t.startswith("#") else f'<span style="color:{pl.get("color", ink)};border-color:{pl.get("color", ink)}55">{html.escape(t)}</span>' for t in pl["items"])
         body.append(f'<div class="pills" style="left:{pl["x"]}px;top:{pl["y"]}px;width:{pl["w"]}px">{spans}</div>')
     body += [callout(c) for c in p.get("callouts", [])]
     cy = p.get("ctaY", 1128)
-    body.append(f'<div class="cta" style="top:{cy}px"><div class="p" style="background:linear-gradient(90deg,{brand["cta"][0]},{brand["cta"][1]},{brand["cta"][2]})">{html.escape(p.get("cta", brand["defaultCta"]))}</div><div class="u">{brand["url"]}</div></div>')
+    if p.get("swipe"):
+        body.append(f'<div class="cta" style="top:{cy}px"><div class="u" style="font-size:30px;color:{ink}">{html.escape(p["swipe"])} &#8594;</div><div class="u" style="color:#8A90A0">{brand["url"]}</div></div>')
+    elif p.get("cta", True) != "":
+        body.append(f'<div class="cta" style="top:{cy}px"><div class="p" style="background:linear-gradient(90deg,{brand["cta"][0]},{brand["cta"][1]},{brand["cta"][2]})">{html.escape(p.get("cta", brand["defaultCta"]))}</div><div class="u">{brand["url"]}</div></div>')
+    if p.get("counter"):
+        body.append(f'<div style="position:absolute;right:64px;top:62px;font-size:24px;font-weight:700;letter-spacing:.12em;color:#AEB4C0">{html.escape(p["counter"])}</div>')
     fine = p.get("fine", brand.get("fine", ""))
     if fine:
         body.append(f'<div class="fine">{html.escape(fine)}</div>')
@@ -180,6 +258,9 @@ def main():
     only = set(args[1:])
     spec = json.load(open(spec_path))
     base = os.path.dirname(spec_path)
+    if spec.get("brandFrom"):
+        other = os.path.join(base, spec["brandFrom"])
+        spec.setdefault("brand", json.load(open(other))["brand"])
     src_dir, out_dir = os.path.join(base, spec["sources"]), os.path.join(base, spec["out"] + ("-safecheck" if safe else ""))
     os.makedirs(out_dir, exist_ok=True)
     manifest, thumbs = [], []

@@ -9,3 +9,4 @@ node_modules/
 visuals/*/sources/
 visuals/*/*-safecheck/
 visuals/*/*/*.png
+visuals/tools/layout-examples/out/

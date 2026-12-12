@@ -1,0 +1,203 @@
+{
+ "brandFrom": "../../strategydynamics/posts.json",
+ "sources": "../../strategydynamics/sources",
+ "out": "out/sd",
+ "posts": [
+  {
+   "id": "01",
+   "slug": "split-curve-numbers",
+   "wash": "blue",
+   "kicker": "Backtest \u00b7 gold",
+   "headline": "+38.9%.|*Here's what's under it.",
+   "headSize": 80,
+   "panels": [
+    {
+     "x": 64,
+     "y": 420,
+     "w": 952,
+     "parts": [
+      {
+       "src": "web/bt-gold-tall.png",
+       "crop": [
+        0.1,
+        0.092,
+        0.53,
+        0.195
+       ],
+       "h": 390,
+       "label": "The curve"
+      },
+      {
+       "src": "web/bt-gold-tall.png",
+       "crop": [
+        0.545,
+        0.04,
+        0.98,
+        0.112
+       ],
+       "label": "The numbers"
+      }
+     ]
+    }
+   ],
+   "cta": "Test your idea",
+   "bottomScrim": 150
+  },
+  {
+   "id": "02",
+   "slug": "versus-stress",
+   "wash": "green",
+   "kicker": "Stress test",
+   "headline": "Same test.|*Two verdicts.",
+   "sub": "400 shuffled futures each. The worst 5% ended +27% on one and -9% on the other.",
+   "panels": [
+    {
+     "x": 64,
+     "y": 500,
+     "w": 952,
+     "gap": 24,
+     "parts": [
+      {
+       "src": "web/st-gold.png",
+       "crop": [
+        0.1,
+        0.088,
+        0.98,
+        0.192
+       ],
+       "label": "Passed",
+       "labelColor": "#4EF0A0"
+      },
+      {
+       "src": "web/st-prop.png",
+       "crop": [
+        0.1,
+        0.088,
+        0.98,
+        0.192
+       ],
+       "label": "Failed",
+       "labelColor": "#FF8A8A"
+      }
+     ]
+    }
+   ],
+   "cta": "Stress yours",
+   "bottomScrim": 150
+  },
+  {
+   "id": "03",
+   "slug": "bignum-zero",
+   "wash": "violet",
+   "kicker": "Edge Finder \u00b7 gold \u00b7 5 years",
+   "headline": "It found nothing.|*And said so.",
+   "headSize": 64,
+   "numbers": [
+    {
+     "text": "0/19",
+     "x": 56,
+     "y": 360,
+     "size": 270,
+     "label": "ideas survived after costs"
+    }
+   ],
+   "panels": [
+    {
+     "x": 64,
+     "y": 720,
+     "w": 952,
+     "parts": [
+      {
+       "src": "web/hunt-a-2500.png",
+       "crop": [
+        0.12,
+        0.3,
+        0.62,
+        0.7
+       ],
+       "h": 360,
+       "label": "107 trails. Red died unseen.",
+       "labelColor": "#FF8A8A"
+      }
+     ]
+    }
+   ],
+   "cta": "Hunt your market",
+   "bottomScrim": 150
+  },
+  {
+   "id": "04",
+   "slug": "statement-die",
+   "wash": "violet",
+   "kicker": "Honest by design",
+   "headline": "Most ideas|should die.|*Better on a backtest|*than in your account.",
+   "headSize": 100,
+   "textY": 300,
+   "sub": "19 ideas on gold. None survived. That is the job working.",
+   "ghost": [
+    {
+     "text": "0",
+     "x": 610,
+     "y": 560,
+     "size": 820
+    }
+   ],
+   "cta": "Hunt your market",
+   "bottomScrim": 0
+  },
+  {
+   "id": "05",
+   "slug": "fullbleed-galaxy",
+   "wash": "green",
+   "kicker": "Your systems",
+   "headline": "Every star|*is a system.",
+   "headSize": 96,
+   "textY": 790,
+   "sub": "Bigger and brighter means it tested better.",
+   "panels": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "r": 0,
+     "parts": [
+      {
+       "src": "ios/galaxy2.png",
+       "crop": [
+        0.0,
+        0.24,
+        1.0,
+        0.58
+       ],
+       "h": 900
+      }
+     ]
+    }
+   ],
+   "topScrim": 220,
+   "bottomScrim": 700,
+   "cta": "See yours"
+  },
+  {
+   "id": "06",
+   "slug": "cover-8-checks",
+   "wash": "blue",
+   "kicker": "Before money",
+   "headline": "8 checks|*before a penny|*goes on.",
+   "headSize": 118,
+   "textY": 470,
+   "sub": "Not a gate. Information. One check per slide.",
+   "ghost": [
+    {
+     "text": "08",
+     "x": 420,
+     "y": 660,
+     "size": 700
+    }
+   ],
+   "counter": "1/9",
+   "swipe": "Swipe",
+   "bottomScrim": 0
+  }
+ ]
+}
