@@ -35,7 +35,9 @@ const liveBrands = () => String(process.env.ROTATION_BRANDS || '').split(',').ma
 // A caption belongs to the wording of a picture: if the manifest entry changes
 // (re-render with new numbers), its hash changes and old captions stop being used.
 function entryHash(p) {
-  return crypto.createHash('sha1').update(JSON.stringify([p.headline, p.sub, p.shows, p.angle, p.facts])).digest('hex').slice(0, 10);
+  const base = [p.headline, p.sub, p.shows, p.angle, p.facts];
+  if (p.slides && p.slides.length) base.push(p.slides.map((s) => [s.headline, s.sub, s.shows]));   // carousels only: single pictures keep their old hashes
+  return crypto.createHash('sha1').update(JSON.stringify(base)).digest('hex').slice(0, 10);
 }
 
 function loadPool(brand) {
@@ -49,7 +51,10 @@ function loadPool(brand) {
     for (const p of m.posts || []) {
       const file = path.join(dir, set, p.file || '');
       if (!p.id || !/\.jpe?g$/i.test(file) || !fs.existsSync(file)) continue;   // JPG only: TikTok rejects PNG
-      pool.posts.push({ key: `${set}/${p.id}`, set, id: p.id, file, entry: p, hash: entryHash(p) });
+      // A carousel (manifest `slides`) posts only if every slide is there; a half carousel is skipped, not posted short.
+      const slides = (p.slides || []).map((sl) => path.join(dir, set, sl.file || ''));
+      if (slides.some((f) => !/\.jpe?g$/i.test(f) || !fs.existsSync(f))) { console.warn(`rotation: skipping ${brand}/${set}/${p.id}: a carousel slide is missing`); continue; }
+      pool.posts.push({ key: `${set}/${p.id}`, set, id: p.id, file, files: [file, ...slides], entry: p, hash: entryHash(p) });
     }
     try {
       const c = JSON.parse(fs.readFileSync(path.join(dir, set, 'captions.json'), 'utf8'));
@@ -83,7 +88,8 @@ const GENERIC_BANNED = [/guarantee/i, /risk-free/i, /\bsignals?\b/i, /—/, /\b(
 function lintCaption(c, post, rules = '', { maxTags = 5 } = {}) {
   const out = [];
   const e = post.entry;
-  const ok = new Set([...numbersIn([e.headline, e.sub, e.shows, e.cta, ...(e.facts || [])].join(' | ')), ...ruleList(rules, 'ALLOWED NUMBERS').map(Number)]);
+  const slideText = (e.slides || []).flatMap((s) => [s.headline, s.sub, s.shows]);
+  const ok = new Set([...numbersIn([e.headline, e.sub, e.shows, e.cta, ...(e.facts || []), ...slideText].join(' | ')), ...ruleList(rules, 'ALLOWED NUMBERS').map(Number)]);
   const banned = ruleList(rules, 'BANNED WORDS').map((w) => new RegExp(`(?<![-\\w])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i'));
   const allowed = ruleList(rules, 'ALLOWED PHRASES');
   const parts = { instagram: c.ig_caption, tiktok: `${c.tiktok_title}\n${c.tiktok_caption}`, threads: c.threads_text };
@@ -119,10 +125,11 @@ function buildPrompt({ label, post, rules, variant, threadsShort, ownHooks = [],
     p.pillar ? `CONTENT PILLAR: ${p.pillar}` : '',
     `FEATURE: ${p.feature}`,
     `WHAT IS ON SCREEN: ${p.shows}`,
+    (p.slides || []).length ? `This is a CAROUSEL of ${p.slides.length + 1} slides. The picture you can see is slide 1, the cover. The reader swipes on to: ${p.slides.map((sl, i) => `slide ${i + 2}, "${sl.headline}"${sl.sub ? ` (${sl.sub})` : ''}: ${sl.shows}`).join(' | ')}. Write for the whole carousel and give the reader a reason to swipe. On Threads only the cover is posted, so the Threads text must stand on its own.` : '',
     `ANGLE: ${p.angle}`,
     `FACTS: ${(p.facts || []).join(' | ')}`,
     'RULES:',
-    `- NUMBERS: the only figures you may write as digits are the ones in FACTS, in the headline and line quoted above${ruleList(rules, 'ALLOWED NUMBERS').length ? `, and these: ${ruleList(rules, 'ALLOWED NUMBERS').join(', ')}` : ''}. Anything else is left out or said in words without a figure. A caption with any other digit is thrown away automatically.`,
+    `- NUMBERS: the only figures you may write as digits are the ones in FACTS, in the headline and line quoted above, in the carousel slides if there are any${ruleList(rules, 'ALLOWED NUMBERS').length ? `, and these: ${ruleList(rules, 'ALLOWED NUMBERS').join(', ')}` : ''}. Anything else is left out or said in words without a figure. A caption with any other digit is thrown away automatically.`,
     '- EVERGREEN: no "today", "this week", "new", "just launched", "now live", dates or anything that goes stale.',
     '- No em dashes. At most one exclamation mark. No invented anecdotes, customers, results or founder stories: only what the brief states.',
     '- Instagram: 100-180 words, hook on line 1, exactly 5 hashtags chosen by the brief\'s rules. TikTok: title up to 90 characters, caption 120-300 characters.',
@@ -242,6 +249,40 @@ function mount(d) {
     return `${d.publicBase()}/images/cache/${name}`;
   }
 
+  // ── Instagram story ──
+  // A 9:16 frame around a 4:5 picture: the picture blurred as the backdrop, the post
+  // itself between Instagram's top bar and reply box, and "Link in bio" under it.
+  // Instagram's API has no link sticker, so the words point to the bio instead.
+  function storyHtml(file) {
+    const src = `data:image/jpeg;base64,${fs.readFileSync(file).toString('base64')}`;
+    return `<!doctype html><html><body style="margin:0;width:1080px;height:1920px;overflow:hidden;background:#07080C">
+<img src="${src}" style="position:absolute;left:-120px;top:-120px;width:1320px;height:2160px;object-fit:cover;filter:blur(70px) brightness(.42) saturate(1.2)">
+<img src="${src}" style="position:absolute;left:40px;top:250px;width:1000px;height:1250px;border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.6)">
+<div style="position:absolute;left:0;right:0;top:1560px;text-align:center;font:600 44px -apple-system,'Helvetica Neue',Arial,sans-serif;letter-spacing:.02em;color:#fff">Link in bio &#8599;</div>
+</body></html>`;
+  }
+  async function storyUrl(file) {
+    const name = `${crypto.createHash('sha1').update(fs.readFileSync(file)).update('story-v1').digest('hex')}.jpg`;
+    const dest = path.join(d.IMG_CACHE_DIR, name);
+    if (!fs.existsSync(dest)) fs.writeFileSync(dest, await d.renderStory(storyHtml(file)));
+    return `${d.publicBase()}/images/cache/${name}`;
+  }
+  // POST /api/rotation/story — body { brand, key, dry? }. Posts that picture now as a story
+  // on the brand's Instagram (dry: only renders it and returns the URL). Not on a timer.
+  d.app.post('/api/rotation/story', async (req, res) => {
+    try {
+      const brand = Object.keys(d.BRANDS).find((b) => b.toLowerCase() === String(req.body?.brand || '').toLowerCase());
+      const post = brand ? loadPool(brand).posts.find((p) => p.key === req.body?.key) : null;
+      if (!post) return res.status(404).json({ error: 'no such brand/picture' });
+      const channelId = d.BRANDS[brand].channels.instagram;
+      if (!channelId) return res.status(400).json({ error: `${brand} has no Instagram channel` });
+      const url = await storyUrl(post.file);
+      if (req.body?.dry) return res.json({ ok: true, url });
+      const r = await d.bufferCreatePost({ channelId, platform: 'instagram', story: true, mode: 'now', text: '', imageUrls: [url] });
+      res.json({ ...r, url });
+    } catch (e) { res.status(502).json({ error: e.message }); }
+  });
+
   const channelsOf = (brand) => d.PLATFORMS.filter((pf) => d.BRANDS[brand].channels[pf]);
   const nextVariant = (rows, brand, key) => rows.filter((r) => r.brand === brand && r.key === key).reduce((m, r) => Math.max(m, r.variant), 0) + 1;
 
@@ -358,7 +399,8 @@ function mount(d) {
           log.push(entry);
           const B = d.BRANDS[brand];
           const r = await d.bufferCreatePost({
-            channelId: B.channels[pf], platform: pf, dueAt: entry.due_at, imageUrls: [imageUrl(post.file)],
+            // Carousels: every slide on Instagram (max 10) and TikTok; Threads gets the cover only.
+            channelId: B.channels[pf], platform: pf, dueAt: entry.due_at, imageUrls: (pf === 'threads' ? [post.file] : post.files.slice(0, 10)).map(imageUrl),
             text: { instagram: caption.ig_caption, tiktok: caption.tiktok_caption, threads: caption.threads_text }[pf],
             threadsTopic: pf === 'threads' ? (caption.threads_topic || undefined) : undefined,
             link: pf === 'instagram' ? B.link : undefined,

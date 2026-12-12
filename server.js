@@ -456,13 +456,13 @@ async function getBrowser() {
 // Render a full 1080×1350 HTML document to a PNG Buffer. Puppeteer v24 returns a
 // Uint8Array, so callers get a Node Buffer (res.send would JSON-serialize a raw
 // Uint8Array into {"0":137,...}).
-async function renderHtmlToPng(html, type = 'png') {
+async function renderHtmlToPng(html, type = 'png', w = GRAPHIC_W, h = GRAPHIC_H) {
   let page;
   try {
     const browser = await getBrowser();
     page = await browser.newPage();
     // deviceScaleFactor 1 → the PNG is exactly 1080×1350 (Instagram portrait).
-    await page.setViewport({ width: GRAPHIC_W, height: GRAPHIC_H, deviceScaleFactor: 1 });
+    await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
     // domcontentloaded (not networkidle0): a single stalled font/image request
     // must never hang the render. We then explicitly wait for fonts + images
     // with hard caps so text/images are painted before the screenshot.
@@ -484,7 +484,7 @@ async function renderHtmlToPng(html, type = 'png') {
     const png = await page.screenshot({
       type: type === 'jpeg' ? 'jpeg' : 'png',
       ...(type === 'jpeg' ? { quality: 92 } : {}),
-      clip: { x: 0, y: 0, width: GRAPHIC_W, height: GRAPHIC_H },
+      clip: { x: 0, y: 0, width: w, height: h },
     });
     return Buffer.from(png);
   } finally {
@@ -625,7 +625,7 @@ app.get('/api/channels', (req, res) => {
 // imageUrls: array of public image URLs (1..n → carousel on IG, photo set on
 // TikTok, single image on Threads). link: Instagram Shop Grid URL for the post.
 // tiktokTitle: the bold title TikTok shows above the caption (≤ 90 chars).
-async function bufferCreatePost({ channelId, text, imageUrl, imageUrls, mode, dueAt, platform, thread, threadsTopic, link, tiktokTitle }) {
+async function bufferCreatePost({ channelId, text, imageUrl, imageUrls, mode, dueAt, platform, thread, threadsTopic, link, tiktokTitle, story }) {
   const urls = (imageUrls && imageUrls.length) ? imageUrls : (imageUrl ? [imageUrl] : []);
   const input = {
     channelId,
@@ -641,7 +641,9 @@ async function bufferCreatePost({ channelId, text, imageUrl, imageUrls, mode, du
   if (platform === 'instagram') {
     // type stays 'post' for carousels too — Buffer infers carousel from multiple assets
     // ("Instagram does not support the 'carousel' post type", verified 2 Oct 2026).
-    input.metadata = { instagram: { type: 'post', shouldShareToFeed: true, ...(link ? { link } : {}) } };
+    input.metadata = story
+      ? { instagram: { type: 'story', shouldShareToFeed: false } }   // Stories: no caption, no link sticker (Instagram's API has none)
+      : { instagram: { type: 'post', shouldShareToFeed: true, ...(link ? { link } : {}) } };
   }
   if (platform === 'tiktok') {
     input.metadata = { tiktok: { title: String(tiktokTitle || text || '').split('\n')[0].slice(0, 90) } };
@@ -1402,6 +1404,8 @@ app.get('/api/insights', async (req, res) => {
 require('./rotation').mount({
   app, getSheets: getSheetsClient, SPREADSHEET_ID, ensureTab, BRANDS, PLATFORMS, bufferCreatePost, publicBase, IMG_CACHE_DIR,
   bufferPostStatus, alert: sendAlert,
+  // 9:16 Instagram story made from a 4:5 rotation picture (JPEG).
+  renderStory: (html) => renderHtmlToPng(html, 'jpeg', 1080, 1920),
   // Same model, schema and briefs as the photo composers; the picture goes in as base64.
   generate: async (brand, userText, imageFile) => {
     const sealed = brand === 'Sealed';

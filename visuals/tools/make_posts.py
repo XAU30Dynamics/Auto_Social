@@ -22,6 +22,9 @@ LAYOUTS (Dec 2026). Every post still has the brand mark, blooms and fine print; 
   full bleed  a visual with x 0, y 0, w 1080, h 1350, r 0, flat, plus a tall bottomScrim; headline low via textY.
   statement   no visuals, big headSize, optional `ghost` (a huge faint numeral or word behind the text).
   cover       `counter` ("1/7", top right) and `swipe` ("Swipe" + arrow, in place of the CTA) for carousel slides.
+  carousel    `slides`: a list of extra slides (each like a post: headline, sub, shows, visuals...) after this cover.
+              Written as <id>-<slug>-s2.jpg ... and listed under the cover's manifest entry; the rotation posts the
+              cover and its slides as one carousel on Instagram and TikTok (Threads gets the cover).
 `align: "center"` centres kicker, headline and sub. `cta: ""` drops the CTA button. A spec may say
 `brandFrom: "<other spec.json>"` to borrow that spec's brand block.
 """
@@ -272,9 +275,24 @@ def main():
             print(name)
         if os.path.exists(out):
             thumbs.append(out)
-        manifest.append({"id": p["id"], "file": name + ".jpg", "png": name + ".png", "feature": p.get("feature"), "pillar": p.get("pillar"),
-                         "headline": p["headline"].replace("|", " ").replace("*", ""), "sub": p.get("sub"), "cta": p.get("cta", spec["brand"]["defaultCta"]),
-                         "shows": p.get("shows"), "angle": p.get("angle"), "facts": p.get("facts", [])})
+        entry = {"id": p["id"], "file": name + ".jpg", "png": name + ".png", "feature": p.get("feature"), "pillar": p.get("pillar"),
+                 "headline": p["headline"].replace("|", " ").replace("*", ""), "sub": p.get("sub"), "cta": p.get("cta", spec["brand"]["defaultCta"]),
+                 "shows": p.get("shows"), "angle": p.get("angle"), "facts": p.get("facts", [])}
+        # Carousel: the post itself is slide 1 (the cover); `slides` are slides 2..N, each a post-like dict that borrows the
+        # cover's wash and kicker. Files are <id>-<slug>-s2.jpg ... The rotation posts them together (Instagram, TikTok).
+        if p.get("slides"):
+            total = len(p["slides"]) + 1
+            entry["slides"] = []
+            for k, sl in enumerate(p["slides"], 2):
+                q = {"wash": p.get("wash"), "kicker": p.get("kicker", ""), "counter": f"{k}/{total}", "cta": ""}
+                q = {kk: vv for kk, vv in q.items() if vv is not None}
+                q.update(sl)
+                sname = f"{name}-s{k}"
+                if not only or p["id"] in only:
+                    shoot(page(spec["brand"], q, src_dir, n, safe), os.path.join(out_dir, sname + ".png"))
+                    print(sname)
+                entry["slides"].append({"file": sname + ".jpg", "headline": q["headline"].replace("|", " ").replace("*", ""), "sub": q.get("sub"), "shows": q.get("shows")})
+        manifest.append(entry)
     if not safe:
         json.dump({"brand": spec["brand"]["name"], "size": [W, H], "posts": manifest}, open(os.path.join(out_dir, "manifest.json"), "w"), indent=1)
     cols, tw = 5, 324
