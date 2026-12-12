@@ -132,7 +132,7 @@ Added 13 Nov 2026. `rotation.js` (logic + hourly job; `server.js` only wires it 
 
 ## Brand brief — source of truth
 
-The AI brand brief that drives ALL generated content lives in the `Brief` tab of the Posts spreadsheet, **split across `A1` + `A2`** (a single cell caps at 50k chars; the brief outgrew it). The post generator, thread generator and photo composer read those cells (10-min cache) — the cells are what the AI obeys. The split point is the `# 6. Content Pillars` heading (moved there from `# 9. Trading methodology` on 12 Nov 2026, when the StrategyDynamics 2.0 section took A1 near the 50k cap; A1 is ~42k now); `A1 + A2` concatenated (no separator) must equal `BRIEF.md` byte-for-byte.
+The AI brand brief that drives ALL generated content lives in the `Brief` tab of the Posts spreadsheet, **split across `A1` + `A2`** (a single cell caps at 50k chars; the brief outgrew it). The post generator, thread generator and photo composer read those cells (10-min cache) — the cells are what the AI obeys. The split point is the `## 2.4 StrategyDynamics App` heading (moved there on 12 Dec 2026 with brief 1.9, when the split at `# 6. Content Pillars` would have put A1 at ~49k of the 50k cap; A1 is ~30k and A2 ~41k now); `A1 + A2` concatenated (no separator) must equal `BRIEF.md` byte-for-byte.
 
 **Threads auto-poster: decommissioned 21 Nov 2026.** Make scenario `9482193` had been switched off since mid-Aug; the dashboard's Auto Threads tab, `GET /api/threadlog` and the `AUTOPOSTER_PROMPT.md` mirror were removed. `Brief!A3` (its old prompt) and the `ThreadLog` tab are left in the sheet, unused.
 

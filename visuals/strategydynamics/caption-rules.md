@@ -1,4 +1,4 @@
-ALLOWED NUMBERS: 9.99, 39, 149, 2.0
+ALLOWED NUMBERS: 9.99, 39, 149, 2.0, 14, 51, 62.8
 BANNED WORDS: free, trial, annual, per year, VPS, self-hosted, unlimited
 ALLOWED PHRASES: no free plan, no free trial, no trial, RSI-free
 

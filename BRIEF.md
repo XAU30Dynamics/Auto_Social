@@ -4,9 +4,9 @@ Social Media Brand Brief
 
 *The single source of truth for every post the AI generates.*
 
-**Version 1.8**
+**Version 1.9**
 
-Last updated: 12 November 2026 (StrategyDynamics 2.0: new features, new prices, no trial, the engine; Discord no longer bundled)
+Last updated: 12 December 2026 (StrategyDynamics updates since the 2.0 launch: prop passes, futures costs, Verify and Raw edge, Edge Finder shapes, forward calendar, 62.8 million candles; "build your own bot, we don't sell one")
 
 Owner: TraderS
 
@@ -258,6 +258,8 @@ In one sentence: a member 3 months in has a far greater understanding of how XAU
 
 ## 2.2 Custom Bot Builds (Whop)
 
+Still offered, but NOT promoted in social posts: never mention bot builds, Whop or their prices in a post. Posts about bots say "build your own" (section 2.4).
+
 Two tiers, scaled by depth of work involved:
 
 - Generated Build — £199 — built directly through StrategyDynamics at pace. Does not include optimisation work.
@@ -390,21 +392,34 @@ There is NO free plan, NO free trial and NO annual plan. Never write "free plan"
 
 ### What it is — the one-line version
 
-Build a trading system, test it with real costs, forward test it on new bars every morning, then send it to your platform as a bot. One object runs through the whole app: the System, which moves Idea → Draft → Tested → Forward → Deployed → Retired.
+Build a trading system, test it with real costs, forward test it on new bars every morning, then send it to your platform as a bot. One object runs through the whole app: the System, which moves Idea → Draft → Tested → Forward → Deployed → Retired. Five tabs: Home, Build, Test, Forward, Portfolio.
+
+### Build your own bot — we don't sell one
+
+People regularly ask whether "the bot" is for sale. It is not: StrategyDynamics sells no bot. It is where you build your own automated trading system, prove it, and take it to your own platform. Make this clear in posts that show bots, exports or results, so nobody reads a result as a product they can buy.
+
+- You build the system: describe it in words, build it from a file, or let Edge Finder find one.
+- You test it, then forward test it on new bars every morning on our servers. The forward test is simulated: it never touches a live account and places no real trades.
+- Institutional exports it as a bot for your platform (six targets, below). You install it on your own platform, run it on your own broker account on your own machine or VPS, and you own the result.
+- The app never trades your account and has no live trade feed. "Deployed" is only a badge recording that the code was copied, and when. The forward test keeps running as the record.
+
+Say: "build your own bot", "your system, your rules, your broker", "an app for building automated trading systems". Never say or imply: "our bot", "buy the bot", "copy our trades", "the app trades for you", "connects to your broker", "auto-trades your account".
 
 ### The core loop
 
-- **Build.** Describe a strategy in plain English, or build it from a file: a chart screenshot, a photo of written rules, pasted code (Pine, MQL, cBot, Python), a URL, a YouTube video or a PDF. 140 building blocks from price action to smart money (order blocks, fair value gaps, liquidity sweeps, change of character), indicators, all 25 named candle patterns, sessions, prior day and week levels, VWAP and volume profile. The rules read back in plain words; anything changed later goes through "Change it", so the words and the code always move together.
-- **Test.** Backtests on our engine with real measured costs (spread plus slippage per instrument) on every trade. The last part of the window is kept unseen so you see how the system did on bars it was never built on. 59 million candles: 49 markets, 10 timeframes from 1 minute to monthly, updated every day. No CSV uploads, no VPS, no setup.
-- **Forward test** — the key feature. Seat a tested system forward and it runs once every morning on every new bar since the last run, with the same costs, without touching a live account. One summary each morning. The forward record decides, not the backtest. A forward test runs to 40 trades or 60 days unless renewed. If a forward test trades outside what its backtest said was possible, the Breaker fires: a red warning, one tap to retire or re-seat.
-- **Deploy.** Export the system as a bot (Institutional): cTrader cBot, MetaTrader 4, MetaTrader 5, TradingView Pine Script, Python, and an AI agent package. Every export is compiled on our servers before you see it, with a parity number beside the code and install steps. Every bot checks your broker against what it was tested on and says so in one line; it refuses to trade only when a difference would change the risk.
+- **Build.** Describe a strategy in plain English, or build it from a file: a chart screenshot, a photo of written rules, pasted code (Pine, MQL, cBot, Python), a URL, a YouTube video or a PDF. Over 140 building blocks from price action to smart money (order blocks, breaker blocks, fair value gaps, liquidity sweeps, change of character), indicators, divergence on any oscillator (regular and hidden), all 25 named candle patterns, day types (inside day, NR4, NR7, indecision day), clock windows and ranges such as the Asia range, sessions, prior day and week levels, VWAP and anchored VWAP bands, volume profile, Fib extensions, percent rank and an ATR volatility regime, day of month and trading day of month, and sizing after a win or a loss with a pause after losses. Building from a file turns its named confluences into switches, with a minimum number required. Times are UK time by default; sessions run on their own city's clock (London 08:00 to 17:00 London time, New York 08:00 to 17:00 New York time, the cash open 09:30 New York). "No stop loss" is a real choice, with fixed lots and another way out. The rules read back in plain words; anything changed later goes through "Change it", so the words and the code always move together.
+- **Test.** Backtests on our engine with real measured costs (spread plus slippage per instrument) on every trade. The last part of the window is kept unseen so you see how the system did on bars it was never built on. 62.8 million candles: 51 markets, 10 timeframes from 1 minute to monthly, updated every day. Swap is the broker's real rate, read every day and charged at each rollover. Futures costs: price a test as the micro future instead of the CFD (US100 as MNQ, US500 as MES, US30 as MYM, gold as MGC) with published futures fees, one tick of spread and slippage and no swap, one switch per system (forward tests stay priced as CFDs). No CSV uploads, no VPS, no setup.
+- **Forward test** — the key feature. Seat a tested system forward and it runs once every morning on every new bar since the last run, with the same costs, without touching a live account. One summary each morning. The forward record decides, not the backtest. A forward test runs to 40 trades or 60 days unless renewed. If a forward test trades outside what its backtest said was possible, the Breaker fires: a red warning, one tap to retire or re-seat. The Forward screen shows open profit apart from closed profit, in dollars, and a day by day calendar of each day's systems with trade count and result, viewed Together or Each system. Systems can carry your own notes and account labels (such as "FTMO 100k" or "Lucid futures"), each label a filter chip on Home and Build.
+- **Deploy.** Export the system as a bot (Institutional): cTrader cBot, MetaTrader 4, MetaTrader 5, TradingView Pine Script, Python, and an AI agent package. Every export is compiled on our servers before you see it, with a parity number beside the code and install steps. Every bot checks your broker against what it was tested on and prints one "Broker check" line; it refuses to trade only when a difference would change the risk. Prop rules (FTMO, FundedNext, The5%ers or custom) can be built in as guards. Install steps are pictured, with a "Did it load?" check. Exported bots group their inputs the way the app does: Session, Entry, Filters, Stop, Target, Closing, Risk.
 
 ### The tools around it
 
 - **Optimise — the lightning optimiser.** Sweeps a system's settings and draws every setting landing live. Thin results (few trades) never win the ranking. It leads with the robust pick — chosen from the top tenth, with its neighbouring settings also holding up — not the single luckiest number, and shows how it did on unseen bars.
-- **Edge Finder.** Pick up to 4 markets, a timeframe and up to 4 styles from 18 (trend, breakout, mean reversion, sweep, session, pattern, momentum, pullback, squeeze, retest, smart money, levels, gap, higher timeframe, trend flip, ladder, grid, calendar). It proposes ideas, tests each one across a grid of settings with real costs, keeps the survivors and breeds the next generation. The unseen part is sealed from the AI and read once at the end. Every result says best of how many and how many windows made money. Stop any time and keep what it found.
-- **Breed.** Cross your own systems (or any of their runs) and watch the bloodline race: children that beat their parents survive, the rest die.
-- **Stress — 9 tests, for the moment before money.** Monte Carlo, walk forward, prop challenge race, best trades removed, missed trades, the 8-gate scorecard, stability terrain, regime, and parity (does the exported bot match the engine). Results are kept on the system. Stress never uses up backtests or optimisations.
+- **Edge Finder.** Pick up to 4 markets, up to 3 timeframes and up to 4 styles from 18 (trend, breakout, mean reversion, sweep, session, pattern, momentum, pullback, squeeze, retest, smart money, levels, gap, higher timeframe, trend flip, ladder, grid, calendar). It proposes ideas, tests each one across a grid of settings with real costs, keeps the survivors and breeds the next generation. Three hunt shapes, each one hunt: Wide tries 36 ideas, Balanced 18, Focused 8 tuned deeper. Pick the trading hours or a ready session, and "Flat by" closes everything at a set hour. Grids can be hunted too. The unseen part is sealed from the AI and read once at the end; it orders the results and never deletes them. Every result says best of how many, how many windows made money and how many different ideas survived. Stop any time and keep what it found.
+- **Breed.** Cross your own systems (or any of their runs) and watch the bloodline race: children that beat their parents survive, the rest die. A child is made only from its parents and is thrown out if it takes nothing from them; every saved child names its line of descent.
+- **Stress — 14 tests, for the moment before money.** They include Monte Carlo, walk forward, prop challenge race, best trades removed, missed trades, Verify (re-runs the system on the years before your test window, then again with spreads widened 8x at the daily rollover and in the week's first hour), Raw edge (the entries alone, every exit removed, no stop or target: does the entry itself have an edge?), the 8-gate scorecard, stability terrain, regime, and parity (does the exported bot match the engine). Results are kept on the system. Stress never uses up backtests or optimisations. Institutional has all 14, Pro has 7 (as at 12 Dec 2026).
+- **Prop passes.** Tests a system as a chain of prop accounts and counts how many challenges it would have passed across the whole test: bought, stage 1 passed, stage 2 passed, funded, lost, and payouts after fees. Two ready shapes with every number editable: Forex two stage (14 days, 80% split) and Futures evaluation (payouts at 50% of profit after 5 winning days, 90% split). On Backtest, Optimise, Edge Finder, breeds, Stress and the portfolio tune. Pro and Institutional.
+- **Grids.** Steps in ATR, with the basket target and stop in ATR too; "Risk a basket" sizes a grid so a full basket hitting its stop loses exactly the stated risk; a basket can close at a percent of the balance.
 - **Portfolios.** Combine systems into one account over the dates they share: combined equity, correlation, and "losing together" days when two or more systems fall at once. The tune hunts better settings for the whole book, scored as one, without ever changing a system. Prop firm daily and total loss limits respected.
 - **Prop firm rule packs.** FTMO, FundedNext and The5%ers rules simulated in the backtest and built into exported bots as guards.
 - **The galaxy.** Every system is a star coloured by its stage; spin it, zoom it, open it. Home leads with your forward tests.
@@ -420,7 +435,8 @@ Build a trading system, test it with real costs, forward test it on new bars eve
 | Edge Finder hunts or breeds | — | 2 | 10 |
 | Strategy Builder ideas or files | 3 | 20 | 300 |
 | Rule changes | 20 | 100 | 500 |
-| Stress tests | Monte Carlo | 5 (Monte Carlo, walk forward, challenge race, best trades, missed trades) | All 9 |
+| Stress tests | Monte Carlo | 7 (Monte Carlo, walk forward, challenge race, best trades, missed trades, Verify, Raw edge) | All 14 |
+| Prop passes | — | Yes | Yes |
 | Code export (6 targets) | — | — | 200 |
 | Engine queue | | | Runs first |
 
@@ -428,11 +444,11 @@ Portfolio tests are free on every plan; a portfolio tune uses one optimisation, 
 
 ### The engine — the part nobody can copy overnight
 
-The app is the window; the engine is the product. Engine 4.0 is TraderS's own Python engine, rebuilt from scratch for 2.0 and run only on StrategyDynamics servers. Numbers as at 12 Nov 2026:
+The app is the window; the engine is the product. Engine 4.0 is TraderS's own Python engine, rebuilt from scratch for 2.0 and run only on StrategyDynamics servers. Numbers as at 12 Nov 2026 unless dated:
 
 - Over 200 capabilities: 152 functions a rule can use (indicators, price action, smart money structure, all 25 named candle patterns, sessions, levels, VWAP and volume profile, higher timeframes, a second market as a filter) and 61 settings on every system (stops, targets, trails, breakeven, partials, pyramiding, grids, sessions, days, flatten hour, prop firm guards).
-- One engine does everything: backtests, sweeps, the morning forward test run, 9 stress tests, portfolio tunes, Edge Finder hunts and breeds, and compiling and checking the exported bots for 6 platforms.
-- Around 23,500 lines of engine code, checked by 978 automated tests, against a single 4,388-line file in the original 1.x engine. The whole 2.0 platform (engine, server, iPhone app and web app) is close to 90,000 lines.
+- One engine does everything: backtests, sweeps, the morning forward test run, 14 stress tests, prop passes, portfolio tunes, Edge Finder hunts and breeds, and compiling and checking the exported bots for 6 platforms.
+- Checked by 1,557 automated tests (as at 12 Dec 2026). Do not quote line counts for the engine or platform: they are out of date.
 - It never looks ahead, charges real measured costs on every trade, and stamps every result with where it came from: engine version, costs, pip size, bars and window.
 
 Why it matters for content: anyone can make an app screen, and an AI chat can write a bot. Neither can produce an engine that tests hundreds of rule combinations honestly, forward tests them every morning and turns them into compile-checked bots that trade the same rules. That took months of building and testing and is not something that can be prompted into existence overnight. Say it with restraint: state what the engine does and the numbers, never sneer at competitors.
@@ -453,11 +469,11 @@ The value case: a single bought EA typically costs £500–£1,500 and you can't
 
 ### Never say (retired features and claims)
 
-The 1.x features are gone — never mention them as current: free trial, annual plans, VPS or self-hosted engines, Strategy Runner inside the app, Trade Journal, Lot Size Calculator, community templates, Strategy Map, Market Intelligence, the old "Confirmed Edge" chat, "unlimited backtests", "45 million candles on 25 assets", "five export targets". Never say Institutional includes the Discord — it does not. Never promise that Edge Finder finds profitable strategies; it tests ideas honestly and most die after costs, which is the point.
+The 1.x features are gone — never mention them as current: free trial, annual plans, VPS or self-hosted engines, Strategy Runner inside the app, Trade Journal, Lot Size Calculator, community templates, Strategy Map, Market Intelligence, the old "Confirmed Edge" chat, "unlimited backtests", "45 million candles on 25 assets", "five export targets", and the old 2.0 launch figures "59 million candles", "49 markets", "9 stress tests" (it is 14 now) and "978 automated tests". Never say Institutional includes the Discord — it does not. Never promise that Edge Finder finds profitable strategies; it tests ideas honestly and most die after costs, which is the point.
 
 ### Hooks that work
 
-"Build it. Test it. Seat it forward." · "The forward record decides." · "Your strategy, tested on 59 million candles with real costs." · "Every bot checks your broker before it trades." · "Find out on bars it has never seen." · "From an idea to a bot on your broker." · "Start at £9.99 a month."
+"Build it. Test it. Seat it forward." · "The forward record decides." · "Your strategy, tested on 62.8 million candles with real costs." · "Build your own bot. We don't sell one." · "Your system, your rules, your broker." · "How many prop challenges would it have passed?" · "Strip the exits. Is the entry any good?" · "Every bot checks your broker before it trades." · "Find out on bars it has never seen." · "From an idea to a bot on your broker." · "Start at £9.99 a month."
 
 ## 2.5 PropDynamics
 
@@ -559,7 +575,7 @@ Technical breakdowns of how a specific algo or methodology works. Shows depth, b
 
 ## Pillar 3: Product Showcase (20% of posts)
 
-Discord, bot builds, MarketDynamics, StrategyDynamics. Soft sell — feature-led, not pressure-led. Examples: 'StrategyDynamics walkthrough: extract a strategy from a YouTube video, backtest it, export it as an MT4 EA. From your phone.' 'I seated this system forward 30 days ago. Here is what the forward record says.' 'Edge Finder tested 18 ideas on gold. 17 died after costs.' 'The lightning optimiser picked the robust setting, not the luckiest one.' 'What's actually inside the Discord this week.'
+Discord, MarketDynamics, StrategyDynamics. Soft sell — feature-led, not pressure-led. Examples: 'StrategyDynamics walkthrough: extract a strategy from a YouTube video, backtest it, export it as an MT4 EA. From your phone.' 'I seated this system forward 30 days ago. Here is what the forward record says.' 'Edge Finder tested 18 ideas on gold. 17 died after costs.' 'The lightning optimiser picked the robust setting, not the luckiest one.' 'What's actually inside the Discord this week.'
 
 ## Pillar 4: Educational Principles (20% of posts)
 

@@ -314,22 +314,6 @@
    ]
   },
   {
-   "id": "19",
-   "file": "19-markets.jpg",
-   "png": "19-markets.png",
-   "feature": "Bar library",
-   "pillar": "Product Showcase",
-   "headline": "49 markets. Real bars. Real costs.",
-   "sub": "Gold, silver, indices and FX. Each tested with its own spread and commission.",
-   "cta": "Pick your market",
-   "shows": "The Market picker on iPhone: \"49 markets in the bar library\" with metals (gold, silver, platinum, copper), indices (Nasdaq 100, S&P 500, Dow 30, DAX 40 and more) and FX majors and crosses.",
-   "angle": "Test on the market you actually trade, with its real costs.",
-   "facts": [
-    "49 markets in the bar library",
-    "Metals, indices, FX majors and crosses"
-   ]
-  },
-  {
    "id": "20",
    "file": "20-iphone-and-web.jpg",
    "png": "20-iphone-and-web.png",
@@ -519,24 +503,6 @@
     "Parity 100%: same entry, exit and reason as the engine",
     "16 of 16 trades to the cent, largest gap on one matched trade $0",
     "Engine +0.1% on 16 trades, exported code +0.1% on 16 trades"
-   ]
-  },
-  {
-   "id": "31",
-   "file": "31-stress-complete.jpg",
-   "png": "31-stress-complete.png",
-   "feature": "Stress: the whole screen",
-   "pillar": "Product Showcase",
-   "headline": "Nine stress tests. One screen.",
-   "sub": "Monte Carlo, walk forward, challenge race, best trades, missed trades and more. Run them before money.",
-   "cta": "Stress yours",
-   "shows": "The whole Stress screen on the web with its tests complete: the Monte Carlo fan across the top, walk forward at 6 of 6 and the challenge race at 99% beneath, then without the best trades and missed trades.",
-   "angle": "One place to try to break a system before trusting it.",
-   "facts": [
-    "Gold Asia Box Weekly Bias, gold, 15 minute bars, 62 trades",
-    "Nine stress tests on one screen",
-    "Monte Carlo worst 5% +27%; walk forward 6 of 6; challenge race 99% passed",
-    "Without the top 10 trades +21%; missing 1 trade in 10, 100% still in profit"
    ]
   },
   {
