@@ -1266,6 +1266,643 @@
      ]
     }
    ]
+  },
+  {
+   "id": "30",
+   "slug": "text-win-rate",
+   "feature": "Win rate",
+   "pillar": "Educational Principles",
+   "wash": "green",
+   "kicker": "Lab notebook",
+   "headline": "17% win rate.|*Still +52.2%.",
+   "headSize": 104,
+   "textY": 300,
+   "sub": "Breakout retest held level lost most of its 248 trades and still finished up. Win rate alone tells you very little.",
+   "ghost": [
+    {
+     "text": "17%",
+     "x": 330,
+     "y": 560,
+     "size": 560
+    }
+   ],
+   "bottomScrim": 0,
+   "cta": "Test your idea",
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A statement card with no screenshot: 17% win rate, still +52.2%, over a huge faint 17%.",
+   "angle": "Win rate on its own says little. A system can lose most trades and still finish well up if the winners are big enough.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Breakout retest held level, Nikkei 225, 30 minute bars, Dec 2024 to Dec 2026",
+    "Win rate 17%, net +52.2%, profit factor 1.40, 248 trades"
+   ]
+  },
+  {
+   "id": "31",
+   "slug": "text-ideas-die",
+   "feature": "Edge Finder",
+   "pillar": "Educational Principles",
+   "wash": "violet",
+   "kicker": "Lab notebook",
+   "headline": "Most ideas should die.|*Better on a backtest|*than in your account.",
+   "headSize": 92,
+   "textY": 300,
+   "sub": "On one gold hunt, 2 of the first 3 ideas died. That is the process working.",
+   "ghost": [
+    {
+     "text": "2/3",
+     "x": 300,
+     "y": 620,
+     "size": 520
+    }
+   ],
+   "bottomScrim": 0,
+   "cta": "Start a hunt",
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A statement card with no screenshot: most ideas should die, better on a backtest than in your account, over a huge faint 2/3.",
+   "angle": "Killing ideas early is the job. Edge Finder tests ideas against your market and shows which die and why.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Edge Finder hunt on gold, 30 minute bars: of the first 3 ideas tested, 2 died and 1 survived",
+    "Every idea that dies comes with the reason it died"
+   ]
+  },
+  {
+   "id": "32",
+   "slug": "text-your-bot",
+   "feature": "Build your own bot",
+   "pillar": "Product Showcase",
+   "wash": "amber",
+   "kicker": "Build your own bot",
+   "headline": "Your bot.|*Your rules.|*Your broker.",
+   "headSize": 118,
+   "textY": 300,
+   "sub": "Build it, test it hard, export it to the platform you already use.",
+   "ghost": [
+    {
+     "text": "{ }",
+     "x": 380,
+     "y": 600,
+     "size": 520
+    }
+   ],
+   "bottomScrim": 0,
+   "cta": "Build yours",
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A statement card with no screenshot: your bot, your rules, your broker, over huge faint curly brackets.",
+   "angle": "StrategyDynamics does not sell bots. You build the system, test it, and export it to run on your own broker account.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Exports: cTrader, MetaTrader 5, MetaTrader 4, TradingView alerts, Python and an agent package",
+    "Code export is on Institutional"
+   ]
+  },
+  {
+   "id": "33",
+   "slug": "text-stress-it",
+   "feature": "Stress test",
+   "pillar": "Educational Principles",
+   "wash": "blue",
+   "kicker": "14 stress tests",
+   "headline": "Don't trust a curve.|*Stress it.",
+   "headSize": 110,
+   "textY": 300,
+   "sub": "Edge, luck, holds up, pays, ready. Fourteen tests before a single real trade.",
+   "ghost": [
+    {
+     "text": "14",
+     "x": 420,
+     "y": 560,
+     "size": 640
+    }
+   ],
+   "bottomScrim": 0,
+   "cta": "Stress yours",
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A statement card with no screenshot: don't trust a curve, stress it, over a huge faint 14.",
+   "angle": "A good equity curve is where testing starts. Fourteen stress tests check the edge, the luck, whether it holds up and whether it pays.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "14 stress tests grouped Edge, Luck, Holds up, Pays, Ready",
+    "Starter opens 3, Pro 10, Institutional all 14"
+   ]
+  },
+  {
+   "id": "34",
+   "slug": "fullbleed-home",
+   "feature": "Home",
+   "pillar": "Product Showcase",
+   "wash": "green",
+   "kicker": "Home",
+   "headline": "Every system you build|*lives here.",
+   "headSize": 84,
+   "visuals": [
+    {
+     "src": "dec26/IMG_7857.PNG",
+     "crop": [
+      0,
+      0.14,
+      1,
+      0.715
+     ],
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "r": 0,
+     "flat": true
+    }
+   ],
+   "topScrim": 520,
+   "bottomScrim": 380,
+   "cta": "See yours",
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "Full bleed home screen: a glowing galaxy with orange light trails running to markets like Nasdaq 100 and S&P 500, above the latest backtest card, +51% for DR Gold Asia.",
+   "angle": "Your systems sit together on one home screen, with the latest backtest a tap away.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Home screen galaxy with market labels such as Nasdaq 100 and S&P 500",
+    "Latest backtest: DR Gold Asia +51%, profit factor 1.48"
+   ]
+  },
+  {
+   "id": "35",
+   "slug": "fullbleed-replay-loss",
+   "feature": "Replay",
+   "pillar": "Educational Principles",
+   "wash": "blue",
+   "kicker": "Lab notebook · replay",
+   "headline": "Replay the|*losing ones too.",
+   "headSize": 92,
+   "visuals": [
+    {
+     "src": "dec26/IMG_7928.PNG",
+     "crop": [
+      0,
+      0.12,
+      1,
+      0.695
+     ],
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "r": 0,
+     "flat": true
+    }
+   ],
+   "topScrim": 470,
+   "bottomScrim": 380,
+   "cta": "Replay yours",
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "Full bleed Replay of a gold system on 30 minute bars, total -3.00R so far: a basket of short entries on the chart with its average, moving averages and trail.",
+   "angle": "Replay shows every trade on the real candles, including the ones that went wrong. Watching the losers teaches more than the total.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Replay, gold, 30 minute bars: 2 of 189 baskets and trades, total -3.00R so far",
+    "Lines shown: EMA 240, 480, 960 and 9600, highest highs"
+   ]
+  },
+  {
+   "id": "36",
+   "slug": "fullbleed-idea-falls",
+   "feature": "Edge Finder",
+   "pillar": "Educational Principles",
+   "wash": "violet",
+   "kicker": "Lab notebook · Edge Finder",
+   "headline": "Watch an idea|*fall apart.",
+   "headSize": 92,
+   "visuals": [
+    {
+     "src": "dec26/IMG_7918.PNG",
+     "crop": [
+      0,
+      0.08,
+      1,
+      0.655
+     ],
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "r": 0,
+     "flat": true
+    }
+   ],
+   "topScrim": 430,
+   "bottomScrim": 380,
+   "cta": "Start a hunt",
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "Full bleed Edge Finder hunt on gold, 30 minute bars: faint trails of settings, one bright blue trail that climbs then falls away, ending low.",
+   "angle": "Edge Finder shows ideas failing in front of you rather than hiding them. A trail that falls is an idea you did not have to trade.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Edge Finder hunt on gold, 30 minute bars, trend and breakout, net profit over the last 2 years",
+    "One idea's trail climbs, then falls away into the loss"
+   ]
+  },
+  {
+   "id": "37",
+   "slug": "fullbleed-optimiser-search",
+   "feature": "Optimise",
+   "pillar": "Product Showcase",
+   "wash": "blue",
+   "kicker": "Optimise",
+   "headline": "Searching.|*Not guessing.",
+   "headSize": 100,
+   "visuals": [
+    {
+     "src": "dec26/IMG_7932.PNG",
+     "crop": [
+      0,
+      0.2,
+      1,
+      0.775
+     ],
+     "x": 0,
+     "y": 0,
+     "w": 1080,
+     "h": 1350,
+     "r": 0,
+     "flat": true
+    }
+   ],
+   "topScrim": 470,
+   "bottomScrim": 380,
+   "cta": "Optimise yours",
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "Full bleed optimiser mid run: a dark map of tested settings with a glowing ring around the robust pick so far and lightning towards it, above the variant equity curves.",
+   "angle": "The optimiser searches the settings and keeps showing where the robust pick sits as it learns.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Optimise on a Nasdaq 100 system, 300 passes, exploring",
+    "The robust pick so far ringed on the map of settings"
+   ]
+  },
+  {
+   "id": "38",
+   "slug": "versus-same-system",
+   "feature": "Stress test",
+   "pillar": "Educational Principles",
+   "wash": "green",
+   "kicker": "DR Gold Asia · 2 stress tests",
+   "headline": "Same system.|*Two verdicts.",
+   "sub": "It made money in 5 of 6 windows. Its entries alone showed no edge. Both are true.",
+   "panels": [
+    {
+     "x": 64,
+     "y": 520,
+     "w": 952,
+     "h": 480,
+     "dir": "row",
+     "gap": 24,
+     "parts": [
+      {
+       "src": "dec26/IMG_7899.PNG",
+       "crop": [
+        0.045,
+        0.43,
+        0.955,
+        0.86
+       ]
+      },
+      {
+       "src": "dec26/IMG_7905.PNG",
+       "crop": [
+        0.03,
+        0.43,
+        0.97,
+        0.876
+       ]
+      }
+     ]
+    }
+   ],
+   "cta": "Stress yours",
+   "bottomScrim": 150,
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "Side by side stress tests on one gold system: Raw edge marked failed with No edge, and Walk-forward marked held with 5 of 6 periods in profit.",
+   "angle": "Different stress tests ask different questions, so one system can pass one and fail another. That is why there are fourteen.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "DR Gold Asia, gold",
+    "Raw edge: failed, No edge, middle profit factor 0.58",
+    "Walk-forward: held, 5 of 6 periods made money on their own"
+   ]
+  },
+  {
+   "id": "39",
+   "slug": "versus-two-ideas",
+   "feature": "Backtest",
+   "pillar": "Educational Principles",
+   "wash": "amber",
+   "kicker": "Lab notebook · two backtests",
+   "headline": "Two ideas.|*Two endings.",
+   "sub": "One lost 83.1%. One made 52.2%. Same app, same costs, same tests.",
+   "panels": [
+    {
+     "x": 64,
+     "y": 490,
+     "w": 952,
+     "h": 610,
+     "dir": "row",
+     "gap": 24,
+     "parts": [
+      {
+       "src": "dec26/IMG_7895.PNG",
+       "crop": [
+        0.03,
+        0.15,
+        0.97,
+        0.73
+       ]
+      },
+      {
+       "src": "dec26/IMG_7863.PNG",
+       "crop": [
+        0.03,
+        0.15,
+        0.97,
+        0.7
+       ]
+      }
+     ]
+    }
+   ],
+   "cta": "Test your idea",
+   "bottomScrim": 150,
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "Side by side backtest cards: EMA 9 VWAP cross candle entry on Nasdaq 100 at -83.1%, graded D, and Breakout retest held level on Nikkei 225 at +52.2%, graded C.",
+   "angle": "Most ideas end on the left. Testing is how you find the few that end on the right before risking anything.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "EMA 9 VWAP cross candle entry, Nasdaq 100, 5 minute bars: -83.1%, profit factor 0.72, 1,431 trades, grade D",
+    "Breakout retest held level, Nikkei 225, 30 minute bars: +52.2%, profit factor 1.40, 248 trades, grade C"
+   ]
+  },
+  {
+   "id": "40",
+   "slug": "bignum-regime",
+   "feature": "Regime",
+   "pillar": "Product Showcase",
+   "wash": "green",
+   "kicker": "Stress test 8 of 14",
+   "headline": "Quiet and busy.|*Up and down.",
+   "numbers": [
+    {
+     "text": "12/15",
+     "x": 52,
+     "y": 400,
+     "size": 240,
+     "label": "quarters made money"
+    }
+   ],
+   "panels": [
+    {
+     "x": 64,
+     "y": 720,
+     "w": 952,
+     "parts": [
+      {
+       "src": "dec26/IMG_7907.PNG",
+       "crop": [
+        0.03,
+        0.585,
+        0.97,
+        0.755
+       ]
+      }
+     ]
+    }
+   ],
+   "cta": "Stress yours",
+   "bottomScrim": 150,
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A big 12/15 over the Regime test's profit by quarter bars: 12 of 15 quarters made money, held.",
+   "angle": "Does a system only work in one kind of market? Regime splits the record by quarter, volatility and trend.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Regime on DR Gold Asia: held, 12 of 15 quarters made money",
+    "Made the most in up trend, +27.9% over 233 trades"
+   ]
+  },
+  {
+   "id": "41",
+   "slug": "bignum-missed-trades",
+   "feature": "Missed trades",
+   "pillar": "Product Showcase",
+   "wash": "green",
+   "kicker": "Stress test 5 of 14",
+   "headline": "Miss 1 trade in 10.|*Still in profit?",
+   "numbers": [
+    {
+     "text": "100%",
+     "x": 52,
+     "y": 400,
+     "size": 240,
+     "label": "of 300 runs still in profit"
+    }
+   ],
+   "panels": [
+    {
+     "x": 85,
+     "y": 720,
+     "w": 909,
+     "parts": [
+      {
+       "src": "dec26/IMG_7904.PNG",
+       "crop": [
+        0.04,
+        0.565,
+        0.96,
+        0.742
+       ]
+      }
+     ]
+    }
+   ],
+   "cta": "Stress yours",
+   "bottomScrim": 150,
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A big 100% over the Missed trades histogram: skipping one trade in ten at random, 300 of 300 runs still ended in profit.",
+   "angle": "Real life misses trades. This test skips one in ten at random, hundreds of times, to see if the system still makes money.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Missed trades, skip 1 in 10, on DR Gold Asia: held",
+    "100% still in profit, 300 of 300 runs",
+    "Worst 5% +38%, typical +46%, best 5% +53%"
+   ]
+  },
+  {
+   "id": "42",
+   "slug": "bignum-average-trade",
+   "feature": "Average trade and costs",
+   "pillar": "Educational Principles",
+   "wash": "blue",
+   "kicker": "Stress test 2 of 14",
+   "headline": "Big enough|*to pay the spread?",
+   "numbers": [
+    {
+     "text": "+0.23R",
+     "x": 52,
+     "y": 400,
+     "size": 220,
+     "label": "average trade after costs"
+    }
+   ],
+   "panels": [
+    {
+     "x": 64,
+     "y": 720,
+     "w": 952,
+     "parts": [
+      {
+       "src": "dec26/IMG_7900.PNG",
+       "crop": [
+        0.03,
+        0.545,
+        0.97,
+        0.688
+       ]
+      }
+     ]
+    }
+   ],
+   "cta": "Stress yours",
+   "bottomScrim": 150,
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A big +0.23R over the Average trade and costs bars by year: the average trade after spread and slippage, held.",
+   "angle": "If the average trade is too small, spread and slippage eat it. This test checks there is room to spare.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Average trade and costs on DR Gold Asia: held",
+    "Average trade +0.23R over 358 trades, aiming for 0.10R or more",
+    "By year: 2023 +0.22R, 2024 +0.08R, 2025 +0.28R, 2026 +0.34R"
+   ]
+  },
+  {
+   "id": "43",
+   "slug": "trades-how-closed",
+   "feature": "Trade list",
+   "pillar": "Product Showcase",
+   "wash": "blue",
+   "kicker": "Every trade",
+   "headline": "How did|*each trade end?",
+   "panels": [
+    {
+     "x": 73,
+     "y": 420,
+     "w": 934,
+     "parts": [
+      {
+       "src": "dec26/IMG_7926.PNG",
+       "crop": [
+        0.03,
+        0.135,
+        0.97,
+        0.27
+       ]
+      },
+      {
+       "src": "dec26/IMG_7926.PNG",
+       "crop": [
+        0.03,
+        0.275,
+        0.97,
+        0.455
+       ]
+      }
+     ]
+    }
+   ],
+   "cta": "Test your idea",
+   "bottomScrim": 150,
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "Two crops joined: How trades closed, split by exit rule, stop, gapped stop and target with the average result of each, above the first trades in the list.",
+   "angle": "Behind every backtest total is a list of trades you can open, with how each one ended.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Nasdaq 100 daily system: 158 trades, 117 in-sample, 41 unseen",
+    "How trades closed: by the exit rule 120 at +1.52% average, stop 35 at -3.00%, gapped stop 2 at -4.16%, target 1 at +10.16%"
+   ]
+  },
+  {
+   "id": "44",
+   "slug": "hunt-every-death",
+   "feature": "Edge Finder",
+   "pillar": "Product Showcase",
+   "wash": "violet",
+   "kicker": "Breed",
+   "headline": "Every child tested.|*Every death explained.",
+   "headSize": 78,
+   "panels": [
+    {
+     "x": 237,
+     "y": 420,
+     "w": 607,
+     "parts": [
+      {
+       "src": "dec26/IMG_7893.PNG",
+       "crop": [
+        0.03,
+        0.5,
+        0.97,
+        0.985
+       ]
+      }
+     ]
+    }
+   ],
+   "cta": "Breed yours",
+   "bottomScrim": 150,
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "The Tested list from a breed: five children alive with their profit, profit factor and trades, and one marked died with the reason.",
+   "angle": "When an idea dies the app says why, so you learn what your market punishes.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Breed tested list: 5 alive, 1 died",
+    "Best H1 stack breakout, NY hours, +59%, profit factor 2.96, 157 trades",
+    "Stack-gated level cross died: drawdown above the 12% limit"
+   ]
+  },
+  {
+   "id": "45",
+   "slug": "portfolio-tuned-less",
+   "feature": "Portfolio",
+   "pillar": "Educational Principles",
+   "wash": "green",
+   "kicker": "Portfolio test",
+   "headline": "Tuned for less drawdown.|*Less return too.",
+   "headSize": 74,
+   "panels": [
+    {
+     "x": 142,
+     "y": 420,
+     "w": 795,
+     "parts": [
+      {
+       "src": "dec26/IMG_7880.PNG",
+       "crop": [
+        0.03,
+        0.335,
+        0.97,
+        0.705
+       ]
+      }
+     ]
+    }
+   ],
+   "cta": "Test your portfolio",
+   "bottomScrim": 150,
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "The portfolio test's Tuned against the original chart: the tuned line at +347.7% against the original at +408.8%, with red bands where two systems were down together.",
+   "angle": "Tuning trades one thing for another. The app keeps the original beside the tuned version so you see the cost.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "Three-system gold portfolio, Dec 2024 to Nov 2026",
+    "Tuned for less drawdown: +347.7% tuned vs +408.8% original",
+    "Max drawdown 17.3% tuned vs 18.4% original"
+   ]
   }
  ]
 }

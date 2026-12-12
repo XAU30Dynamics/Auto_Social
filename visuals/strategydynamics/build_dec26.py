@@ -303,6 +303,119 @@ post("29","lab-book-up-system-down","Forward test","Educational Principles","amb
  "Forward testing shows each system on its own as well as the book, so a losing system is seen early, not hidden in the total.",
  ["9 systems on new bars together: +$13,552, closed +$11,402 over 20 trades, open +$2,150 on 4 positions","N-bar break pyramid 1R: closed -$4,192 (-4.2%), open +$1,852, 5 of 40 trades, 58 of 60 days left"],
  headSize=80)
+
+# ── batch 2 (12 Dec): more text only, full bleed and side by side ──
+def fb(n,crop):  # full bleed: crop must be ~0.575 of the source tall for 1080x1350
+    return [vis(n,crop,0,0,1080,h=1350,r=0,flat=True)]
+def row(parts,y,h,gap=24):
+    return {"x":64,"y":y,"w":952,"h":h,"dir":"row","gap":gap,"parts":parts}
+post("30","text-win-rate","Win rate","Educational Principles","green","Lab notebook",
+ "17% win rate.|*Still +52.2%.",
+ "A statement card with no screenshot: 17% win rate, still +52.2%, over a huge faint 17%.",
+ "Win rate on its own says little. A system can lose most trades and still finish well up if the winners are big enough.",
+ ["Breakout retest held level, Nikkei 225, 30 minute bars, Dec 2024 to Dec 2026","Win rate 17%, net +52.2%, profit factor 1.40, 248 trades"],
+ headSize=104,textY=300,sub="Breakout retest held level lost most of its 248 trades and still finished up. Win rate alone tells you very little.",
+ ghost=[{"text":"17%","x":330,"y":560,"size":560}],bottomScrim=0,cta="Test your idea")
+post("31","text-ideas-die","Edge Finder","Educational Principles","violet","Lab notebook",
+ "Most ideas should die.|*Better on a backtest|*than in your account.",
+ "A statement card with no screenshot: most ideas should die, better on a backtest than in your account, over a huge faint 2/3.",
+ "Killing ideas early is the job. Edge Finder tests ideas against your market and shows which die and why.",
+ ["Edge Finder hunt on gold, 30 minute bars: of the first 3 ideas tested, 2 died and 1 survived","Every idea that dies comes with the reason it died"],
+ headSize=92,textY=300,sub="On one gold hunt, 2 of the first 3 ideas died. That is the process working.",
+ ghost=[{"text":"2/3","x":300,"y":620,"size":520}],bottomScrim=0,cta="Start a hunt")
+post("32","text-your-bot","Build your own bot","Product Showcase","amber","Build your own bot",
+ "Your bot.|*Your rules.|*Your broker.",
+ "A statement card with no screenshot: your bot, your rules, your broker, over huge faint curly brackets.",
+ "StrategyDynamics does not sell bots. You build the system, test it, and export it to run on your own broker account.",
+ ["Exports: cTrader, MetaTrader 5, MetaTrader 4, TradingView alerts, Python and an agent package","Code export is on Institutional"],
+ headSize=118,textY=300,sub="Build it, test it hard, export it to the platform you already use.",
+ ghost=[{"text":"{ }","x":380,"y":600,"size":520}],bottomScrim=0,cta="Build yours")
+post("33","text-stress-it","Stress test","Educational Principles","blue","14 stress tests",
+ "Don't trust a curve.|*Stress it.",
+ "A statement card with no screenshot: don't trust a curve, stress it, over a huge faint 14.",
+ "A good equity curve is where testing starts. Fourteen stress tests check the edge, the luck, whether it holds up and whether it pays.",
+ ["14 stress tests grouped Edge, Luck, Holds up, Pays, Ready","Starter opens 3, Pro 10, Institutional all 14"],
+ headSize=110,textY=300,sub="Edge, luck, holds up, pays, ready. Fourteen tests before a single real trade.",
+ ghost=[{"text":"14","x":420,"y":560,"size":640}],bottomScrim=0,cta="Stress yours")
+post("34","fullbleed-home","Home","Product Showcase","green","Home",
+ "Every system you build|*lives here.",
+ "Full bleed home screen: a glowing galaxy with orange light trails running to markets like Nasdaq 100 and S&P 500, above the latest backtest card, +51% for DR Gold Asia.",
+ "Your systems sit together on one home screen, with the latest backtest a tap away.",
+ ["Home screen galaxy with market labels such as Nasdaq 100 and S&P 500","Latest backtest: DR Gold Asia +51%, profit factor 1.48"],
+ headSize=84,visuals=fb(7857,[0,.14,1,.715]),topScrim=520,bottomScrim=380,cta="See yours")
+post("35","fullbleed-replay-loss","Replay","Educational Principles","blue","Lab notebook · replay",
+ "Replay the|*losing ones too.",
+ "Full bleed Replay of a gold system on 30 minute bars, total -3.00R so far: a basket of short entries on the chart with its average, moving averages and trail.",
+ "Replay shows every trade on the real candles, including the ones that went wrong. Watching the losers teaches more than the total.",
+ ["Replay, gold, 30 minute bars: 2 of 189 baskets and trades, total -3.00R so far","Lines shown: EMA 240, 480, 960 and 9600, highest highs"],
+ headSize=92,visuals=fb(7928,[0,.12,1,.695]),topScrim=470,bottomScrim=380,cta="Replay yours")
+post("36","fullbleed-idea-falls","Edge Finder","Educational Principles","violet","Lab notebook · Edge Finder",
+ "Watch an idea|*fall apart.",
+ "Full bleed Edge Finder hunt on gold, 30 minute bars: faint trails of settings, one bright blue trail that climbs then falls away, ending low.",
+ "Edge Finder shows ideas failing in front of you rather than hiding them. A trail that falls is an idea you did not have to trade.",
+ ["Edge Finder hunt on gold, 30 minute bars, trend and breakout, net profit over the last 2 years","One idea's trail climbs, then falls away into the loss"],
+ headSize=92,visuals=fb(7918,[0,.08,1,.655]),topScrim=430,bottomScrim=380,cta="Start a hunt")
+post("37","fullbleed-optimiser-search","Optimise","Product Showcase","blue","Optimise",
+ "Searching.|*Not guessing.",
+ "Full bleed optimiser mid run: a dark map of tested settings with a glowing ring around the robust pick so far and lightning towards it, above the variant equity curves.",
+ "The optimiser searches the settings and keeps showing where the robust pick sits as it learns.",
+ ["Optimise on a Nasdaq 100 system, 300 passes, exploring","The robust pick so far ringed on the map of settings"],
+ headSize=100,visuals=fb(7932,[0,.2,1,.775]),topScrim=470,bottomScrim=380,cta="Optimise yours")
+post("38","versus-same-system","Stress test","Educational Principles","green","DR Gold Asia · 2 stress tests",
+ "Same system.|*Two verdicts.",
+ "Side by side stress tests on one gold system: Raw edge marked failed with No edge, and Walk-forward marked held with 5 of 6 periods in profit.",
+ "Different stress tests ask different questions, so one system can pass one and fail another. That is why there are fourteen.",
+ ["DR Gold Asia, gold","Raw edge: failed, No edge, middle profit factor 0.58","Walk-forward: held, 5 of 6 periods made money on their own"],
+ sub="It made money in 5 of 6 windows. Its entries alone showed no edge. Both are true.",
+ panels=[row([part(7899,[.045,.43,.955,.86]),part(7905,[.03,.43,.97,.876])],520,h=480)],cta="Stress yours")
+post("39","versus-two-ideas","Backtest","Educational Principles","amber","Lab notebook · two backtests",
+ "Two ideas.|*Two endings.",
+ "Side by side backtest cards: EMA 9 VWAP cross candle entry on Nasdaq 100 at -83.1%, graded D, and Breakout retest held level on Nikkei 225 at +52.2%, graded C.",
+ "Most ideas end on the left. Testing is how you find the few that end on the right before risking anything.",
+ ["EMA 9 VWAP cross candle entry, Nasdaq 100, 5 minute bars: -83.1%, profit factor 0.72, 1,431 trades, grade D","Breakout retest held level, Nikkei 225, 30 minute bars: +52.2%, profit factor 1.40, 248 trades, grade C"],
+ sub="One lost 83.1%. One made 52.2%. Same app, same costs, same tests.",
+ panels=[row([part(7895,[.03,.15,.97,.73]),part(7863,[.03,.15,.97,.70])],490,h=610)],cta="Test your idea")
+post("40","bignum-regime","Regime","Product Showcase","green","Stress test 8 of 14",
+ "Quiet and busy.|*Up and down.",
+ "A big 12/15 over the Regime test's profit by quarter bars: 12 of 15 quarters made money, held.",
+ "Does a system only work in one kind of market? Regime splits the record by quarter, volatility and trend.",
+ ["Regime on DR Gold Asia: held, 12 of 15 quarters made money","Made the most in up trend, +27.9% over 233 trades"],
+ numbers=[{"text":"12/15","x":52,"y":400,"size":240,"label":"quarters made money"}],
+ panels=[fitp([part(7907,[.03,.585,.97,.755])],720)],cta="Stress yours")
+post("41","bignum-missed-trades","Missed trades","Product Showcase","green","Stress test 5 of 14",
+ "Miss 1 trade in 10.|*Still in profit?",
+ "A big 100% over the Missed trades histogram: skipping one trade in ten at random, 300 of 300 runs still ended in profit.",
+ "Real life misses trades. This test skips one in ten at random, hundreds of times, to see if the system still makes money.",
+ ["Missed trades, skip 1 in 10, on DR Gold Asia: held","100% still in profit, 300 of 300 runs","Worst 5% +38%, typical +46%, best 5% +53%"],
+ numbers=[{"text":"100%","x":52,"y":400,"size":240,"label":"of 300 runs still in profit"}],
+ panels=[fitp([part(7904,[.04,.565,.96,.742])],720)],cta="Stress yours")
+post("42","bignum-average-trade","Average trade and costs","Educational Principles","blue","Stress test 2 of 14",
+ "Big enough|*to pay the spread?",
+ "A big +0.23R over the Average trade and costs bars by year: the average trade after spread and slippage, held.",
+ "If the average trade is too small, spread and slippage eat it. This test checks there is room to spare.",
+ ["Average trade and costs on DR Gold Asia: held","Average trade +0.23R over 358 trades, aiming for 0.10R or more","By year: 2023 +0.22R, 2024 +0.08R, 2025 +0.28R, 2026 +0.34R"],
+ numbers=[{"text":"+0.23R","x":52,"y":400,"size":220,"label":"average trade after costs"}],
+ panels=[fitp([part(7900,[.03,.545,.97,.688])],720)],cta="Stress yours")
+post("43","trades-how-closed","Trade list","Product Showcase","blue","Every trade",
+ "How did|*each trade end?",
+ "Two crops joined: How trades closed, split by exit rule, stop, gapped stop and target with the average result of each, above the first trades in the list.",
+ "Behind every backtest total is a list of trades you can open, with how each one ended.",
+ ["Nasdaq 100 daily system: 158 trades, 117 in-sample, 41 unseen","How trades closed: by the exit rule 120 at +1.52% average, stop 35 at -3.00%, gapped stop 2 at -4.16%, target 1 at +10.16%"],
+ panels=[fitp([part(7926,[.03,.135,.97,.27]),part(7926,[.03,.275,.97,.455])],420)],cta="Test your idea")
+post("44","hunt-every-death","Edge Finder","Product Showcase","violet","Breed",
+ "Every child tested.|*Every death explained.",
+ "The Tested list from a breed: five children alive with their profit, profit factor and trades, and one marked died with the reason.",
+ "When an idea dies the app says why, so you learn what your market punishes.",
+ ["Breed tested list: 5 alive, 1 died","Best H1 stack breakout, NY hours, +59%, profit factor 2.96, 157 trades","Stack-gated level cross died: drawdown above the 12% limit"],
+ headSize=78,
+ panels=[fitp([part(7893,[.03,.5,.97,.985])],420)],cta="Breed yours")
+post("45","portfolio-tuned-less","Portfolio","Educational Principles","green","Portfolio test",
+ "Tuned for less drawdown.|*Less return too.",
+ "The portfolio test's Tuned against the original chart: the tuned line at +347.7% against the original at +408.8%, with red bands where two systems were down together.",
+ "Tuning trades one thing for another. The app keeps the original beside the tuned version so you see the cost.",
+ ["Three-system gold portfolio, Dec 2024 to Nov 2026","Tuned for less drawdown: +347.7% tuned vs +408.8% original","Max drawdown 17.3% tuned vs 18.4% original"],
+ headSize=74,
+ panels=[fitp([part(7880,[.03,.335,.97,.705])],420)],cta="Test your portfolio")
 P={p["id"]:p for p in posts}
 setv("06",pn=fitp([part("dec26/fwd-a.jpg",[.04,.004,.96,.46])],400),cta="Seat yours forward")
 P["29"]["cta"]="Seat yours forward"
