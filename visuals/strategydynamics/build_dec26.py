@@ -420,6 +420,46 @@ P={p["id"]:p for p in posts}
 setv("06",pn=fitp([part("dec26/fwd-a.jpg",[.04,.004,.96,.46])],400),cta="Seat yours forward")
 P["29"]["cta"]="Seat yours forward"
 setv("29",pn=fitp([part("dec26/fwd-b.png",[.04,.128,.96,.542]),part("dec26/fwd-b.png",[.04,.553,.96,.693])],400))
+
+# ── Carousels: the 14 stress tests, three at a time (cover + slides) ──
+def tslide(n,name,head,sub,shows,parts,y=450):
+    return {"kicker":f"Test {n} of 14 · {name}","headline":head,"sub":sub,"shows":shows,"headSize":72,"panels":[fitp(parts,y)]}
+T={
+ 1:tslide(1,"Raw edge","Take every exit away.|*Do the entries still work?","DR Gold Asia: no edge. Middle profit factor 0.58 with costs.","The Raw edge test on DR Gold Asia, failed: No edge, with its close-after table.",[part(7899,[.045,.435,.955,.715])]),
+ 2:tslide(2,"Average trade","Big enough|*to pay the spread?","Held: +0.23R a trade over 358 trades.","Average trade and costs on DR Gold Asia, held: +0.23R a trade, by year.",[part(7900,[.03,.545,.97,.688])]),
+ 3:tslide(3,"Monte Carlo","Same trades.|*400 different orders.","Failed: 7% of the reshuffled runs touch a 10% drawdown.","The Monte Carlo fan for DR Gold Asia, failed.",[part(7902,[.04,.56,.96,.83])]),
+ 4:tslide(4,"Without the best","Take out the|*10 best trades.","Held: still +28%, down from +51%.","Without the best trades on DR Gold Asia, held: +28% without the top 10.",[part(7903,[.03,.558,.97,.714])]),
+ 5:tslide(5,"Missed trades","Miss 1 trade in 10.|*Still in profit?","Held: 300 of 300 runs still made money.","Missed trades on DR Gold Asia, held: 100% of 300 runs in profit.",[part(7904,[.04,.565,.96,.742])]),
+ 6:tslide(6,"Walk-forward","Cut the history up.|*Does each part pay?","Held: 5 of 6 periods made money on their own.","Walk-forward on DR Gold Asia, held: six period bars, five green.",[part(7905,[.03,.43,.97,.562]),part(7905,[.03,.575,.97,.83])]),
+ 7:tslide(7,"Stability terrain","One lucky peak|*or solid ground?","Near: profit factor 1.50, its neighbours 1.48.","The Stability terrain for DR Gold Asia, near.",[part(7906,[.03,.54,.97,.84])]),
+ 8:tslide(8,"Regime","Quiet and busy.|*Up and down.","Held: 12 of 15 quarters made money.","Regime on DR Gold Asia, held: profit by quarter.",[part(7907,[.03,.585,.97,.755])]),
+ 9:tslide(9,"Hours and weekdays","Spread out,|*or one lucky hour?","Near: 57% of the profit came from one hour.","Hours and weekdays on DR Gold Asia, near: profit by hour and weekday.",[part(7908,[.03,.425,.97,.765])]),
+ 10:tslide(10,"Verify","Before your test.|*With real rollover costs.","Near: with rollover costs, still +50.4%.","Verify on DR Gold Asia, near: the years before the test and the rollover cost run.",[part(7909,[.03,.535,.97,.83])]),
+ 11:tslide(11,"Challenge race","Start it on any day.|*How often does it pass?","Near: 47% passed under FTMO rules.","The Challenge race on DR Gold Asia, near: 47% passed.",[part(7910,[.03,.43,.97,.6]),part(7910,[.03,.7,.97,.9])]),
+ 12:tslide(12,"Prop passes","Run it as prop accounts.|*What's left after fees?","Held: 2 accounts passed, 0 lost, +$19,832 after fees.","Prop passes in Stress on DR Gold Asia, held: 2 accounts passed, 3 bought, 0 lost, +$19,832 after fees.",[part(7912,[.03,.425,.97,.73])]),
+ 13:tslide(13,"Code parity","Does the code trade|*exactly like the test?","Every export is checked against the engine before you get it.","The Deploy list of export targets, with the note that each export is checked on a worker with its parity against the engine.",[part(7916,[.03,.15,.97,.49])]),
+ 14:tslide(14,"Before money","8 checks|*before real money.","Failed: 5 of 8. One hour carried the unseen profit.","Before money, 8 checks on a gold system: 5 of 8, failed, with the checks listed.",[part(7914,[.03,.095,.97,.35])]),
+}
+TF={1:"Raw edge: failed, No edge, middle profit factor 0.58 with costs, 358 trades",2:"Average trade and costs: held, +0.23R a trade over 358 trades",3:"Monte Carlo, 400 reshuffles: failed, 7% touch a 10% drawdown",
+ 4:"Without the best trades: held, +51% with all trades, +28% without the top 10",5:"Missed trades, skip 1 in 10: held, 300 of 300 runs in profit",6:"Walk-forward: held, 5 of 6 periods made money",
+ 7:"Stability terrain: near, profit factor 1.50, neighbours 1.48",8:"Regime: held, 12 of 15 quarters made money",9:"Hours and weekdays: near, 57% of the profit from its best hour",
+ 10:"Verify: near, with rollover costs still +50.4%",11:"Challenge race, FTMO rules: near, 47% passed",12:"Prop passes: held, 2 accounts passed, 3 bought, 0 lost, +$19,832 after fees, Forex two stage $100,000, $488 a challenge",
+ 13:"Code parity: every export is checked on a worker against the engine before you see it",14:"Before money: 8 checks, 5 of 8 passed, marked Failed; one hour (1:00 UTC) carried the unseen profit"}
+CAR=[("46","carousel-stress-1","Is it an edge,|*or a lucky curve?","Part 1 of 5",[1,2,3],"1–3","violet"),
+     ("47","carousel-stress-2","Was it luck?|*Three ways to check.","Part 2 of 5",[4,5,6],"4–6","green"),
+     ("48","carousel-stress-3","Does it hold up|*when things change?","Part 3 of 5",[7,8,9],"7–9","blue"),
+     ("49","carousel-stress-4","Would it|*actually pay?","Part 4 of 5",[10,11,12],"10–12","amber"),
+     ("50","carousel-stress-5","Ready|*for real money?","Part 5 of 5",[13,14],"13–14","green")]
+for cid,slug,head,part_,tests,gh,wash in CAR:
+    names=", ".join(T[t]["kicker"].split(" · ")[1] for t in tests)
+    slides=[dict(T[t]) for t in tests]; slides[-1]["cta"]="Stress yours"
+    post(cid,slug,"Stress test","Educational Principles",wash,f"14 stress tests · {part_}",head,
+     f"A carousel cover: {part_} of the 14 stress tests, tests {gh.replace('–',' to ')}: {names}. Swipe for one test per slide, all on DR Gold Asia, a gold system.",
+     f"The 14 stress tests explained a few at a time. {part_}: {names}, each with what it asks and what it found on one real system.",
+     ["DR Gold Asia, gold"]+[TF[t] for t in tests]+["Stress runs 14 tests; Starter opens 3, Pro 10, Institutional all 14"],
+     sub=f"Tests {gh}: {names}. One real gold system, every result shown.",
+     headSize=100,textY=300,bottomScrim=0,counter=f"1/{len(tests)+1}",swipe="Swipe",cta="",
+     ghost=[{"text":gh,"x":200 if len(gh)<4 else 90,"y":640,"size":380 if len(gh)<4 else 270}],slides=slides)
 posts.sort(key=lambda p:p["id"])
 posts_ids=[p["id"] for p in posts]
 assert len(set(posts_ids))==len(posts_ids)

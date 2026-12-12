@@ -361,6 +361,56 @@
    "threads_text": "A tune that only shows you the winner hides the cost. On a three-system gold portfolio from the founder's own account (Dec 2024 to Nov 2026), tuning for less drawdown cut max drawdown from 18.4% to 17.3%. Return fell from +408.8% to +347.7%. StrategyDynamics keeps the original line beside the tuned one so the trade-off stays visible. Test your portfolio at strategydynamics.co.uk",
    "threads_topic": "Trading"
   },
+  "46": {
+   "file": "46-carousel-stress-1.jpg",
+   "hash": "9981d692da",
+   "hook": "Strip out the exits and DR Gold Asia had nothing left.",
+   "ig_caption": "Strip out the exits and DR Gold Asia had nothing left.\n\nThis carousel runs the first three of the 14 stress tests on one real gold system from the founder's own account in the app. Not a customer, not a live account. Every result is shown, including the weak ones.\n\nRaw edge takes every exit away and closes after a few bars. It asks one thing: do the entries alone point the right way? Here they didn't. Middle profit factor 0.58 with costs. No edge.\n\nAverage trade and costs asks whether the average trade is big enough to pay the spread and slippage. It held: +0.23R a trade over 358 trades.\n\nMonte Carlo shuffled the same trades 400 times. 7% of those runs touched a 10% drawdown. Failed.\n\nOne pass, two fails. A curve can look fine while its exits and a kind trade order do the heavy lifting. These tests ask before your money does.\n\nSwipe for each test. Starter opens 3 of the 14, Pro 10, Institutional all 14.\n\nStress your own system in StrategyDynamics, link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #AlgoTrading #Backtesting #GoldTrading #XAUUSD",
+   "tiktok_title": "Strip out the exits and DR Gold Asia had nothing left.",
+   "tiktok_caption": "One real gold system from the founder's own account, three stress tests. The entries alone showed no edge, the average trade paid its costs, and 400 reshuffles found a 10% drawdown in 7% of runs. Swipe through every result, then stress your own in StrategyDynamics. #StrategyDynamics #AlgoTrading #Backtesting #GoldTrading",
+   "threads_text": "A gold system can pay its costs per trade while its entries alone point the wrong way. Do you ever test your entries with the exits stripped out?",
+   "threads_topic": "XAUUSD"
+  },
+  "47": {
+   "file": "47-carousel-stress-2.jpg",
+   "hash": "62cd857e97",
+   "hook": "Ten big winners can fake a whole backtest. Three tests catch it.",
+   "ig_caption": "Ten big winners can fake a whole backtest. Three tests catch it.\n\nAn equity curve tells you a system made money. It doesn't tell you whether a handful of lucky trades did all the work. Tests 4 to 6 ask exactly that.\n\nSwipe through one real gold system, DR Gold Asia, from the founder's own account in the app. Not a customer, not a live account.\n\nWithout the best trades: remove the top 10 winners. It held. +51% with every trade, +28% without them.\n\nMissed trades: skip 1 trade in 10 at random, 300 times over. All 300 runs still made money.\n\nWalk-forward: cut the history into periods and judge each one alone. 5 of 6 paid. One didn't, and the slide shows it.\n\nEach test is one question, not a verdict. Passing them is the minimum before an idea earns a forward test.\n\nStress runs 14 tests. Pro at £39 a month opens all three of these.\n\nBuild your strategy in StrategyDynamics, link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #GoldTrading #TradingStrategy",
+   "tiktok_title": "Ten big winners can fake a whole backtest. Three tests catch it.",
+   "tiktok_caption": "Three stress tests on one real gold system from the founder's own account: drop the top 10 trades, skip 1 in 10, split the history. It held all three. Swipe for every result, then put your own system through it in StrategyDynamics. #Backtesting #AlgoTrading #GoldTrading #StrategyDynamics",
+   "threads_text": "Ten big winners can fake a whole backtest. So test it three ways. On DR Gold Asia, a gold system from the founder's own account in the app: without the top 10 trades it still made +28%, down from +51%. Skipping 1 trade in 10, all 300 runs stayed in profit. Walk-forward: 5 of 6 periods paid on their own. Run these in Stress on StrategyDynamics Pro, link in bio.",
+   "threads_topic": "daytrading"
+  },
+  "48": {
+   "file": "48-carousel-stress-3.jpg",
+   "hash": "646ecb2ec2",
+   "hook": "A profit factor of 1.50 means little if the next setting over collapses.",
+   "ig_caption": "A profit factor of 1.50 means little if the next setting over collapses.\n\nThis part of the 14 stress tests asks one question: does the system hold up when the conditions around it move? All three ran on DR Gold Asia, a gold system from the founder's own account in the app. Not a customer, not a live account.\n\nStability terrain nudged every setting a notch. The chosen setting made a profit factor of 1.50 and its neighbours 1.48. Solid ground, not a lone peak.\n\nRegime split the test across quiet and busy, rising and falling markets. It held: 12 of 15 quarters made money.\n\nHours and weekdays asked where the profit actually came from. 57% of it came from one hour. That is the soft spot, and the slide shows it rather than cropping it out.\n\nOne chart per test, swipe through.\n\nStress runs 14 tests. Starter opens 3, Pro 10, Institutional all 14. Run them on your own systems in StrategyDynamics, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #XAUUSD #GoldTrading",
+   "tiktok_title": "A profit factor of 1.50 means little if the next setting over collapses.",
+   "tiktok_caption": "Three stress tests on DR Gold Asia, a gold system from the founder's own account. Neighbours held at 1.48 against 1.50, 12 of 15 quarters made money, but 57% of the profit came from one hour. Swipe for each chart, then test your own in StrategyDynamics, link in bio. #StrategyDynamics #Backtesting #AlgoTrading #XAUUSD",
+   "threads_text": "A gold system made money in most quarters, yet 57% of its profit came from one hour. Would you trust it, or cut that hour out?",
+   "threads_topic": "BuildingInPublic"
+  },
+  "49": {
+   "file": "49-carousel-stress-4.jpg",
+   "hash": "ad1659b7e5",
+   "hook": "Passing a prop challenge is one question. Getting paid after fees is another.",
+   "ig_caption": "Passing a prop challenge is one question. Getting paid after fees is another.\n\nPart 4 of the 14 stress tests asks both, on DR Gold Asia, a gold system from the founder's own account in the app. Not a customer, not a live account. Swipe for one test per slide.\n\nVerify reran it on the years before the test, then with spreads widened at the daily rollover and in the week's first hour. With rollover costs it still showed +50.4%.\n\nChallenge race started it on any day under FTMO rules. 47% passed. Fewer than half, and worth knowing before paying for a challenge.\n\nProp passes ran it as a chain of Forex two stage $100,000 accounts at $488 a challenge: 3 bought, 2 passed, 0 lost, +$19,832 after fees.\n\nAll three sit in Pro at £39 a month, which opens 10 of the 14 tests. These are past results, not a promise.\n\nRun Stress on your own system in StrategyDynamics, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #PropFirm #FTMO #GoldTrading #Backtesting",
+   "tiktok_title": "Passing a prop challenge is one question. Getting paid after fees is another.",
+   "tiktok_caption": "Stress tests 10 to 12 on DR Gold Asia, a gold system from the founder's own account: Verify still showed +50.4% with rollover costs, 47% passed the FTMO challenge race, and Prop passes finished +$19,832 after fees. Swipe through, then test your own system. Link in bio. #StrategyDynamics #PropFirm #FTMO #Backtesting",
+   "threads_text": "Fewer than half the challenge starts passed, and it still finished in profit after fees. DR Gold Asia, a gold system from the founder's own account in the app: 47% passed under FTMO rules, Verify still showed +50.4% with rollover costs, and run as prop accounts 2 of 3 passed, 0 lost, +$19,832 after fees. Run Stress on your own system in StrategyDynamics, link in bio.",
+   "threads_topic": "PropFirm"
+  },
+  "50": {
+   "file": "50-carousel-stress-5.jpg",
+   "hash": "b2fd42c8e4",
+   "hook": "Five of eight checks passed, and the verdict was still Failed.",
+   "ig_caption": "Five of eight checks passed, and the verdict was still Failed.\n\nThis is the last part of the 14 stress tests, run on DR Gold Asia, a gold system from the founder's own account in the app. Not a customer, not a live account.\n\nTest 13, Code parity, asks one question: does the exported bot trade exactly like the test? Every export is checked on a worker against the engine before you see it, so the rules you tested are the rules you install. Swipe for the Deploy list.\n\nTest 14, Before money, pulls everything into 8 checks. DR Gold Asia passed 5 of 8 and was marked Failed. Slide 3 shows why: one hour, 1:00 UTC, carried the unseen profit. Profit that leans on a single hour is a fragile thing to put money behind.\n\nThat is the job of this screen. A red verdict in the app costs nothing compared with finding out on your own account.\n\nInstitutional opens all 14 stress tests and code export, £149 a month on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #AlgoTrading #Backtesting #GoldTrading #TradingBot",
+   "tiktok_title": "Five of eight checks passed, and the verdict was still Failed.",
+   "tiktok_caption": "Last part of the 14 stress tests, on DR Gold Asia from the founder's own account. Code parity checks the export trades exactly like the test. Before money: 5 of 8, Failed, with one hour carrying the unseen profit. Would you have funded it? #StrategyDynamics #AlgoTrading #Backtesting #GoldTrading",
+   "threads_text": "A gold system passed 5 of 8 pre-money checks, but one hour of the day carried its unseen profit. Would you still trade it, or drop that hour?",
+   "threads_topic": "algotrading"
+  },
   "01": {
    "file": "01-lab-minus-83.jpg",
    "hash": "69f30a1272",

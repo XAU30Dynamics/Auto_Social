@@ -1903,6 +1903,563 @@
     "Tuned for less drawdown: +347.7% tuned vs +408.8% original",
     "Max drawdown 17.3% tuned vs 18.4% original"
    ]
+  },
+  {
+   "id": "46",
+   "slug": "carousel-stress-1",
+   "feature": "Stress test",
+   "pillar": "Educational Principles",
+   "wash": "violet",
+   "kicker": "14 stress tests · Part 1 of 5",
+   "headline": "Is it an edge,|*or a lucky curve?",
+   "sub": "Tests 1–3: Raw edge, Average trade, Monte Carlo. One real gold system, every result shown.",
+   "headSize": 100,
+   "textY": 300,
+   "bottomScrim": 0,
+   "counter": "1/4",
+   "swipe": "Swipe",
+   "cta": "",
+   "ghost": [
+    {
+     "text": "1–3",
+     "x": 200,
+     "y": 640,
+     "size": 380
+    }
+   ],
+   "slides": [
+    {
+     "kicker": "Test 1 of 14 · Raw edge",
+     "headline": "Take every exit away.|*Do the entries still work?",
+     "sub": "DR Gold Asia: no edge. Middle profit factor 0.58 with costs.",
+     "shows": "The Raw edge test on DR Gold Asia, failed: No edge, with its close-after table.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 64,
+       "y": 450,
+       "w": 952,
+       "parts": [
+        {
+         "src": "dec26/IMG_7899.PNG",
+         "crop": [
+          0.045,
+          0.435,
+          0.955,
+          0.715
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 2 of 14 · Average trade",
+     "headline": "Big enough|*to pay the spread?",
+     "sub": "Held: +0.23R a trade over 358 trades.",
+     "shows": "Average trade and costs on DR Gold Asia, held: +0.23R a trade, by year.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 64,
+       "y": 450,
+       "w": 952,
+       "parts": [
+        {
+         "src": "dec26/IMG_7900.PNG",
+         "crop": [
+          0.03,
+          0.545,
+          0.97,
+          0.688
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 3 of 14 · Monte Carlo",
+     "headline": "Same trades.|*400 different orders.",
+     "sub": "Failed: 7% of the reshuffled runs touch a 10% drawdown.",
+     "shows": "The Monte Carlo fan for DR Gold Asia, failed.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 64,
+       "y": 450,
+       "w": 952,
+       "parts": [
+        {
+         "src": "dec26/IMG_7902.PNG",
+         "crop": [
+          0.04,
+          0.56,
+          0.96,
+          0.83
+         ]
+        }
+       ]
+      }
+     ],
+     "cta": "Stress yours"
+    }
+   ],
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A carousel cover: Part 1 of 5 of the 14 stress tests, tests 1 to 3: Raw edge, Average trade, Monte Carlo. Swipe for one test per slide, all on DR Gold Asia, a gold system.",
+   "angle": "The 14 stress tests explained a few at a time. Part 1 of 5: Raw edge, Average trade, Monte Carlo, each with what it asks and what it found on one real system.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "DR Gold Asia, gold",
+    "Raw edge: failed, No edge, middle profit factor 0.58 with costs, 358 trades",
+    "Average trade and costs: held, +0.23R a trade over 358 trades",
+    "Monte Carlo, 400 reshuffles: failed, 7% touch a 10% drawdown",
+    "Stress runs 14 tests; Starter opens 3, Pro 10, Institutional all 14"
+   ]
+  },
+  {
+   "id": "47",
+   "slug": "carousel-stress-2",
+   "feature": "Stress test",
+   "pillar": "Educational Principles",
+   "wash": "green",
+   "kicker": "14 stress tests · Part 2 of 5",
+   "headline": "Was it luck?|*Three ways to check.",
+   "sub": "Tests 4–6: Without the best, Missed trades, Walk-forward. One real gold system, every result shown.",
+   "headSize": 100,
+   "textY": 300,
+   "bottomScrim": 0,
+   "counter": "1/4",
+   "swipe": "Swipe",
+   "cta": "",
+   "ghost": [
+    {
+     "text": "4–6",
+     "x": 200,
+     "y": 640,
+     "size": 380
+    }
+   ],
+   "slides": [
+    {
+     "kicker": "Test 4 of 14 · Without the best",
+     "headline": "Take out the|*10 best trades.",
+     "sub": "Held: still +28%, down from +51%.",
+     "shows": "Without the best trades on DR Gold Asia, held: +28% without the top 10.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 64,
+       "y": 450,
+       "w": 952,
+       "parts": [
+        {
+         "src": "dec26/IMG_7903.PNG",
+         "crop": [
+          0.03,
+          0.558,
+          0.97,
+          0.714
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 5 of 14 · Missed trades",
+     "headline": "Miss 1 trade in 10.|*Still in profit?",
+     "sub": "Held: 300 of 300 runs still made money.",
+     "shows": "Missed trades on DR Gold Asia, held: 100% of 300 runs in profit.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 64,
+       "y": 450,
+       "w": 952,
+       "parts": [
+        {
+         "src": "dec26/IMG_7904.PNG",
+         "crop": [
+          0.04,
+          0.565,
+          0.96,
+          0.742
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 6 of 14 · Walk-forward",
+     "headline": "Cut the history up.|*Does each part pay?",
+     "sub": "Held: 5 of 6 periods made money on their own.",
+     "shows": "Walk-forward on DR Gold Asia, held: six period bars, five green.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 177,
+       "y": 450,
+       "w": 727,
+       "parts": [
+        {
+         "src": "dec26/IMG_7905.PNG",
+         "crop": [
+          0.03,
+          0.43,
+          0.97,
+          0.562
+         ]
+        },
+        {
+         "src": "dec26/IMG_7905.PNG",
+         "crop": [
+          0.03,
+          0.575,
+          0.97,
+          0.83
+         ]
+        }
+       ]
+      }
+     ],
+     "cta": "Stress yours"
+    }
+   ],
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A carousel cover: Part 2 of 5 of the 14 stress tests, tests 4 to 6: Without the best, Missed trades, Walk-forward. Swipe for one test per slide, all on DR Gold Asia, a gold system.",
+   "angle": "The 14 stress tests explained a few at a time. Part 2 of 5: Without the best, Missed trades, Walk-forward, each with what it asks and what it found on one real system.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "DR Gold Asia, gold",
+    "Without the best trades: held, +51% with all trades, +28% without the top 10",
+    "Missed trades, skip 1 in 10: held, 300 of 300 runs in profit",
+    "Walk-forward: held, 5 of 6 periods made money",
+    "Stress runs 14 tests; Starter opens 3, Pro 10, Institutional all 14"
+   ]
+  },
+  {
+   "id": "48",
+   "slug": "carousel-stress-3",
+   "feature": "Stress test",
+   "pillar": "Educational Principles",
+   "wash": "blue",
+   "kicker": "14 stress tests · Part 3 of 5",
+   "headline": "Does it hold up|*when things change?",
+   "sub": "Tests 7–9: Stability terrain, Regime, Hours and weekdays. One real gold system, every result shown.",
+   "headSize": 100,
+   "textY": 300,
+   "bottomScrim": 0,
+   "counter": "1/4",
+   "swipe": "Swipe",
+   "cta": "",
+   "ghost": [
+    {
+     "text": "7–9",
+     "x": 200,
+     "y": 640,
+     "size": 380
+    }
+   ],
+   "slides": [
+    {
+     "kicker": "Test 7 of 14 · Stability terrain",
+     "headline": "One lucky peak|*or solid ground?",
+     "sub": "Near: profit factor 1.50, its neighbours 1.48.",
+     "shows": "The Stability terrain for DR Gold Asia, near.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 71,
+       "y": 450,
+       "w": 937,
+       "parts": [
+        {
+         "src": "dec26/IMG_7906.PNG",
+         "crop": [
+          0.03,
+          0.54,
+          0.97,
+          0.84
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 8 of 14 · Regime",
+     "headline": "Quiet and busy.|*Up and down.",
+     "sub": "Held: 12 of 15 quarters made money.",
+     "shows": "Regime on DR Gold Asia, held: profit by quarter.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 64,
+       "y": 450,
+       "w": 952,
+       "parts": [
+        {
+         "src": "dec26/IMG_7907.PNG",
+         "crop": [
+          0.03,
+          0.585,
+          0.97,
+          0.755
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 9 of 14 · Hours and weekdays",
+     "headline": "Spread out,|*or one lucky hour?",
+     "sub": "Near: 57% of the profit came from one hour.",
+     "shows": "Hours and weekdays on DR Gold Asia, near: profit by hour and weekday.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 126,
+       "y": 450,
+       "w": 827,
+       "parts": [
+        {
+         "src": "dec26/IMG_7908.PNG",
+         "crop": [
+          0.03,
+          0.425,
+          0.97,
+          0.765
+         ]
+        }
+       ]
+      }
+     ],
+     "cta": "Stress yours"
+    }
+   ],
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A carousel cover: Part 3 of 5 of the 14 stress tests, tests 7 to 9: Stability terrain, Regime, Hours and weekdays. Swipe for one test per slide, all on DR Gold Asia, a gold system.",
+   "angle": "The 14 stress tests explained a few at a time. Part 3 of 5: Stability terrain, Regime, Hours and weekdays, each with what it asks and what it found on one real system.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "DR Gold Asia, gold",
+    "Stability terrain: near, profit factor 1.50, neighbours 1.48",
+    "Regime: held, 12 of 15 quarters made money",
+    "Hours and weekdays: near, 57% of the profit from its best hour",
+    "Stress runs 14 tests; Starter opens 3, Pro 10, Institutional all 14"
+   ]
+  },
+  {
+   "id": "49",
+   "slug": "carousel-stress-4",
+   "feature": "Stress test",
+   "pillar": "Educational Principles",
+   "wash": "amber",
+   "kicker": "14 stress tests · Part 4 of 5",
+   "headline": "Would it|*actually pay?",
+   "sub": "Tests 10–12: Verify, Challenge race, Prop passes. One real gold system, every result shown.",
+   "headSize": 100,
+   "textY": 300,
+   "bottomScrim": 0,
+   "counter": "1/4",
+   "swipe": "Swipe",
+   "cta": "",
+   "ghost": [
+    {
+     "text": "10–12",
+     "x": 90,
+     "y": 640,
+     "size": 270
+    }
+   ],
+   "slides": [
+    {
+     "kicker": "Test 10 of 14 · Verify",
+     "headline": "Before your test.|*With real rollover costs.",
+     "sub": "Near: with rollover costs, still +50.4%.",
+     "shows": "Verify on DR Gold Asia, near: the years before the test and the rollover cost run.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 64,
+       "y": 450,
+       "w": 952,
+       "parts": [
+        {
+         "src": "dec26/IMG_7909.PNG",
+         "crop": [
+          0.03,
+          0.535,
+          0.97,
+          0.83
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 11 of 14 · Challenge race",
+     "headline": "Start it on any day.|*How often does it pass?",
+     "sub": "Near: 47% passed under FTMO rules.",
+     "shows": "The Challenge race on DR Gold Asia, near: 47% passed.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 160,
+       "y": 450,
+       "w": 760,
+       "parts": [
+        {
+         "src": "dec26/IMG_7910.PNG",
+         "crop": [
+          0.03,
+          0.43,
+          0.97,
+          0.6
+         ]
+        },
+        {
+         "src": "dec26/IMG_7910.PNG",
+         "crop": [
+          0.03,
+          0.7,
+          0.97,
+          0.9
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 12 of 14 · Prop passes",
+     "headline": "Run it as prop accounts.|*What's left after fees?",
+     "sub": "Held: 2 accounts passed, 0 lost, +$19,832 after fees.",
+     "shows": "Prop passes in Stress on DR Gold Asia, held: 2 accounts passed, 3 bought, 0 lost, +$19,832 after fees.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 79,
+       "y": 450,
+       "w": 922,
+       "parts": [
+        {
+         "src": "dec26/IMG_7912.PNG",
+         "crop": [
+          0.03,
+          0.425,
+          0.97,
+          0.73
+         ]
+        }
+       ]
+      }
+     ],
+     "cta": "Stress yours"
+    }
+   ],
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A carousel cover: Part 4 of 5 of the 14 stress tests, tests 10 to 12: Verify, Challenge race, Prop passes. Swipe for one test per slide, all on DR Gold Asia, a gold system.",
+   "angle": "The 14 stress tests explained a few at a time. Part 4 of 5: Verify, Challenge race, Prop passes, each with what it asks and what it found on one real system.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "DR Gold Asia, gold",
+    "Verify: near, with rollover costs still +50.4%",
+    "Challenge race, FTMO rules: near, 47% passed",
+    "Prop passes: held, 2 accounts passed, 3 bought, 0 lost, +$19,832 after fees, Forex two stage $100,000, $488 a challenge",
+    "Stress runs 14 tests; Starter opens 3, Pro 10, Institutional all 14"
+   ]
+  },
+  {
+   "id": "50",
+   "slug": "carousel-stress-5",
+   "feature": "Stress test",
+   "pillar": "Educational Principles",
+   "wash": "green",
+   "kicker": "14 stress tests · Part 5 of 5",
+   "headline": "Ready|*for real money?",
+   "sub": "Tests 13–14: Code parity, Before money. One real gold system, every result shown.",
+   "headSize": 100,
+   "textY": 300,
+   "bottomScrim": 0,
+   "counter": "1/3",
+   "swipe": "Swipe",
+   "cta": "",
+   "ghost": [
+    {
+     "text": "13–14",
+     "x": 90,
+     "y": 640,
+     "size": 270
+    }
+   ],
+   "slides": [
+    {
+     "kicker": "Test 13 of 14 · Code parity",
+     "headline": "Does the code trade|*exactly like the test?",
+     "sub": "Every export is checked against the engine before you get it.",
+     "shows": "The Deploy list of export targets, with the note that each export is checked on a worker with its parity against the engine.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 126,
+       "y": 450,
+       "w": 827,
+       "parts": [
+        {
+         "src": "dec26/IMG_7916.PNG",
+         "crop": [
+          0.03,
+          0.15,
+          0.97,
+          0.49
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kicker": "Test 14 of 14 · Before money",
+     "headline": "8 checks|*before real money.",
+     "sub": "Failed: 5 of 8. One hour carried the unseen profit.",
+     "shows": "Before money, 8 checks on a gold system: 5 of 8, failed, with the checks listed.",
+     "headSize": 72,
+     "panels": [
+      {
+       "x": 64,
+       "y": 450,
+       "w": 952,
+       "parts": [
+        {
+         "src": "dec26/IMG_7914.PNG",
+         "crop": [
+          0.03,
+          0.095,
+          0.97,
+          0.35
+         ]
+        }
+       ]
+      }
+     ],
+     "cta": "Stress yours"
+    }
+   ],
+   "fine": "Real runs from the founder's own account, with spread and commission. Backtests and forward tests do not promise future results. Trading can lose money.",
+   "shows": "A carousel cover: Part 5 of 5 of the 14 stress tests, tests 13 to 14: Code parity, Before money. Swipe for one test per slide, all on DR Gold Asia, a gold system.",
+   "angle": "The 14 stress tests explained a few at a time. Part 5 of 5: Code parity, Before money, each with what it asks and what it found on one real system.",
+   "facts": [
+    "From the founder's own account in the app (his own systems), not a customer and not a live account",
+    "DR Gold Asia, gold",
+    "Code parity: every export is checked on a worker against the engine before you see it",
+    "Before money: 8 checks, 5 of 8 passed, marked Failed; one hour (1:00 UTC) carried the unseen profit",
+    "Stress runs 14 tests; Starter opens 3, Pro 10, Institutional all 14"
+   ]
   }
  ]
 }

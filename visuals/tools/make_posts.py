@@ -284,7 +284,7 @@ def main():
             total = len(p["slides"]) + 1
             entry["slides"] = []
             for k, sl in enumerate(p["slides"], 2):
-                q = {"wash": p.get("wash"), "kicker": p.get("kicker", ""), "counter": f"{k}/{total}", "cta": ""}
+                q = {"wash": p.get("wash"), "kicker": p.get("kicker", ""), "fine": p.get("fine"), "counter": f"{k}/{total}", "cta": ""}
                 q = {kk: vv for kk, vv in q.items() if vv is not None}
                 q.update(sl)
                 sname = f"{name}-s{k}"
