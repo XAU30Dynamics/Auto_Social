@@ -1,0 +1,295 @@
+{
+ "brand": "StrategyDynamics",
+ "posts": {
+  "10": {
+   "file": "10-stress-walk-forward.jpg",
+   "hash": "641e33a067",
+   "hook": "Five windows paid on their own. One lost 2%.",
+   "ig_caption": "Five windows paid on their own. One lost 2%.\n\nThis is Walk-forward, stress test 6 of 14 in StrategyDynamics 2.0, run on DR Gold Asia. It is one of the founder's own systems in the app. Not a customer, not a live account.\n\nThe test cuts the history into six windows and asks each one to make money by itself. A single strong year can carry a total. It can't carry a window.\n\nThis one held. The windows returned +6%, -2%, +12%, +10%, +7% and +10%. The second window lost, and the screen shows it in red instead of burying it in the sum. That losing stretch is worth knowing about before money goes anywhere near the system.\n\nIf most of the profit had sat in one window, the total could have looked just as good while the test told a different story.\n\nWalk-forward is in Pro at £39 a month and Institutional at £149, on iPhone and the web with one account.\n\nStress yours in StrategyDynamics, link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #XAUUSD #TradingStrategy",
+   "tiktok_title": "Five windows paid on their own. One lost 2%.",
+   "tiktok_caption": "Walk-forward cuts a system's history into windows and checks each one alone, so one great year can't hide a weak one. On DR Gold Asia, from the founder's own account in the app, 5 of 6 made money. Stress yours, link in bio. #StrategyDynamics #Backtesting #AlgoTrading #XAUUSD",
+   "threads_text": "A backtest total can look great while one whole stretch of it bled. When you test a system, do you check it window by window, or just read the final number?",
+   "threads_topic": "XAUUSD"
+  },
+  "11": {
+   "file": "11-stress-terrain.jpg",
+   "hash": "252b262dc5",
+   "hook": "1.50 at the chosen setting. 1.48 one notch over. That gap is the whole test.",
+   "ig_caption": "1.50 at the chosen setting. 1.48 one notch over. That gap is the whole test.\n\nThis is Stability terrain, one of the 14 stress tests in StrategyDynamics. It takes two settings, here target and body ATR, moves each a notch, and draws profit factor as a surface. Green where the neighbours agree. Red where money was lost.\n\nOn DR Gold Asia, a system from the founder's own account in the app (not a customer, not a live account), the robust pick sat at target 5 and body ATR 0.4. Profit factor was 1.50, and the neighbouring settings held at 1.48. 16 engine runs on the same bars. The terrain marked it near.\n\nWhy it matters: an optimiser can always find one setting that looks brilliant. If shifting it slightly sends the surface red, you found a lucky peak, not an edge. A broad green plateau is ground you can stand on.\n\nStability terrain sits in the full set of 14 on Institutional, £149 a month.\n\nStress yours in StrategyDynamics, link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #Optimisation #AlgoTrading #XAUUSD",
+   "tiktok_title": "1.50 at the chosen setting. 1.48 one notch over. That gap is the whole test.",
+   "tiktok_caption": "Stability terrain moves two settings a notch and maps profit factor. On DR Gold Asia, from the founder's own account, the pick showed 1.50 and its neighbours held 1.48. Lucky peak or solid ground? Stress yours, link in bio. #StrategyDynamics #AlgoTrading #Backtesting #TradingStrategy",
+   "threads_text": "A setting that only works on one exact number is a lucky peak. Stability terrain in StrategyDynamics moves two settings a notch and maps profit factor. On DR Gold Asia, a system from the founder's own account, the pick at target 5 and body ATR 0.4 showed 1.50, and its neighbours held 1.48 across 16 runs on the same bars. Marked near. Stress yours at strategydynamics.co.uk.",
+   "threads_topic": "Trading"
+  },
+  "12": {
+   "file": "12-stress-hours.jpg",
+   "hash": "ee1f8ab6c3",
+   "hook": "7 hours traded. One of them carried more than half the profit.",
+   "ig_caption": "7 hours traded. One of them carried more than half the profit.\n\nThis is Hours and weekdays, one of the 14 stress tests in StrategyDynamics, run on DR Gold Asia from the founder's own account in the app. Not a customer, not a live account.\n\nIt splits every trade by the hour and weekday it opened, on UTC. The result came back near: 57% of the profit came from 00:00, the best hour sat at +24%, and the weakest day, Tuesday, finished at -1%.\n\nThat is not an instruction to cut Tuesday or trade only one hour. Deleting the weak boxes is how a system gets fitted to the past. A weak hour is a question: is there a reason in the rules, the session or the costs, or is it noise? Tap a box, read its trades, then test the change on bars the system has never seen.\n\nHours and weekdays is in every plan, from Starter at £9.99 a month, on iPhone and the web.\n\nStress yours at strategydynamics.co.uk, link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #XAUUSD #TradingStrategy",
+   "tiktok_title": "7 hours traded. One of them carried more than half the profit.",
+   "tiktok_caption": "Hours and weekdays splits a system's profit by the hour and day each trade opened. On DR Gold Asia, from the founder's own account in the app, 00:00 UTC carried 57%. A weak hour is a question to test, not a cut to make. Stress yours at strategydynamics.co.uk. #StrategyDynamics #AlgoTrading #Backtesting #GoldTrading",
+   "threads_text": "One hour carrying most of a system's profit: real edge or a lucky cluster? How do you tell the difference on your own systems?",
+   "threads_topic": "daytrading"
+  },
+  "13": {
+   "file": "13-stress-monte-carlo.jpg",
+   "hash": "98ab475758",
+   "hook": "Your backtest showed one order of trades. The market could have dealt any of them.",
+   "ig_caption": "Your backtest showed one order of trades. The market could have dealt any of them.\n\nMonte Carlo takes the same trades and shuffles them 400 times, so you see the runs you could have had with better or worse luck.\n\nThis one is DR Gold Asia, one of the founder's own systems in the app. Not a customer, not a live account.\n\nThe worst 5% of futures finished +10%. The typical run was +30%. The best 5% reached +50%.\n\nThen the part that matters: 7% of futures touched a 10% drawdown. The test marked it failed.\n\nA curve that ends up can still pass through a hole deep enough to lose a prop account on the way. One equity line hides that. Four hundred of them don't.\n\nMonte Carlo is one of the 14 stress tests, and it opens on every plan, from £9.99 a month on iPhone and the web.\n\nStress yours in StrategyDynamics. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #XAUUSD #TradingStrategy",
+   "tiktok_title": "Your backtest showed one order of trades. The market could have dealt any of them.",
+   "tiktok_caption": "Same trades, shuffled 400 times. On the founder's own DR Gold Asia system the typical run was +30%, but 7% of futures touched a 10% drawdown, so it was marked failed. Stress yours in StrategyDynamics, link in bio. #StrategyDynamics #AlgoTrading #Backtesting #GoldTrading",
+   "threads_text": "DR Gold Asia, one of the founder's own systems in the app, went through Monte Carlo: the same trades shuffled 400 times. Worst 5% finished +10%, typical +30%, best 5% +50%. Still marked failed, because 7% of those futures touched a 10% drawdown. A good average can hide a bad path. Stress yours in StrategyDynamics, from £9.99 a month. Link in bio.",
+   "threads_topic": "PropFirm"
+  },
+  "14": {
+   "file": "14-stress-without-best.jpg",
+   "hash": "c735138783",
+   "hook": "If ten trades are carrying your system, you don't have a system.",
+   "ig_caption": "If ten trades are carrying your system, you don't have a system.\n\nA few outsized winners can make any equity curve look healthy. One news spike or one runaway trend day drags the average up with trades you may never see again.\n\nWithout the best trades is one of the 14 stress tests in StrategyDynamics 2.0. It strips out the biggest winners, the top one, three, five and then 10, and reruns the numbers with the same costs.\n\nOn DR Gold Asia, one of the founder's own systems in the app (not a customer, not a live account), all trades returned +51%. With the top 10 removed it was still +28%, profit factor 1.27. It held.\n\nThat is the question worth asking before real money: does the edge live in the many ordinary trades, or in a handful of lucky ones?\n\nWithout the best trades is on Pro, £39 a month, on iPhone and the web. Stress yours at strategydynamics.co.uk, link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #TradingStrategy #XAUUSD",
+   "tiktok_title": "If ten trades are carrying your system, you don't have a system.",
+   "tiktok_caption": "We stripped the 10 biggest winners from DR Gold Asia, one of the founder's own systems in the app. All trades returned +51%. Without the top 10 it was still +28%, profit factor 1.27. Past results, not a promise. Stress yours at strategydynamics.co.uk #StrategyDynamics #AlgoTrading #Backtesting #TradingStrategy",
+   "threads_text": "Take out your 10 best trades. Would your system still be in profit, or would most of it go with them?",
+   "threads_topic": "algotrading"
+  },
+  "15": {
+   "file": "15-stress-verify.jpg",
+   "hash": "292e4b2b46",
+   "hook": "Two questions before believing a backtest: what came before it, and what did it skip?",
+   "ig_caption": "Two questions before believing a backtest: what came before it, and what did it skip?\n\nThat is the Verify stress test in StrategyDynamics.\n\nIt runs the years before your test window. Then it runs your test again with spreads widened eight times at the daily rollover and in the week's first hour. Thin hours are where real fills get ugly, and most backtests never charge for them.\n\nHere it was run on DR Gold Asia, one of the founder's own systems in the app. Not a customer, not a live account.\n\nYour test held at +50.7%, profit factor 1.48.\nThe earlier years were too thin to judge: no trades at all, so they proved nothing either way.\nWith rollover costs, it held at +50.4%, profit factor still 1.48.\n\nOne check held, one had nothing to say. Both are worth knowing before money goes near it.\n\nVerify is one of the 14 stress tests, on Pro (£39 a month) and Institutional.\n\nStress yours in StrategyDynamics, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #GoldTrading #XAUUSD",
+   "tiktok_title": "Two questions before believing a backtest: what came before it, and what did it skip?",
+   "tiktok_caption": "Verify runs the years before your test, then reruns it with rollover spreads widened eight times. On the founder's own gold system it held at +50.7%, then +50.4%. The earlier years were too thin to judge. Stress yours, link in bio. #StrategyDynamics #Backtesting #AlgoTrading #GoldTrading",
+   "threads_text": "Verify asks two things of a backtest. Does it hold in the years before your window, and does it survive spreads widened eight times at rollover? On DR Gold Asia, from the founder's own account in the app, the test held at +50.7% and still held at +50.4% with rollover costs. The earlier years had no trades, too thin to judge. Stress yours at strategydynamics.co.uk",
+   "threads_topic": "XAUUSD"
+  },
+  "16": {
+   "file": "16-stress-challenge-race.jpg",
+   "hash": "38bb9372dc",
+   "hook": "47% passed, 2 failed, 157 still in the race.",
+   "ig_caption": "47% passed, 2 failed, 157 still in the race.\n\nA single backtest starts on one date. A prop challenge starts whenever you buy it. That gap matters, because the same system can open on a good week or walk straight into a bad one.\n\nThe Challenge race runs the system from many different start days under FTMO style rules: a 10% target, a 10% max loss, a 5% daily limit and 60 days. Each line is one attempt. The green dots mark the ones that reached the target.\n\nThis run is DR Gold Asia, one of the founder's own systems in the app. Not a customer, not a live account. Passes typically took around 40 days, and the verdict reads near: close, not convincing. That is worth knowing before a fee goes on it.\n\nRace yours in StrategyDynamics. The Challenge race is in Pro at £39 a month, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #FTMO #PropFirm #Backtesting #AlgoTrading",
+   "tiktok_title": "47% passed, 2 failed, 157 still in the race.",
+   "tiktok_caption": "Every start day is one attempt at an FTMO style challenge: 10% target, 10% max loss, 5% daily, 60 days. On the founder's DR Gold Asia system, 47% passed and 2 failed. Race yours in StrategyDynamics, link in bio. #PropFirm #FTMO #Backtesting #StrategyDynamics",
+   "threads_text": "Same system, different start date, different result on a prop challenge. Have you ever failed one mostly because of the week you started it?",
+   "threads_topic": "Trading"
+  },
+  "17": {
+   "file": "17-prop-tuned-vs-original.jpg",
+   "hash": "71b66e5b4b",
+   "hook": "The tune added one payout and nine lost accounts.",
+   "ig_caption": "The tune added one payout and nine lost accounts.\n\nThese are the founder's own systems in the app, not a customer and not a live account. It was a three-system gold portfolio, run through Prop passes from Dec 2024 to Nov 2026 as a chain of two-stage $100,000 challenges at $488 each.\n\nOriginal: 3 challenges bought, 11 payouts, 2 accounts lost, max drawdown 18.4%.\nTuned: 12 challenges bought, 12 payouts, 11 accounts lost, max drawdown 44.0%.\n\nThe headline number went up by one payout. Almost everything underneath it got worse. Each $1 of challenge fees came back 81.13x on the original and only 25.36x on the tuned version.\n\nThat is why Prop passes puts the original beside the tuned line. A higher payout count can hide a book that buys its way through blown accounts. Judge the fees, the accounts lost and the drawdown, not just the one number you were tuning for.\n\nProp passes is on Pro (£39 a month) and Institutional (£149), on iPhone and the web. Test your own portfolio: link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #PropFirm #PropTrading #AlgoTrading #Backtesting",
+   "tiktok_title": "The tune added one payout and nine lost accounts.",
+   "tiktok_caption": "These are the founder's own three gold systems, simulated. Tuning lifted payouts from 11 to 12. It also took accounts lost from 2 to 11 and max drawdown from 18.4% to 44.0%. Prop passes shows both lines side by side. Would you take that trade? #StrategyDynamics #PropFirm #AlgoTrading #Backtesting",
+   "threads_text": "Tuning a portfolio for payouts took it from 11 payouts to 12. It also took accounts lost from 2 to 11, challenges bought from 3 to 12, and max drawdown from 18.4% to 44.0%. These are the founder's own three gold systems, simulated, not live. Prop passes puts the original beside the tuned line so you can see what the extra payout cost. Test yours in StrategyDynamics, link in bio.",
+   "threads_topic": "BuildingInPublic"
+  },
+  "18": {
+   "file": "18-portfolio-who-carried.jpg",
+   "hash": "9d15bd9926",
+   "hook": "A portfolio of three systems can quietly be a portfolio of two.",
+   "ig_caption": "A portfolio of three systems can quietly be a portfolio of two.\n\nThis is a portfolio test on the founder's own systems in StrategyDynamics. Not a customer, not a live account.\n\nWho carried it: Breakout retest held level made 48% of the gains, the next system 39%, the third 14%. Two of three systems made 86% of the gains.\n\nThen the family split: trend and breakout hold 67% of the book, counter-trend 33%.\n\nWho carries the gains and which way the book leans are two different questions. A book can look spread out and still rest on one or two systems, or tilt hard towards one kind of market. The test puts both on one screen before money finds out for you.\n\nPortfolio combines your systems into one account over the dates they share: combined equity, correlation, and the days two or more fell at once.\n\nPortfolio tests run on every plan. StrategyDynamics from £9.99 a month, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #AlgoTrading #Backtesting #TradingStrategy #AlgorithmicTrading",
+   "tiktok_title": "A portfolio of three systems can quietly be a portfolio of two.",
+   "tiktok_caption": "Founder's own systems, portfolio test in the app. Two of three made 86% of the gains, and trend and breakout hold 67% of the book. Know who carries it and which way it leans. StrategyDynamics, link in bio. #StrategyDynamics #AlgoTrading #TradingStrategy #Backtesting",
+   "threads_text": "In one three-system book, two systems made 86% of the gains. In your own portfolio, how many systems are really doing the carrying?",
+   "threads_topic": "daytrading"
+  },
+  "19": {
+   "file": "19-portfolio-one-account.jpg",
+   "hash": "d18a93a1fe",
+   "hook": "The +152% is the headline. The 108 red days are the lesson.",
+   "ig_caption": "The +152% is the headline. The 108 red days are the lesson.\n\nThese are the founder's own systems, run as one account in the StrategyDynamics Portfolio screen. Not a customer, not a live account. Over the dates they shared, the combined book returned +152% with a max drawdown of 13.1% and a Sharpe of 2.07, with spread and commission charged.\n\nThe red bands are the part worth studying. Each one marks days when two or more systems lost at the same time. There were 108 of them.\n\nA list of good systems can hide the fact that they fail together. Seeing the combined curve, the correlation and the losing-together days on one screen tells you whether a book actually spreads risk or just stacks it.\n\nPortfolio tests come with every plan. StrategyDynamics 2.0 runs on iPhone and the web on one account, from £9.99 a month.\n\nTest your portfolio in StrategyDynamics. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #AlgoTrading #Backtesting #TradingStrategy #AlgorithmicTrading",
+   "tiktok_title": "The +152% is the headline. The 108 red days are the lesson.",
+   "tiktok_caption": "The founder's own systems, run as one account in the app (not a live account), returned +152%. The red bands show 108 days when two or more lost together. That is what to check before trusting a book. Test your portfolio in StrategyDynamics, link in bio. #StrategyDynamics #AlgoTrading #Backtesting #TradingBot",
+   "threads_text": "+152% from the founder's own systems run as one account in the app, not a live account. Max drawdown 13.1%, Sharpe 2.07. The red bands mattered more: 108 days when two or more systems lost at once. The Portfolio screen shows combined equity, correlation and those losing-together days, so you see whether a book spreads risk or stacks it. Test yours in StrategyDynamics, link in bio.",
+   "threads_topic": "algotrading"
+  },
+  "20": {
+   "file": "20-hunt-curves.jpg",
+   "hash": "3da75e90af",
+   "hook": "Three ideas went in. One is still standing.",
+   "ig_caption": "Three ideas went in. One is still standing.\n\nThis is Edge Finder hunting gold on 30 minute bars, trend and breakout styles, over the last 2 years. You pick the market, timeframe and styles. It writes the ideas, then races a grid of settings for each one with real spread and slippage charged on every trade.\n\nGeneration 1 of 3, with 250 of 286 settings run. Tested 3, alive 1, died 2. The bright green line was the leader: a Slope pullback trend idea that returned +50% over 150 trades on the founder's own account in the app. Not a customer, not a live account. The red trails are the ideas that didn't make it, kept in view because weak results are part of the answer.\n\nWatch the shaded stretch on the right: bars the leader was never built on, where it gave some back. That part matters more than the peak.\n\nSurvivors breed the next generation. Nothing is called an edge until a forward test agrees.\n\nEdge Finder hunts come with Pro, £39 a month. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #XAUUSD #AlgoTrading #Backtesting #GoldTrading",
+   "tiktok_title": "Three ideas went in. One is still standing.",
+   "tiktok_caption": "Edge Finder on gold, 30 minute bars: 250 of 286 settings run in generation 1 of 3. Three ideas tested, two died, one survived at +50% over 150 trades on the founder's own account in the app. Pick your styles and start a hunt, link in bio. #StrategyDynamics #XAUUSD #AlgoTrading #Backtesting",
+   "threads_text": "Edge Finder raced trend and breakout ideas on gold, 30 minute bars. Two died, one survived. Which style has held up better for you on gold?",
+   "threads_topic": "XAUUSD"
+  },
+  "21": {
+   "file": "21-hunt-brief.jpg",
+   "hash": "b1a3876cad",
+   "hook": "Seven picks in. A plain-English trading brief out.",
+   "ig_caption": "Seven picks in. A plain-English trading brief out.\n\nEdge Finder starts with what you already know about the market. You choose the mood, the concept, the indicators, the filters, the time, the entry and the exits.\n\nOn the founder's own account in the app, his gold picks became one readable brief: trend follow, breakout, mean reversion or liquidity sweep ideas, reading moving averages or bands and channels, filtered by higher timeframe trend or trend strength, around key levels or daily pivots, entered with a limit order, managed with a structure stop.\n\nThose picks made 32 recipes. 18 ideas were drawn across them and tested, each over a grid of settings with real spread and slippage. Survivors breed the next generation. The unseen part stays sealed until the end, and weak results show as weak.\n\nIt doesn't promise an edge. Most ideas die after costs, and that's the point: you find out before your money does.\n\nEdge Finder hunts are on Pro, £39 a month, on iPhone and the web with one account. Start a hunt in StrategyDynamics, link in bio.\n\n#StrategyDynamics #AlgoTrading #GoldTrading #Backtesting #TradingStrategy",
+   "tiktok_title": "Seven picks in. A plain-English trading brief out.",
+   "tiktok_caption": "Choose the mood, concept, indicators, filters, time, entry and exits. Edge Finder writes the ideas: 32 recipes from the founder's gold picks, 18 ideas tested with real costs. Weak ones show as weak. Hunts are on Pro, link in bio. #StrategyDynamics #AlgoTrading #GoldTrading #Backtesting",
+   "threads_text": "Edge Finder doesn't ask you to code a strategy. You pick the pieces: mood, concept, indicators, filters, time, entry, exits. On the founder's own gold picks that became 32 recipes, with 18 ideas drawn across them and tested with real spread and slippage. The unseen part stays sealed until the end. Hunts are on Pro at £39 a month. Start a hunt at strategydynamics.co.uk",
+   "threads_topic": "Trading"
+  },
+  "22": {
+   "file": "22-breed-survivors.jpg",
+   "hash": "575f45ef72",
+   "hook": "Six children tested. Three thrown out, and each one says why.",
+   "ig_caption": "Six children tested. Three thrown out, and each one says why.\n\nThis is a Breed checkpoint from the founder's own account in StrategyDynamics 2.0. Two of his own systems, Convexity TraderS and a gold system, were crossed over the last 2 years of data.\n\nGeneration 2: 6 tested, 3 survived. One traded too little. One went over the drawdown limit. One could not run. Thin results don't get to win.\n\nThe best survivor was an H1 stack breakout limited to NY hours. On that run it returned +59% across 157 trades, with spread and commission charged. That was a backtest on his own account, not a live account, and it promises nothing about what comes next.\n\nHow Breed works: a child is made only from its parents and is thrown out if it takes nothing from them. Children that beat their parents survive, the rest die, and every saved child names its line of descent.\n\nBreed sits in Pro at £39 a month, on iPhone and the web with one account.\n\nBreed your own systems in StrategyDynamics. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #AlgoTrading #Backtesting #XAUUSD #TradingStrategy",
+   "tiktok_title": "Six children tested. Three thrown out, and each one says why.",
+   "tiktok_caption": "Two of the founder's own systems, bred in StrategyDynamics. 6 children tested, 3 survived. The best, an H1 stack breakout in NY hours, made +59% over 157 trades in a backtest on his own account. Breed your own, link in bio. #StrategyDynamics #AlgoTrading #Backtesting #TradingBot",
+   "threads_text": "Bred two of my own systems. Half the children died, one just for trading too little. When you merge two strategies, which part of each do you keep?",
+   "threads_topic": "BuildingInPublic"
+  },
+  "23": {
+   "file": "23-optimise-robust.jpg",
+   "hash": "ad49506900",
+   "hook": "90 settings tested. The one worth keeping sits in a crowd.",
+   "ig_caption": "90 settings tested. The one worth keeping sits in a crowd.\n\nThe highest-scoring pass on an optimiser map is often a lucky spot: one combination that happened to line up with the history, while the settings around it fall apart.\n\nThis map is a Nasdaq 100 daily system from the founder's own account in the app. The lightning optimiser swept two settings, the IBS threshold and the emergency stop %, and ran 90 of 90 passes with spread and commission charged.\n\nIt doesn't lead with the single luckiest number. The robust pick is chosen from the top tenth, with its neighbouring settings also holding up, and thin results with few trades never win the ranking. Move it a notch and the dots nearby still agree. It also shows how the pick did on bars it was never built on.\n\nThe locked pick returned +83.7% in-sample and +109.7% across the whole window, with a max drawdown of -9.0%. Past results on the founder's own systems, not a customer and not a live account.\n\nOptimise yours in StrategyDynamics, from £9.99 a month on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Optimisation #AlgoTrading #Backtesting #TradingStrategy",
+   "tiktok_title": "90 settings tested. The one worth keeping sits in a crowd.",
+   "tiktok_caption": "The top pass is often a lucky spot. StrategyDynamics locks the setting whose neighbours agree. Founder's own Nasdaq 100 daily system: 90 passes, robust pick returned +83.7% in-sample, past results only. Optimise yours, link in bio. #StrategyDynamics #Optimisation #AlgoTrading #Backtesting",
+   "threads_text": "A best pass that collapses one notch over was luck, not an edge. The optimiser in StrategyDynamics ran 90 of 90 passes on the founder's own Nasdaq 100 daily system and locked the robust pick, where the neighbouring settings agree. It returned +83.7% in-sample and +109.7% over the whole window, max drawdown -9.0%. Optimise yours at strategydynamics.co.uk.",
+   "threads_topic": "NASDAQ"
+  },
+  "24": {
+   "file": "24-optimise-lightning.jpg",
+   "hash": "08d13c07b2",
+   "hook": "Luckiest setting, or the one with good neighbours? Watch the optimiser choose.",
+   "ig_caption": "Luckiest setting, or the one with good neighbours? Watch the optimiser choose.\n\nThis run swept trailing stop against swing size, 300 passes, on one of the founder's own systems in the app. It is a backtest, not a customer and not a live account. Every setting lands on the map as it is tested.\n\nThe best in-sample pass reached +125.4%. That is the number most tools would hand you. StrategyDynamics leads with the robust pick instead: chosen from the top tenth, with the settings around it also holding up. Thin results with few trades never win the ranking.\n\nThe ring on the map is where that pick is settling. Status: converging.\n\nThen it shows how the pick did on bars it was never built on, with real spread and slippage charged on every trade. An optimisation proves nothing on its own. The forward record decides.\n\nOptimise is on every plan. StrategyDynamics from £9.99 a month, on iPhone and the web, one account. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #AlgoTrading #Optimisation #Backtesting #TradingStrategy",
+   "tiktok_title": "Luckiest setting, or the one with good neighbours? Watch the optimiser choose.",
+   "tiktok_caption": "300 passes of trailing stop vs swing size on one of the founder's own systems. The best in-sample pass reached +125.4%, but the optimiser rings the robust pick: the setting whose neighbours hold up too. Optimise yours, link in bio. #AlgoTrading #Backtesting #TradingBot #StrategyDynamics",
+   "threads_text": "One lucky setting can top an optimiser. A crowd of decent neighbours rarely lies. When you tune a system, which setting do you usually keep?",
+   "threads_topic": "algotrading"
+  },
+  "25": {
+   "file": "25-backtest-under-curve.jpg",
+   "hash": "d89b0b1e34",
+   "hook": "Split the +52.2% in two and it reads differently.",
+   "ig_caption": "Split the +52.2% in two and it reads differently.\n\nThis was a Breakout retest held level system on Nikkei 225, 30 minute bars, from the founder's own account in the app. His own system, not a customer, not a live account.\n\nEvery backtest in StrategyDynamics splits into two parts. The blue part is what the system was built on: +32.5%. The green part is held back as unseen bars it never saw while being built: +15.3%.\n\nAcross the whole run it showed a profit factor of 1.40 over 248 trades, with a max equity drawdown of 11.6%. The win rate was 17%. Most trades lost and the larger winners carried it, so strings of losses come with the territory.\n\nThe unseen part is still a backtest, not live. It tells you the result didn't collapse on bars the system wasn't built on. The forward test on new bars is what decides.\n\nBuild your strategy in StrategyDynamics, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #TradingStrategy #AlgorithmicTrading",
+   "tiktok_title": "Split the +52.2% in two and it reads differently.",
+   "tiktok_caption": "The founder's own system on Nikkei 225, 30 minute bars. It made +32.5% on the bars it was built on and +15.3% on bars it never saw. 17% win rate, 11.6% max equity drawdown. Past results, not a promise. Test your own idea, link in bio. #StrategyDynamics #Backtesting #AlgoTrading #TradingStrategy",
+   "threads_text": "Every backtest in StrategyDynamics splits in two: the bars a system was built on, and an unseen part it never saw. On the founder's own Nikkei 225 breakout retest system that was +32.5% built, +15.3% unseen, profit factor 1.40 over 248 trades, and a 17% win rate. A backtest, not live. Build and test your own in StrategyDynamics, link in bio.",
+   "threads_topic": "daytrading"
+  },
+  "26": {
+   "file": "26-forward-three-lines.jpg",
+   "hash": "c7b97bee33",
+   "hook": "Blue is where it was built. Green is what it never saw. Orange is everything after.",
+   "ig_caption": "Blue is where it was built. Green is what it never saw. Orange is everything after.\n\nThis is an Asia range break retest on gold, 15 minute bars, from the founder's own account in the app. His own system, not a customer's, and not a live account.\n\nSeated forward, it ran every morning on each new bar since the last run, with the same real costs as the backtest. The forward test closed 6 trades for +$1,597, a +3.2% result. Simulated throughout: it placed no real trades.\n\nThe whole record read 77 trades, profit factor 1.60, max drawdown 9.2%, and the app graded it C. Not a showpiece. That drawdown deserves a hard look before any money goes near it.\n\nThat is the point of the orange line. The backtest makes the claim, new bars check it. If a forward test trades outside what its backtest said was possible, the Breaker fires.\n\nSeat yours forward in StrategyDynamics, from £9.99 a month on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #ForwardTesting #XAUUSD #AlgoTrading #Backtesting",
+   "tiktok_title": "Blue is where it was built. Green is what it never saw. Orange is everything after.",
+   "tiktok_caption": "Gold Asia range break retest, founder's own account, not live. Forward test closed 6 trades for +$1,597 (+3.2%). Whole record: profit factor 1.60, drawdown 9.2%, graded C. Seat yours forward, link in bio. #StrategyDynamics #ForwardTesting #XAUUSD #AlgoTrading",
+   "threads_text": "A backtest always looks best before the first new bars arrive. How many forward trades do you wait for before you trust a system?",
+   "threads_topic": "XAUUSD"
+  },
+  "27": {
+   "file": "27-replay-bar-by-bar.jpg",
+   "hash": "ebab205641",
+   "hook": "Press play and the backtest stops being a single number.",
+   "ig_caption": "Press play and the backtest stops being a single number.\n\nReplay walks a tested system through its trades one at a time, on the real candles, with the fills and exits the engine recorded. Entry, target, stop and the bar where it closed, drawn where they happened.\n\nOn screen: a Nasdaq 100 daily system from the founder's own account in the app. A long that made +2.17%, or +0.72R, closed by its exit rule before reaching the target. That was trade 12 of 158, with the running total at +0.91R so far.\n\nWhy it matters: a summary line hides how a system behaves. Replay shows whether the stop sits somewhere sensible, whether the exit rule cuts winners short, and what the losers looked like before they lost. This is a backtest with real costs on every trade, not a live account.\n\nReplay yours in StrategyDynamics, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #NAS100 #AlgoTrading #TradingStrategy",
+   "tiktok_title": "Press play and the backtest stops being a single number.",
+   "tiktok_caption": "Replay steps through a backtest trade by trade on the real candles. This long on a Nasdaq 100 daily system, from the founder's own account, closed on its exit rule at +0.72R. Trade 12 of 158. Replay yours at strategydynamics.co.uk. #StrategyDynamics #Backtesting #NAS100 #AlgoTrading",
+   "threads_text": "Press play and the backtest stops being one number. Replay steps through every trade on the real candles, with the engine's own fills and exits. On a Nasdaq 100 daily system from the founder's own account, a long closed on its exit rule at +0.72R. Trade 12 of 158, running total +0.91R. A backtest, not a live account. Replay yours at strategydynamics.co.uk.",
+   "threads_topic": "NASDAQ"
+  },
+  "28": {
+   "file": "28-report-one-page.jpg",
+   "hash": "858be6844a",
+   "hook": "Share the whole system, not the flattering crop.",
+   "ig_caption": "Share the whole system, not the flattering crop.\n\nEvery system in StrategyDynamics has a one-page report. Curve, numbers, scorecard, stress sums and a month by month grid on a single page, ready to share as a PDF or an image.\n\nThis one is DR Gold New York, from the founder's own account in the app: gold, 5 minute bars, tested with spread and commission on every trade. It returned +15.3% with a profit factor of 1.67, a max drawdown of 2.0% and 166 trades.\n\nBlue is where it was built. Green is the unseen part it never saw, and it gave a little back there. That stays on the page too. It is a tested record, not a live account and not a customer.\n\nWhy one page matters: when you send a system to a trading partner or keep it in your own notes, the drawdown, every month and the stress results travel with the headline number.\n\nBuild and test your own from £9.99 a month, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #XAUUSD #AlgoTrading #Backtesting #TradingStrategy",
+   "tiktok_title": "Share the whole system, not the flattering crop.",
+   "tiktok_caption": "Every StrategyDynamics system gets a one-page report: curve, scorecard, stress sums and a month by month grid. DR Gold New York, founder's own account, tested: +15.3%, PF 1.67, 2.0% max drawdown. Share it as a PDF. Link in bio if you want one for your idea. #StrategyDynamics #AlgoTrading #Backtesting #GoldTrading",
+   "threads_text": "A shared backtest usually shows the curve and hides the drawdown. Which number do you check first when someone sends you one?",
+   "threads_topic": "BuildingInPublic"
+  },
+  "29": {
+   "file": "29-lab-book-up-system-down.jpg",
+   "hash": "d0314f8a04",
+   "hook": "+$13,552 across 9 systems, and one of them was down $4,192.",
+   "ig_caption": "+$13,552 across 9 systems, and one of them was down $4,192.\n\nThis was the founder's own account in StrategyDynamics, on the Forward screen: 9 of his systems running on new bars together. Closed +$11,402 over 20 trades, with +$2,150 open on 4 positions. Not a customer and not a live account. A simulated forward test, with spread and commission.\n\nRead only the total and it looked like a good run. Open the systems one by one and N-bar break pyramid 1R told a different story: -$4,192 closed (-4.2%), +$1,852 open and not booked, 5 trades of 40, with 58 of 60 days left.\n\nThat is why both views matter. The book can be up while a system inside it is not. The forward test shows every system on its own beside the total, so a weak one is seen early rather than buried in the sum. Open profit sits apart from closed, so nothing unbooked flatters the record.\n\nFive trades is far too few to judge. The forward record decides.\n\nSeat yours forward in StrategyDynamics, from £9.99 a month on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #ForwardTesting #AlgoTrading #TradingStrategy #Backtesting",
+   "tiktok_title": "+$13,552 across 9 systems, and one of them was down $4,192.",
+   "tiktok_caption": "9 systems forward tested together on the founder's own account: +$13,552. Inside it, N-bar break pyramid 1R sat at -$4,192 closed. The total hides that. The per-system view doesn't. Seat yours forward, link in bio. #StrategyDynamics #ForwardTesting #AlgoTrading #TradingBot",
+   "threads_text": "9 systems on new bars in the founder's own account: +$13,552 together. Inside that total, N-bar break pyramid 1R was -$4,192 closed after 5 of 40 trades. The forward test shows each system beside the book, so a weak one is seen early instead of hidden in the sum. Simulated, never a live account. Seat yours forward at strategydynamics.co.uk.",
+   "threads_topic": "algotrading"
+  },
+  "01": {
+   "file": "01-lab-minus-83.jpg",
+   "hash": "69f30a1272",
+   "hook": "1,431 trades to learn this EMA 9 VWAP cross didn't work.",
+   "ig_caption": "1,431 trades to learn this EMA 9 VWAP cross didn't work.\n\nThe idea: enter on the candle when the 9 EMA crosses VWAP on Nasdaq 100, 5 minute bars. Simple, popular, easy to believe in.\n\nThe backtest, run on the founder's own account in the app (his own systems, not a customer and not a live account), said otherwise. Net -83.1%. Profit factor 0.72. Win rate 30%. Max equity drawdown 83.7%. Graded D.\n\nThat is the point of testing first. Most ideas fail once real costs are charged on every trade, and a backtest is the cheapest place to find that out. Far cheaper than a funded account.\n\nA fast timeframe and a high trade count make it harder: every trade pays spread and commission, and a thin edge gets eaten.\n\nThe weak results stay on the record. That is how you know the strong ones mean something.\n\nStrategyDynamics from £9.99 a month, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #NAS100 #AlgoTrading #TradingStrategy",
+   "tiktok_title": "1,431 trades to learn this EMA 9 VWAP cross didn't work.",
+   "tiktok_caption": "EMA 9 VWAP cross on Nasdaq 100, 5 minute bars, from the founder's own account in the app. It lost 83.1% over 1,431 trades, graded D. Most ideas die like this. Better in a backtest than on a funded account. Test yours at strategydynamics.co.uk #Backtesting #NAS100 #AlgoTrading #StrategyDynamics",
+   "threads_text": "An EMA 9 VWAP cross on Nasdaq 100, 5 minute bars. Tested on the founder's own account in the app, it finished -83.1% over 1,431 trades, profit factor 0.72, graded D. Most ideas end like this once real costs hit every trade. The backtest is the cheap place to learn it. Run your own idea through StrategyDynamics, link in bio.",
+   "threads_topic": "NASDAQ"
+  },
+  "02": {
+   "file": "02-lab-no-edge.jpg",
+   "hash": "b94346c347",
+   "hook": "What's left of a +51% backtest when you take the exits away?",
+   "ig_caption": "What's left of a strategy when you take its exits away?\n\nDR Gold Asia, one of the founder's own systems in the app, posted +51% on its latest backtest with a profit factor of 1.48. The curve looked tradeable.\n\nThen it went through Raw edge. The test strips out every stop, target and trail and simply closes each trade after 1, 3, 5, 10 or 20 bars. Same 358 entries, no exit logic to rescue them.\n\nThe verdict was No edge. Middle profit factor 0.58 with costs, 1.07 without. Before spread and slippage the entries were barely above break-even. After costs, they lost.\n\nThat points to the +51% coming from how trades were managed, not from where they were taken. Exits can be tuned to fit history. Entries that point the right way are much harder to fake.\n\nRaw edge is one of 14 stress tests in StrategyDynamics 2.0, opened on Pro at £39 a month, on iPhone and the web.\n\nStrip the exits off yours in StrategyDynamics, link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #GoldTrading #AlgoTrading #XAUUSD",
+   "tiktok_title": "What's left of a +51% backtest when you take the exits away?",
+   "tiktok_caption": "DR Gold Asia, from the founder's own account, made +51% on the backtest at PF 1.48. Raw edge closed all 358 entries after a few bars: middle PF 0.58 with costs. No edge underneath. Stress yours in StrategyDynamics, link in bio. #StrategyDynamics #Backtesting #AlgoTrading #GoldTrading",
+   "threads_text": "A +51% backtest can still fall apart once you strip the exits off. Do you ever test your entries on their own, or only the full system?",
+   "threads_topic": "XAUUSD"
+  },
+  "03": {
+   "file": "03-lab-six-of-14.jpg",
+   "hash": "5a35bdecee",
+   "hook": "6 of 14 stress tests held on DR Gold Asia. That's a to-do list, not a pass.",
+   "ig_caption": "6 of 14 stress tests held on DR Gold Asia. That's a to-do list, not a pass.\n\nThis is one of my own gold systems in StrategyDynamics, tested with spread and commission. Not a customer, not a live account.\n\nThe 14 tests run in a row, grouped Edge, Luck, Holds up, Pays, Ready. Each group asks a different question before money goes near it.\n\nBoth failures sit in the first two groups. Edge asks whether the entries point the right way at all. Luck asks whether the result survives without its best trades and in a different order. If those wobble, nothing further down the row can rescue it.\n\nThe 4 near misses, in amber, say where to look next rather than where to give up.\n\nThe last 2, under Ready, were never run. A system doesn't earn the final checks until the earlier ones hold.\n\nSo the answer stays: not yet. That is the reason to run all 14 instead of stopping at the first green dot.\n\nStress yours in StrategyDynamics on iPhone and the web, from £9.99 a month. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #Backtesting #AlgoTrading #GoldTrading #XAUUSD",
+   "tiktok_title": "6 of 14 stress tests held on DR Gold Asia. That's a to-do list, not a pass.",
+   "tiktok_caption": "One of my own gold systems: 6 held, 4 near, 2 failed, 2 not run. The failures sit in Edge and Luck, so the entries get looked at before anything else. Not ready yet. Stress yours in StrategyDynamics, link in bio. #StrategyDynamics #AlgoTrading #GoldTrading #Backtesting",
+   "threads_text": "Six green dots out of fourteen feels like progress. On my DR Gold Asia system it meant: not yet.\n\n4 near, 2 failed, 2 not run. Both failures landed in Edge and Luck, the groups that ask whether the entries point the right way and whether the result survives without its best trades. Fix those first. The Ready checks wait.\n\nRun all 14 on yours in StrategyDynamics, link in bio.",
+   "threads_topic": "BuildingInPublic"
+  },
+  "04": {
+   "file": "04-lab-lucky-hour.jpg",
+   "hash": "e37ef22917",
+   "hook": "An equity curve can't tell you what time of day made the money.",
+   "ig_caption": "An equity curve can't tell you what time of day made the money.\n\nThis was one of the founder's own systems in StrategyDynamics, not a customer and not a live account. It went through Before money, the eight checks at the end of Stress for the moment before real money. It passed 5 of 8 and was marked Failed.\n\nThe check that sank it was Not one lucky hour. On the unseen bars, 16 of 38 trades opened at 1:00 UTC made $1,680. The other 22 made −$81. Take that one hour away and there was barely a system left.\n\nA curve blends every hour into one smooth line, so a single quirk of timing can pass for an edge. If that hour's behaviour shifts, the whole result goes with it.\n\nNot luck failed as well: profit factor swung from 0.48 to 2.31.\n\nThe check isn't there to rescue the system. It's there to find the trap before your broker does.\n\nBefore money is in Institutional, £149 a month, on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #AlgoTrading #Backtesting #TradingStrategy #AlgorithmicTrading",
+   "tiktok_title": "An equity curve can't tell you what time of day made the money.",
+   "tiktok_caption": "One of the founder's own systems passed 5 of 8 Before money checks and still failed. 16 of 38 unseen trades at 1:00 UTC made $1,680, the other 22 made −$81. One hour carried it. Check yours at strategydynamics.co.uk. #StrategyDynamics #AlgoTrading #Backtesting #TradingBot",
+   "threads_text": "A system's whole profit can sit in one hour of the day. Which hour do your best trades usually come from?",
+   "threads_topic": "algotrading"
+  },
+  "05": {
+   "file": "05-lab-three-died.jpg",
+   "hash": "85afffeb2f",
+   "hook": "Two decent parents don't promise a decent child.",
+   "ig_caption": "Two decent parents don't promise a decent child.\n\nThis breed is from the founder's own account in StrategyDynamics: Asian Range Breakout crossed with DR Gold Asia, two gold systems, scored on net profit over the last 5 years.\n\nGeneration 1 of 3. 75 of 122 settings run. Tested 3, alive 0, died 3.\n\nThat is Breed doing its job. A child is built only from its parents and has to beat them to survive. Anything that takes nothing from its parents is thrown out. The rest race the bloodline with real costs on every trade, and the losers die on screen.\n\nThe red dots on the family tree are those children. The falling red trail is how one of them went. Tap through and the app lists all 3 and why each one died.\n\nCombining two good ideas is not the same as getting a better one. Better to learn that from a dead child in a backtest than from a funded account.\n\nBreed is on Pro, £39 a month, iPhone and web on one account. Link in bio.\n\nFor education only. Trading involves risk.\n\n#StrategyDynamics #AlgoTrading #XAUUSD #Backtesting #TradingStrategy",
+   "tiktok_title": "Two decent parents don't promise a decent child.",
+   "tiktok_caption": "Crossed two gold systems in Breed on the founder's own account. Generation 1 of 3: tested 3, alive 0, died 3. A child has to beat its parents to survive, and the app shows why each one didn't. Try breeding yours in StrategyDynamics, link in bio. #StrategyDynamics #AlgoTrading #XAUUSD #Backtesting",
+   "threads_text": "Asian Range Breakout crossed with DR Gold Asia, from the founder's own account. Generation 1 of 3, 75 of 122 settings run: tested 3, alive 0, died 3. In Breed a child is made only from its parents and must beat them to survive. Two decent parents don't promise a decent child, and the app lists why each one died. Breed is on Pro in StrategyDynamics, link in bio.",
+   "threads_topic": "Trading"
+  },
+  "06": {
+   "file": "06-forward-nine-systems.jpg",
+   "hash": "1f3946f5df",
+   "hook": "A backtest is a claim. New bars are where it gets checked.",
+   "ig_caption": "A backtest is a claim. New bars are where it gets checked.\n\nThis is the founder's own Forward screen in StrategyDynamics: 9 of his systems running on bars they were never built on, viewed Together as one account.\n\nThe book closed +$18,557 over 37 trades, with nothing open. The solid orange line is the combined closed record. The dotted line adds open positions, so floating profit never gets mixed up with banked profit.\n\nThe mechanics: seat a tested system forward and it runs every morning on every new bar since the last run, with the same real costs as the backtest. It is simulated, never touches a live account and places no real trades. If a system trades outside what its backtest said was possible, the Breaker flags it.\n\nTap Each system to see which ones carried the book and which didn't.\n\nThese are the founder's own systems in the app, not a customer and not a live account.\n\nSeat yours forward in StrategyDynamics, from £9.99 a month on iPhone and the web. Link in bio.\n\nFor education only. Trading involves risk.\n\n#ForwardTesting #AlgoTrading #Backtesting #AutomatedTrading #StrategyDynamics",
+   "tiktok_title": "A backtest is a claim. New bars are where it gets checked.",
+   "tiktok_caption": "9 of the founder's own systems on bars they'd never seen, shown as one account: +$18,557 closed over 37 trades, nothing open. Simulated, not a live account. Seat yours forward in StrategyDynamics, link in bio. #ForwardTesting #AlgoTrading #StrategyDynamics #TradingBot",
+   "threads_text": "A backtest tells you what a system would have done. Only new bars tell you what it does. How long do you forward test before you trust a system?",
+   "threads_topic": "daytrading"
+  },
+  "07": {
+   "file": "07-build-not-for-sale.jpg",
+   "hash": "3da7e9bfc0",
+   "hook": "There is no bot to buy here, and that is the point.",
+   "ig_caption": "There is no bot to buy here, and that is the point.\n\nA bought bot is a black box. You can't read the rules, you can't see how it was tested, and you only find out what it does on your own account.\n\nStrategyDynamics works the other way round. You bring the idea: describe it in plain English, build it from a chart screenshot or pasted code, or let Edge Finder hunt for one on Pro.\n\nThen you test it hard. Backtests on 62.8 million candles across 51 markets with real spread and slippage, the last part kept unseen, up to 14 stress tests, and a forward test on new bars every morning that never touches a live account.\n\nWhen the forward record agrees, Institutional exports it as a bot for your platform. You install it on your own broker account. Your system, your rules, your broker.\n\nStarter £9.99, Pro £39, Institutional £149 a month, on iPhone and the web with one account. No free trial.\n\nBuild yours in StrategyDynamics. Link in bio.\n\n#StrategyDynamics #AlgoTrading #TradingBot #Backtesting #Automation",
+   "tiktok_title": "There is no bot to buy here, and that is the point.",
+   "tiktok_caption": "People ask if the bot is for sale. It isn't. StrategyDynamics is where you build your own: describe the idea, test it with real costs, forward test it on new bars, then export it to your platform. Your system, your rules, your broker. Link in bio if you want to build one. #StrategyDynamics #AlgoTrading #TradingBot #Backtesting",
+   "threads_text": "There's no bot for sale here, because there isn't one. StrategyDynamics is where you build your own: describe the idea in plain English, backtest it with real costs, stress it, forward test it on new bars every morning, then export it to your own platform on Institutional. The app never trades your account. Your system, your rules, your broker. Start at £9.99 a month, link in bio.",
+   "threads_topic": "appstore"
+  },
+  "08": {
+   "file": "08-build-export-targets.jpg",
+   "hash": "4a17b589e8",
+   "hook": "Same system, six languages, one check before the code reaches you.",
+   "ig_caption": "Same system, six languages, one check before the code reaches you.\n\nOn screen: the Deploy sheet for Breakout retest held level, one of the founder's own systems in the app. Not a customer, not a live account.\n\nThe rules were built and tested once. From here they go out as a cTrader cBot in C#, MetaTrader 5 in MQL5, MetaTrader 4 in MQL4, TradingView Pine Script v6 alerts, Python that runs on your own machine, or an agent package for a runner.\n\nEach export is checked on a worker against the engine before you see it, with its parity number beside the code. If the code would trade differently from the test, you find out before your broker does.\n\nThere is no bot for sale here. You build the system, you take the code, you install it on your own platform and your own broker account, and you own the result.\n\nYour system, your rules, your broker.\n\nCode export is on Institutional, £149 a month on iPhone and the web. Link in bio.\n\n#StrategyDynamics #cTrader #MetaTrader #PineScript #AlgoTrading",
+   "tiktok_title": "Same system, six languages, one check before the code reaches you.",
+   "tiktok_caption": "One system, exported as a cTrader cBot, MQL5, MQL4, Pine Script v6 alerts, Python or an agent package. Each one checked against the engine before you see it. We don't sell the bot, you build your own. Code export is on Institutional, link in bio. #StrategyDynamics #TradingBot #cTrader #AlgoTrading",
+   "threads_text": "A bot is only worth running if it trades the rules you tested. Ever had AI-written code quietly change one of yours? What did it change?",
+   "threads_topic": "AI Threads"
+  },
+  "09": {
+   "file": "09-build-describe-it.jpg",
+   "hash": "0ec3c30879",
+   "hook": "Your strategy already exists somewhere: a screenshot, a PDF, an old Pine script.",
+   "ig_caption": "Your strategy already exists somewhere: a screenshot, a PDF, an old Pine script.\n\nBuilding your own automated system doesn't have to start from a blank editor.\n\nBuild: explain the idea in plain words, the way you'd tell another trader. Direction, stop, target, risk, session. Then tap Build me this.\n\nDecode: hand it what you already have. A chart screenshot, a PDF, Pine, MQL or Python code, a video transcript, or a link to a post. The named confluences in it become switches you can turn on or off.\n\nEither way, the rules read back in plain words. Anything you change later goes through Change it, so the words and the code always move together.\n\nFrom there it's yours to test with real costs on 62.8 million candles, then forward test on new bars every morning.\n\nYour system, your rules, your broker. We don't sell a bot.\n\nStrategyDynamics from £9.99 a month, on iPhone and the web. Link in bio.\n\n#StrategyDynamics #AlgoTrading #TradingStrategy #PineScript #Automation",
+   "tiktok_title": "Your strategy already exists somewhere: a screenshot, a PDF, an old Pine script.",
+   "tiktok_caption": "Words, a chart screenshot, a PDF or code you already wrote. StrategyDynamics turns it into a system that reads back in plain words, ready to test with real costs and forward test. Build your own bot, we don't sell one. Link in bio. #StrategyDynamics #AlgoTrading #TradingBot #Backtesting",
+   "threads_text": "Building your own automated system can start with words. Explain the idea the way you'd tell another trader, then tap Build me this. Or decode what you already have: a chart screenshot, a PDF, Pine, MQL or Python code, a video transcript, a link to a post. The rules read back in plain words before you test anything. Build your strategy in StrategyDynamics, link in bio.",
+   "threads_topic": "algotrading"
+  }
+ }
+}
