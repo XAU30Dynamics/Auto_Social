@@ -25,7 +25,11 @@ const CAPTION_FIELDS = ['hook', 'ig_caption', 'tiktok_title', 'tiktok_caption', 
 const TIMES = { instagram: '12:00', threads: '18:30', tiktok: '19:00' };
 // Channels run the same order a third of a cycle apart, so one picture never
 // lands on two of a brand's accounts on the same day.
-const OFFSET = { instagram: 0, tiktok: 1, threads: 2 };
+const OFFSET = { instagram: 0, tiktok: 1, threads: 2, story: 1.5 };
+// Instagram story, one a day per brand (UK clock), on the brand's Instagram channel. It runs its own
+// cycle half a lap from the feed, so a picture is never the feed post and the story on the same day.
+// No caption is used. Remove a brand here to stop its stories.
+const STORY_TIMES = { MarketDynamics: '07:30', Sealed: '17:30', StrategyDynamics: '20:30' };
 const LEAD_MS = 2 * 3600e3;        // schedule at least this far ahead
 const MAX_GENERATIONS_PER_TICK = 4;
 
@@ -381,8 +385,10 @@ function mount(d) {
         }
 
         // 3. Schedule the next slot on each channel.
-        for (const pf of platforms) {
-          const slot = nextSlot(TIMES[pf], now);
+        const scheduled = [...platforms, ...(d.BRANDS[brand].channels.instagram && STORY_TIMES[brand] ? ['story'] : [])];
+        for (const pf of scheduled) {
+          const story = pf === 'story';
+          const slot = nextSlot(story ? STORY_TIMES[brand] : TIMES[pf], now);
           if (!slot) continue;
           const sameDay = log.filter((l) => l.brand === brand && l.platform === pf && londonDate(new Date(l.due_at)) === slot.date);
           if (sameDay.some((l) => !l.error) || sameDay.length >= 3) continue;
@@ -398,7 +404,10 @@ function mount(d) {
           entry._row = logRow;
           log.push(entry);
           const B = d.BRANDS[brand];
-          const r = await d.bufferCreatePost({
+          const r = story
+            ? await storyUrl(post.file).then((url) => d.bufferCreatePost({ channelId: B.channels.instagram, platform: 'instagram', story: true, dueAt: entry.due_at, text: '', imageUrls: [url] }))
+              .catch((e) => ({ ok: false, error: e.message }))
+            : await d.bufferCreatePost({
             // Carousels: every slide on Instagram (max 10) and TikTok; Threads gets the cover only.
             channelId: B.channels[pf], platform: pf, dueAt: entry.due_at, imageUrls: (pf === 'threads' ? [post.file] : post.files.slice(0, 10)).map(imageUrl),
             text: { instagram: caption.ig_caption, tiktok: caption.tiktok_caption, threads: caption.threads_text }[pf],
@@ -429,7 +438,7 @@ function mount(d) {
     try {
       const plan = await tick({ dry: true });
       const log = await readTab(d.getSheets(), LOG);
-      res.json({ live: liveBrands(), times_uk: TIMES, plan, recent: log.slice(-15).reverse() });
+      res.json({ live: liveBrands(), times_uk: TIMES, story_times_uk: STORY_TIMES, plan, recent: log.slice(-15).reverse() });
     } catch (e) { res.status(500).json({ error: e.message }); }
   });
   // POST /api/rotation/tick — run one pass now (same as the hourly job; respects ROTATION_BRANDS).
@@ -455,4 +464,4 @@ function mount(d) {
   return { tick };
 }
 
-module.exports = { mount, loadPool, entryHash, strideOrder, lintCaption, buildPrompt, pickNext, needsCaption, nextSlot, londonToUtc, validVariants, TIMES, CAPTION_FIELDS };
+module.exports = { mount, loadPool, entryHash, strideOrder, lintCaption, buildPrompt, pickNext, needsCaption, nextSlot, londonToUtc, validVariants, TIMES, STORY_TIMES, CAPTION_FIELDS };
